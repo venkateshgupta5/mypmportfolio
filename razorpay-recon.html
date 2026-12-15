@@ -162,9 +162,10 @@ html.dark .site-head{background:rgba(7,15,36,.85);}
 .meta-line b{color:var(--n-ink);font-weight:600;}
 
 /* ---- stat band ---- */
-.statband{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--hairline);
+.statband{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--hairline);
   border:1px solid var(--hairline);border-radius:var(--radius);overflow:hidden;margin-top:-80px;position:relative;z-index:2;box-shadow:var(--sh-2);}
-@media(max-width:720px){.statband{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:860px){.statband{grid-template-columns:repeat(3,1fr);}.statband .stat:last-child{grid-column:span 2;}}
+@media(max-width:560px){.statband{grid-template-columns:repeat(2,1fr);}.statband .stat:last-child{grid-column:1 / -1;}}
 .stat{background:var(--canvas);padding:26px 24px;}
 .stat__num{font-family:var(--ff-display);font-weight:700;font-size:clamp(1.9rem,1.2rem+1.6vw,2.4rem);color:var(--charcoal);line-height:1;letter-spacing:-.03em;}
 .stat__lbl{margin-top:8px;font-size:var(--t-14);color:var(--steel);line-height:1.35;}
@@ -386,6 +387,7 @@ tr.danger td:first-child{box-shadow:inset 3px 0 0 var(--rose);}
   <div class="wrap">
     <div class="statband reveal">
       <div class="stat"><div class="stat__num">99.97%</div><div class="stat__lbl">of UPI reconciliation automated within a year</div></div>
+      <div class="stat"><div class="stat__num">99.99%</div><div class="stat__lbl">reconciliation accuracy</div></div>
       <div class="stat"><div class="stat__num">1.5B</div><div class="stat__lbl">UPI transactions reconciled a year</div></div>
       <div class="stat"><div class="stat__num">100M+</div><div class="stat__lbl">records a day the platform can ingest</div></div>
       <div class="stat"><div class="stat__num">12 → 4</div><div class="stat__lbl">FinOps people needed for manual recon</div></div>
