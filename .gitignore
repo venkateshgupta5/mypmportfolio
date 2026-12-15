@@ -2,4 +2,8 @@
 **/.DS_Store
 Projects/
 .vercel
-.env*
+
+# Secrets — never commit real env files
+.env
+.env.*
+!.env.example
