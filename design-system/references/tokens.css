@@ -1,0 +1,227 @@
+/* =============================================================================
+   Nilesh Anand Design System - Design Tokens
+   Extracted 1:1 from nileshanand.in
+   -----------------------------------------------------------------------------
+   Two layers:
+     1) Editorial "chrome" layer  -> warm cream page frame, terracotta accent,
+        tight negative letter-spacing, fluid display type. (:root)
+     2) Notion "content" layer     -> white canvas, semantic colored tags,
+        blue links, zero tracking. (apply .content-layer or use on .hp)
+   Plus a full deep-navy dark theme (html.dark).
+   Drop this file in and reference the custom properties everywhere.
+   ============================================================================= */
+
+:root {
+  /* ---- Font families -------------------------------------------------- */
+  --ff-display: "Inter Tight", "Inter", -apple-system, system-ui, "Segoe UI", Helvetica, sans-serif;
+  --ff-text:    "Inter", -apple-system, system-ui, "Segoe UI", Helvetica, sans-serif;
+  --ff-mono:    "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sans:       "Inter", -apple-system, system-ui, "Segoe UI", Helvetica, sans-serif;
+
+  /* ---- Type scale (static steps) ------------------------------------- */
+  --t-12: .75rem;   --t-14: .875rem; --t-16: 1rem;    --t-18: 1.125rem;
+  --t-20: 1.25rem;  --t-24: 1.5rem;  --t-28: 1.75rem; --t-32: 2rem;
+  --t-48: 3rem;
+
+  /* ---- Fluid display sizes ------------------------------------------- */
+  --fs-d1: clamp(2.375rem, 1.4rem + 3.6vw, 4.25rem); /* 38 -> 68 px */
+  --fs-d2: clamp(2rem,     1.3rem + 2.4vw, 3rem);    /* 32 -> 48 px */
+  --fs-d3: clamp(1.75rem,  1.2rem + 1.9vw, 2.5rem);  /* 28 -> 40 px */
+  --fs-d4: var(--t-32);
+  --fs-d5: var(--t-24);
+  --fs-lg: var(--t-20);
+  --fs-md: var(--t-18);
+  --fs-sm: var(--t-16);
+  --fs-xs: var(--t-14);
+  --fs-2xs: var(--t-12);
+  --fs-num:  var(--t-48);   /* big metric numbers */
+  --fs-mark: var(--t-48);
+
+  /* ---- Letter-spacing (editorial / chrome regime) -------------------- */
+  --tr-d1: -.035em;  --tr-d2: -.03em;  --tr-d3: -.025em;
+  --tr-d4: -.02em;   --tr-d5: -.015em; --tr-body: -.006em;
+  --tr-mono: .01em;
+
+  /* ---- Editorial / chrome palette (warm) ----------------------------- */
+  --bg:          #f4f2ec;  /* warm cream page background (the "chrome") */
+  --bg-alt:      #ece9e1;
+  --panel:       #fbfaf7;
+  --surface:     #ffffff;
+  --ink:         #15140f;  /* near-black warm ink (buttons, chrome text) */
+  --mid:         #4a4842;
+  --muted:       #6b675e;
+  --dim:         #8a857a;
+  --line:        #dad6cb;  /* chrome hairline */
+  --line-strong: #c4bfb2;
+  --accent:      #9a4b1b;  /* terracotta - editorial accent */
+  --accent-soft: rgba(154, 75, 27, .08);
+  --signal:      var(--accent);
+  --signal-soft: var(--accent-soft);
+  --canvas-warm: var(--bg);
+
+  /* ---- Notion content-layer palette (the dominant look) -------------- */
+  --canvas:         #ffffff;  /* white content canvas */
+  --n-surface:      #f6f5f4;  /* secondary surface / insets */
+  --n-ink:          #1a1a1a;  /* primary text in content */
+  --charcoal:       #37352f;  /* headings in content */
+  --ink-deep:       #000000;
+  --slate:          #5d5b54;  /* body copy */
+  --steel:          #787671;  /* muted / eyebrow labels */
+  --stone:          #a4a097;  /* faint / placeholders */
+  --hairline:       #e5e3df;  /* default content hairline */
+  --hairline-soft:  #ede9e4;
+  --hairline-strong:#c8c4be;
+  --link:           #0075de;  /* links & content accent */
+  --link-soft:      rgba(0, 117, 222, .12);
+  --green:          #1aae39;  /* status dot */
+  --on-dark:        #ffffff;  /* text on dark fills */
+
+  /* ---- Semantic tag tints (background) + text ------------------------ */
+  --tint-peach:    #ffe8d4;  --b2b:  #793400;  /* B2B */
+  --tint-mint:     #d9f3e1;  --b2c:  #1a5c2b;  /* B2C */
+  --tint-lavender: #e6e0f5;  --role: #391c57;  /* role / title */
+  --tint-sky:      #dcecfa;  --sky:  #0b5394;  /* neutral metric */
+  --tint-yellow:   #fef7d6;  --yellow:#956400; /* emphasis / highlight */
+  --tint-yellow-bold: #f9e79f;
+  --tint-rose:     #fde0ec;  --rose: #601c41;  /* alternate */
+  --tag-gray:      #f0eeec;                    /* neutral chip bg (text --charcoal) */
+
+  /* ---- Hero ----------------------------------------------------------- */
+  --hero-sky: #c9dff0;            /* soft blue hero panel */
+  --hero-fade: 255 255 255;       /* RGB used in fade-to-canvas gradient */
+
+  /* ---- Radii ---------------------------------------------------------- */
+  --radius: 16px;      /* cards */
+  --r-media: 12px;     /* media / inner panels */
+  --r-tag: 8px;        /* chips & buttons */
+  --r-mark: 4px;       /* highlight mark */
+  --r-pill: 999px;     /* pills */
+
+  /* ---- Spacing scale -------------------------------------------------- */
+  --sp-1: 8px;  --sp-2: 16px; --sp-3: 24px; --sp-4: 32px;
+  --sp-5: 48px; --sp-6: 64px; --sp-7: 88px;
+  --sec: 56px;        /* vertical rhythm between sections */
+  --sec-head: 48px;   /* space under a section header */
+  --gutter: 40px;
+  --maxw: 1240px;
+
+  /* ---- Shadows (soft "lifted paper") --------------------------------- */
+  --sh-2: 0 4px 12px rgba(15, 15, 15, .08);        /* resting card */
+  --sh-3: 0 24px 48px -8px rgba(15, 15, 15, .2);   /* lifted / hover / modal */
+  --shadow-1: 0 1px 2px rgba(21, 20, 15, .06), 0 8px 24px -12px rgba(21, 20, 15, .18);
+  --shadow-2: 0 2px 4px rgba(21, 20, 15, .06), 0 24px 48px -24px rgba(21, 20, 15, .28);
+
+  /* ---- Easing & motion ----------------------------------------------- */
+  --e-out:   cubic-bezier(.16, 1, .3, 1);
+  --e-hover: cubic-bezier(.22, .61, .36, 1);
+  --dur-fast: 160ms;
+  --dur:      240ms;
+}
+
+/* =============================================================================
+   Content layer - apply to the element wrapping your main content (the site
+   uses `.hp`). Flattens tracking to 0 and remaps base aliases to the white
+   Notion palette so generic rules (color:var(--ink)) "just work" in content.
+   ============================================================================= */
+.content-layer,
+.hp {
+  --bg:          var(--canvas);
+  --bg-alt:      var(--n-surface);
+  --surface:     var(--canvas);
+  --panel:       var(--n-surface);
+  --ink:         var(--n-ink);
+  --mid:         var(--slate);
+  --muted:       var(--steel);
+  --dim:         var(--stone);
+  --line:        var(--hairline);
+  --line-strong: var(--hairline-strong);
+  --accent:      var(--link);
+  --accent-soft: var(--link-soft);
+
+  /* Notion layer resets display tracking to flat 0 */
+  --tr-d1: 0; --tr-d2: 0; --tr-d3: 0; --tr-d4: 0; --tr-d5: 0; --tr-body: 0;
+
+  background: var(--canvas);
+  color: var(--n-ink);
+  font-family: var(--sans);
+}
+
+/* =============================================================================
+   Dark theme - html.dark  (deep navy)
+   ============================================================================= */
+html.dark {
+  --bg:          #070f24;
+  --bg-alt:      #0a1530;
+  --panel:       #0a1530;
+  --surface:     #0a1530;
+  --ink:         #ffffff;
+  --mid:         #bbb8b1;
+  --muted:       #a4a097;
+  --dim:         #787671;
+  --line:        #1a2a52;
+  --line-strong: #2b3d6b;
+  --accent:      #dd5b00;
+  --accent-soft: rgba(221, 91, 0, .14);
+
+  /* content-layer semantics in dark */
+  --canvas:          #070f24;
+  --n-surface:       #0a1530;
+  --n-ink:           #ffffff;
+  --charcoal:        #ede9e4;
+  --ink-deep:        #ffffff;
+  --slate:           #bbb8b1;
+  --steel:           #a4a097;
+  --stone:           #83817b;
+  --hairline:        #1a2a52;
+  --hairline-soft:   #111d3d;
+  --hairline-strong: #2b3d6b;
+  --link:            #4da3ff;
+  --link-soft:       rgba(77, 163, 255, .16);
+  --on-dark:         #1a1a1a;
+
+  /* dark tag tints: saturated dark backs, light text */
+  --tint-peach:    #5b2700;  --b2b:  #ffe8d4;
+  --tint-mint:     #123f1d;  --b2c:  #d9f3e1;
+  --tint-lavender: #391c57;  --role: #e6e0f5;
+  --tint-sky:      #073863;  --sky:  #dcecfa;
+  --tint-yellow:   #4c300f;  --yellow: #fef7d6;
+  --tint-yellow-bold: #4c300f;
+  --tint-rose:     #601c41;  --rose: #fde0ec;
+  --tag-gray:      #1a2a52;
+
+  --hero-sky:  #0a1530;
+  --hero-fade: 7 15 36;
+
+  --sh-2: 0 4px 12px rgba(0, 0, 0, .45);
+  --sh-3: 0 24px 48px -8px rgba(0, 0, 0, .65);
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, .45), 0 8px 24px -12px rgba(0, 0, 0, .65);
+  --shadow-2: 0 2px 4px rgba(0, 0, 0, .45), 0 24px 48px -24px rgba(0, 0, 0, .7);
+}
+
+/* =============================================================================
+   Base element defaults (optional - opinionated starting point)
+   ============================================================================= */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--canvas-warm);   /* warm cream chrome */
+  color: var(--n-ink);
+  font-family: var(--sans);
+  font-size: var(--t-16);
+  line-height: 1.55;
+  letter-spacing: var(--tr-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
