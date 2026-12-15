@@ -379,7 +379,7 @@ tr.danger td:first-child{box-shadow:inset 3px 0 0 var(--rose);}
     <p class="kicker">What I shipped</p>
     <h2 class="display display--3">The check on the money was slower than the money.</h2>
     <div class="prose">
-      <p>In 2023 Razorpay processed <strong>$100 billion across 2.5 billion transactions</strong>, yet reconciliation (the check that every payment really arrived) still ran on a single monolith. Runs could take 24+ hours, it couldn't ingest every record, and each patch was expensive. A late check means a late discovery, only <strong>after the money had gone out</strong>. UPI was the biggest slice: <mark class="hl">1.5 billion payments a year</mark>, about 60% of the total.</p>
+      <p>In 2023 Razorpay processed <strong>$100 billion across 2.5 billion transactions</strong>, yet reconciliation (the check that every payment really arrived) still ran on a single monolith. Runs could take 24+ hours, it couldn't ingest every record, and each patch was expensive. A late check means a late discovery, only <strong>after the money has gone out</strong>. UPI was the biggest slice: <mark class="hl">1.5 billion payments a year</mark>, about 60% of the total.</p>
     </div>
     <ul class="blist blist--check">
       <li><span class="lead">Automated 99.97% of UPI reconciliation</span> within a year, so only 0.03% still needed a person in FinOps.</li>
@@ -453,9 +453,9 @@ tr.danger td:first-child{box-shadow:inset 3px 0 0 var(--rose);}
       <li><span class="lead">Moved every gateway.</span> Onboarded all <strong>7 bank gateways</strong> to ART, which got <mark class="hl">99.97% of UPI transactions reconciling automatically</mark>.</li>
       <li><span class="lead">Sized what was left.</span> The remaining 0.03% is still <strong>~450,000 cases a year (1,230 a day)</strong>; each person handles ~300 a day.</li>
       <li><span class="lead">Replaced the spreadsheets.</span> Built a <strong>dashboard</strong> to resolve a case and trigger a refund with maker-checker approval, feeding failures back into the rule engine.</li>
-      <li><span class="lead">Edge case, banks changed the UTR.</span> The same payment stopped matching, so I fell back to a <strong>second identifier</strong> such as the transaction ID.</li>
-      <li><span class="lead">Edge case, one UTR with several credits.</span> The <strong>first credit was settled</strong>, the second refunded.</li>
-      <li><span class="lead">Edge case, amount mismatch.</span> The UTR matched on both sides but the amounts differed, from a <strong>unit or format error</strong> (₹500 stored as 50,000 paise, read as ₹50,000), a <strong>wrong column</strong> after a file change (a net amount or balance instead), or a <strong>combined credit</strong> where one bank entry covered several payments.</li>
+      <li><span class="lead">Edge case: banks changed the UTR.</span> The same payment stopped matching, so I fell back to a <strong>second identifier</strong> such as the transaction ID.</li>
+      <li><span class="lead">Edge case: one UTR with several credits.</span> The <strong>first credit was settled</strong>, the second refunded.</li>
+      <li><span class="lead">Edge case: amount mismatch.</span> The UTR matched on both sides but the amounts differed, from a <strong>unit or format error</strong> (₹500 stored as 50,000 paise, read as ₹50,000), a <strong>wrong column</strong> after a file change (a net amount or balance instead), or a <strong>combined credit</strong> where one bank entry covered several payments.</li>
     </ul>
   </section>
 
