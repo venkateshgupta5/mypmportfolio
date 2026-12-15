@@ -1,6 +1,10 @@
 {
   "cleanUrls": true,
-  "rewrites": [
-    { "source": "/", "destination": "/razorpay-recon" }
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/razorpay/product-manager/recon",
+      "permanent": false
+    }
   ]
 }

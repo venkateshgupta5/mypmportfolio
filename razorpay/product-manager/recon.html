@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Reconciling 1.5B UPI transactions annually · Venkatesh Gupta</title>
 <meta name="description" content="How I led the move to automated UPI reconciliation at Razorpay. 99.97% automated, FinOps cost cut by two-thirds.">
-<link rel="canonical" href="https://venkateshgupta.in/">
+<link rel="canonical" href="https://venkateshgupta.in/razorpay/product-manager/recon">
 
 <!-- Open Graph -->
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Venkatesh Gupta">
 <meta property="og:title" content="Reconciling 1.5 billion UPI transactions annually">
 <meta property="og:description" content="At Razorpay I led the move to automated reconciliation for UPI, about 60% of the company's total payments. We automated 99.97% of it within a year with 99.99% accuracy and cut manual FinOps cost by roughly two-thirds.">
-<meta property="og:url" content="https://venkateshgupta.in/">
+<meta property="og:url" content="https://venkateshgupta.in/razorpay/product-manager/recon">
 <meta property="og:image" content="https://venkateshgupta.in/assets/og/razorpay-recon.png">
 <meta property="og:image:width" content="1762">
 <meta property="og:image:height" content="966">
@@ -617,7 +617,7 @@ tr.danger td:first-child{box-shadow:inset 3px 0 0 var(--rose);}
   var btn=document.getElementById('themeToggle'),root=document.documentElement;
   function set(dark){root.classList.toggle('dark',dark);btn.textContent=dark?'☀':'☾';}
   var saved=null;try{saved=localStorage.getItem('theme');}catch(e){}
-  if(saved==='dark'||(saved===null&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches))set(true);
+  set(saved==='dark');  // default to light; only honour an explicit saved dark choice
   btn.addEventListener('click',function(){var d=!root.classList.contains('dark');set(d);try{localStorage.setItem('theme',d?'dark':'light');}catch(e){}});
 })();
 // reveal on scroll
