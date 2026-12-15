@@ -10,8 +10,8 @@ One image per page, named after the page's HTML file.
 `<head>` as an absolute URL:
 
 ```html
-<meta property="og:image" content="https://mypmportfolio-six.vercel.app/assets/og/foo.png">
-<meta name="twitter:image" content="https://mypmportfolio-six.vercel.app/assets/og/foo.png">
+<meta property="og:image" content="https://venkateshgupta.com/assets/og/foo.png">
+<meta name="twitter:image" content="https://venkateshgupta.com/assets/og/foo.png">
 ```
 
 **Recommended size:** 1200×630 px (1.91:1) for the cleanest preview across
