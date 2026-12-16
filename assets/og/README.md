@@ -4,7 +4,8 @@ One image per page, named after the page's HTML file.
 
 | Page | OG image |
 |------|----------|
-| `razorpay-recon.html` | `assets/og/razorpay-recon.png` |
+| `razorpay/product-manager/recon.html` | `assets/og/razorpay-recon.png` |
+| `internshala/product-manager/monetisation.html` | `assets/og/internshala-monetisation.png` |
 
 **Convention:** `foo.html` → `assets/og/foo.png`, referenced in that page's
 `<head>` as an absolute URL:
