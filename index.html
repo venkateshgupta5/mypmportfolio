@@ -384,6 +384,7 @@ tr.danger td:first-child{box-shadow:inset 3px 0 0 var(--rose);}
 .fcard__media{position:relative;display:flex;align-items:center;justify-content:center;padding:clamp(22px,2.6vw,34px);text-decoration:none;}
 .fcard__media--sky{background:var(--tint-sky);}
 .fcard__media--lav{background:var(--tint-lavender);}
+.fcard__media--peach{background:var(--tint-peach);}
 .fcard__media img{width:100%;border-radius:var(--r-media);box-shadow:var(--sh-3);display:block;}
 .fcard__open{position:absolute;width:62px;height:62px;border-radius:50%;background:var(--canvas);color:var(--n-ink);display:grid;place-items:center;font-size:24px;box-shadow:var(--sh-2);transition:transform var(--dur) var(--e-hover);}
 .fcard__media:hover .fcard__open{transform:scale(1.08);}
@@ -451,6 +452,24 @@ tr.danger td:first-child{box-shadow:inset 3px 0 0 var(--rose);}
     </div>
 
     <div class="fcards">
+      <article class="fcard reveal" data-cat="b2b">
+        <div class="fcard__text">
+          <div class="fcard__meta"><span class="chip chip--b2b">B2B</span> <b>ServiceNow</b> &middot; 2024</div>
+          <div class="fcard__title">Self-serve identity management for 4M+ users</div>
+          <p class="fcard__role">Senior Product Manager &middot; Universal Profile</p>
+          <p class="fcard__metric"><mark class="hl"><span class="m">7 days &#8594; 4 hours</span></mark> to merge an ID or change an email</p>
+          <ul class="blist">
+            <li><b>Problem:</b> Merging IDs or changing an email needed a support ticket and up to 7 days of manual work across systems.</li>
+            <li><b>What I did:</b> Built self-serve ID merge and email change; support cases fell 71% and about $5.7M a year was avoided.</li>
+          </ul>
+          <a class="btn btn--primary" href="/servicenow/product-manager/id-management">Read case study &#8594;</a>
+        </div>
+        <a class="fcard__media fcard__media--peach" href="/servicenow/product-manager/id-management" aria-label="Open the ServiceNow case study">
+          <span class="fcard__logo"><img src="/assets/logos/servicenow.png" alt="ServiceNow logo"></span>
+          <img src="/assets/og/servicenow-id-management.png" alt="ServiceNow identity management case study preview">
+          <span class="fcard__open" aria-hidden="true">&#8599;</span>
+        </a>
+      </article>
       <article class="fcard reveal" data-cat="b2b">
         <div class="fcard__text">
           <div class="fcard__meta"><span class="chip chip--b2b">B2B</span> <b>Razorpay</b> &middot; 2023</div>
