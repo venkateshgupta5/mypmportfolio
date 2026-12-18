@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://venkateshgupta.in/assets/og/razorpay-recon.png">
 <meta property="og:image:width" content="1762">
 <meta property="og:image:height" content="966">
-<meta property="og:image:alt" content="Reconciling 1.5 billion UPI transactions annually — Razorpay case study by Venkatesh Gupta">
+<meta property="og:image:alt" content="Reconciling 1.5 billion UPI transactions annually, a Razorpay case study by Venkatesh Gupta">
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
@@ -82,11 +82,36 @@ a:hover{text-decoration:underline;}
 .layout__main{min-width:0;}
 .layout .wrap{max-width:none;margin-inline:0;padding-inline:0;}
 .toc{position:sticky;top:84px;align-self:start;}
-.toc__title{font:600 var(--t-12)/1 var(--sans);text-transform:uppercase;letter-spacing:.08em;color:var(--steel);margin:0 0 12px;}
-.toc__list{list-style:none;margin:0;padding:0;display:grid;gap:1px;border-left:1px solid var(--hairline);}
-.toc__list a{display:block;padding:7px 0 7px 14px;margin-left:-1px;border-left:2px solid transparent;color:var(--slate);font-size:var(--t-14);line-height:1.3;text-decoration:none;transition:color .15s,border-color .15s;}
-.toc__list a:hover{color:var(--n-ink);text-decoration:none;}
-.toc__list a.is-active{color:var(--ink-warm);border-left-color:var(--ink-warm);font-weight:600;}
+.toc__group + .toc__group{margin-top:28px;}
+.toc__h{font:700 var(--t-16)/1.2 var(--sans);letter-spacing:-.01em;color:var(--ink-warm);margin:0 0 14px;}
+.toc__label{font:600 var(--t-12)/1 var(--sans);text-transform:uppercase;letter-spacing:.09em;color:var(--steel);margin:0 0 14px;}
+.toc__list{list-style:none;margin:0;padding:0;border-left:1px solid var(--hairline);}
+.toc__num{display:grid;grid-template-columns:18px 1fr;gap:12px;padding:8px 0 8px 16px;margin-left:-1px;border-left:2px solid transparent;text-decoration:none;transition:border-color .15s;}
+.toc__num .n{color:var(--stone);font-size:var(--t-14);font-variant-numeric:tabular-nums;line-height:1.45;}
+.toc__num .t{color:var(--n-ink);font-weight:600;font-size:.94rem;line-height:1.35;}
+.toc__num .s{display:block;color:var(--steel);font-weight:400;font-size:.8rem;margin-top:2px;line-height:1.3;}
+.toc__num:hover{text-decoration:none;}
+.toc__num:hover .t{color:var(--ink-warm);}
+.toc__num.is-active{border-left-color:var(--ink-warm);}
+.toc__num.is-active .n{color:var(--ink-warm);}
+.toc__plain{display:block;padding:8px 0 8px 16px;margin-left:-1px;border-left:2px solid transparent;color:var(--slate);font-size:.94rem;line-height:1.3;text-decoration:none;transition:color .15s,border-color .15s;}
+.toc__plain:hover{color:var(--n-ink);text-decoration:none;}
+.toc__plain.is-active{color:var(--ink-warm);border-left-color:var(--ink-warm);font-weight:600;}
+/* ---- case-study editorial hero ---- */
+.cshero{padding:4px 0 6px;}
+.backlink{display:inline-block;color:var(--steel);font-size:var(--t-14);text-decoration:none;margin-bottom:22px;}
+.backlink:hover{color:var(--n-ink);text-decoration:none;}
+.cshero__meta{display:flex;align-items:center;flex-wrap:wrap;gap:10px;color:var(--steel);font-size:.94rem;margin-bottom:18px;}
+.cshero__meta b{color:var(--n-ink);font-weight:600;}
+.cshero__title{font-family:var(--ff-display);font-weight:600;font-size:var(--fs-d1);line-height:1.05;letter-spacing:-.03em;color:var(--charcoal);margin:0 0 20px;max-width:18ch;}
+.cshero__metric{font-size:clamp(1.6rem,1.2rem + 1vw,2.1rem);font-weight:400;color:var(--slate);line-height:1.22;letter-spacing:-.01em;margin:0 0 20px;}
+.cshero__metric .hl{font-weight:700;color:var(--charcoal);}
+.cshero__lede{font-size:var(--t-18);color:var(--slate);max-width:64ch;margin:0 0 26px;}
+.cshero__lede strong{color:var(--n-ink);font-weight:600;}
+.cshero__metarow{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:30px;padding-top:24px;border-top:1px solid var(--hairline);}
+.cshero__metarow dt{font:600 var(--t-12)/1 var(--sans);text-transform:uppercase;letter-spacing:.08em;color:var(--steel);margin-bottom:7px;}
+.cshero__metarow dd{margin:0;color:var(--n-ink);font-size:.94rem;font-weight:500;line-height:1.3;}
+@media(max-width:640px){.cshero__metarow{grid-template-columns:repeat(2,1fr);gap:18px;}}
 @media(max-width:980px){
   .layout{display:block;padding-inline:0;max-width:none;}
   .toc{display:none;}
@@ -350,50 +375,50 @@ tr.danger td:first-child{box-shadow:inset 3px 0 0 var(--rose);}
 <main id="top">
 
   <!-- HERO -->
-  <section class="hero" id="overview">
-    <div class="hero__card reveal">
-      <p class="eyebrow">Product Management · Case Study · Razorpay</p>
-      <div class="chip-row">
-        <span class="chip chip--b2b">Fintech</span>
-        <span class="chip chip--sky">Payments Infra</span>
-        <span class="chip chip--role">Product Manager 2</span>
-        <span class="chip chip--gray">2023</span>
-      </div>
-      <h1>Reconciling <mark class="hl">1.5 billion UPI transactions</mark> annually.</h1>
-      <p class="lede">At Razorpay I led the move to <strong>automated reconciliation for UPI</strong>, about 60% of the company's total payments. We automated <strong>99.97%</strong> of it within a year with <strong>99.99% accuracy</strong> and cut manual FinOps cost by roughly <strong>two-thirds</strong>.</p>
-      <div class="meta-line">
-        <span><b>Role</b> · Product Manager 2, reporting to GPM</span>
-        <span><b>When</b> · 2023</span>
-        <span><b>Users</b> · Razorpay FinOps team</span>
-      </div>
-    </div>
-  </section>
 
   <div class="layout">
     <aside class="toc" aria-label="On this page">
-      <p class="toc__title">On this page</p>
-      <ul class="toc__list">
-        <li><a href="#overview">Overview</a></li>
-        <li><a href="#problem">What I shipped</a></li>
-        <li><a href="#how">How it works</a></li>
-        <li><a href="#approach">My approach</a></li>
-        <li><a href="#results">Results</a></li>
-        <li><a href="#note">Personal note</a></li>
-        <li><a href="#next">What I'd build next</a></li>
-      </ul>
+      <div class="toc__group">
+        <p class="toc__h">In 60 seconds</p>
+        <div class="toc__list">
+        <a class="toc__num" href="#results"><span class="n">1</span><span class="t">Results<span class="s">99.97% automated, 12 to 4 people</span></span></a>
+        <a class="toc__num" href="#problem"><span class="n">2</span><span class="t">The problem<span class="s">The check slower than the money</span></span></a>
+        <a class="toc__num" href="#how"><span class="n">3</span><span class="t">How it works<span class="s">Matched two-way, by UTR</span></span></a>
+        <a class="toc__num" href="#approach"><span class="n">4</span><span class="t">The approach<span class="s">7 gateways, one dashboard</span></span></a>
+        <a class="toc__num" href="#next"><span class="n">5</span><span class="t">What&#8217;s next<span class="s">AI for the last 0.03%</span></span></a>
+        </div>
+      </div>
+      <div class="toc__group">
+        <p class="toc__label">Full story</p>
+        <div class="toc__list">
+        <a class="toc__plain" href="#overview">Overview</a>
+        <a class="toc__plain" href="#problem">What I shipped</a>
+        <a class="toc__plain" href="#how">How it works</a>
+        <a class="toc__plain" href="#approach">My approach</a>
+        <a class="toc__plain" href="#results">Results</a>
+        <a class="toc__plain" href="#note">Personal note</a>
+        <a class="toc__plain" href="#next">What I&#8217;d build next</a>
+        </div>
+      </div>
     </aside>
     <div class="layout__main">
-
-  <!-- STAT BAND -->
-  <div class="wrap">
-    <div class="statband reveal">
-      <div class="stat"><div class="stat__num">99.97%</div><div class="stat__lbl">of UPI reconciliation automated within a year</div></div>
-      <div class="stat"><div class="stat__num">99.99%</div><div class="stat__lbl">reconciliation accuracy</div></div>
-      <div class="stat"><div class="stat__num">1.5B</div><div class="stat__lbl">UPI transactions reconciled a year</div></div>
-      <div class="stat"><div class="stat__num">100M+</div><div class="stat__lbl">records a day the platform can ingest</div></div>
-      <div class="stat"><div class="stat__num">12 → 4</div><div class="stat__lbl">FinOps people needed for manual recon</div></div>
-    </div>
-  </div>
+      <header class="cshero reveal" id="overview">
+        <a class="backlink" href="/#work">&#8592; All work</a>
+        <div class="cshero__meta"><span class="chip chip--b2b">B2B</span> <b>Razorpay</b> &middot; Payments infrastructure &middot; Reconciliation</div>
+        <h1 class="cshero__title">Reconciling 1.5 billion UPI transactions a year</h1>
+        <p class="cshero__metric"><mark class="hl">99.97% automated</mark> at 99.99% accuracy, with the team cut from 12 to 4.</p>
+        <p class="cshero__lede">I led the move to <strong>automated reconciliation for UPI</strong>, about 60% of Razorpay's payments. We automated 99.97% of it within a year and cut manual FinOps cost by roughly two-thirds.</p>
+        <div class="hero-cta">
+          <a class="btn btn--primary" href="https://docs.google.com/document/d/19e6AyBOMYIuYb7axJU5xOC0k5TBRaFzPRw4C5TCYZBU/edit" target="_blank" rel="noopener">Read the doc &#8599;</a>
+          <a class="btn btn--ghost" href="#approach">See the approach &#8595;</a>
+        </div>
+        <dl class="cshero__metarow">
+          <div><dt>Role</dt><dd>Product Manager 2</dd></div>
+          <div><dt>Company</dt><dd>Razorpay</dd></div>
+          <div><dt>Scope</dt><dd>UPI reconciliation, end to end</dd></div>
+          <div><dt>Timeline</dt><dd>2023</dd></div>
+        </dl>
+      </header>
 
   <!-- WHAT I SHIPPED + PROBLEM -->
   <section class="section wrap" id="problem">

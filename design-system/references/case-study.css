@@ -1,0 +1,44 @@
+/* Case study page CSS: layout + two-group TOC + editorial hero.
+   Paste after tokens.css. See case-study-template.md for the HTML skeleton.
+   Requires the tokens.css custom properties. */
+
+/* ---- two-column layout with left TOC ---- */
+.layout{max-width:1240px;margin-inline:auto;padding-inline:var(--gutter);display:grid;grid-template-columns:200px minmax(0,1fr);gap:48px;align-items:start;}
+.layout__main{min-width:0;}
+.layout .wrap{max-width:none;margin-inline:0;padding-inline:0;}
+.toc{position:sticky;top:84px;align-self:start;}
+.toc__group + .toc__group{margin-top:28px;}
+.toc__h{font:700 var(--t-16)/1.2 var(--sans);letter-spacing:-.01em;color:var(--ink-warm);margin:0 0 14px;}
+.toc__label{font:600 var(--t-12)/1 var(--sans);text-transform:uppercase;letter-spacing:.09em;color:var(--steel);margin:0 0 14px;}
+.toc__list{list-style:none;margin:0;padding:0;border-left:1px solid var(--hairline);}
+.toc__num{display:grid;grid-template-columns:18px 1fr;gap:12px;padding:8px 0 8px 16px;margin-left:-1px;border-left:2px solid transparent;text-decoration:none;transition:border-color .15s;}
+.toc__num .n{color:var(--stone);font-size:var(--t-14);font-variant-numeric:tabular-nums;line-height:1.45;}
+.toc__num .t{color:var(--n-ink);font-weight:600;font-size:.94rem;line-height:1.35;}
+.toc__num .s{display:block;color:var(--steel);font-weight:400;font-size:.8rem;margin-top:2px;line-height:1.3;}
+.toc__num:hover{text-decoration:none;}
+.toc__num:hover .t{color:var(--ink-warm);}
+.toc__num.is-active{border-left-color:var(--ink-warm);}
+.toc__num.is-active .n{color:var(--ink-warm);}
+.toc__plain{display:block;padding:8px 0 8px 16px;margin-left:-1px;border-left:2px solid transparent;color:var(--slate);font-size:.94rem;line-height:1.3;text-decoration:none;transition:color .15s,border-color .15s;}
+.toc__plain:hover{color:var(--n-ink);text-decoration:none;}
+.toc__plain.is-active{color:var(--ink-warm);border-left-color:var(--ink-warm);font-weight:600;}
+/* ---- case-study editorial hero ---- */
+.cshero{padding:4px 0 6px;}
+.backlink{display:inline-block;color:var(--steel);font-size:var(--t-14);text-decoration:none;margin-bottom:22px;}
+.backlink:hover{color:var(--n-ink);text-decoration:none;}
+.cshero__meta{display:flex;align-items:center;flex-wrap:wrap;gap:10px;color:var(--steel);font-size:.94rem;margin-bottom:18px;}
+.cshero__meta b{color:var(--n-ink);font-weight:600;}
+.cshero__title{font-family:var(--ff-display);font-weight:600;font-size:var(--fs-d1);line-height:1.05;letter-spacing:-.03em;color:var(--charcoal);margin:0 0 20px;max-width:18ch;}
+.cshero__metric{font-size:clamp(1.6rem,1.2rem + 1vw,2.1rem);font-weight:400;color:var(--slate);line-height:1.22;letter-spacing:-.01em;margin:0 0 20px;}
+.cshero__metric .hl{font-weight:700;color:var(--charcoal);}
+.cshero__lede{font-size:var(--t-18);color:var(--slate);max-width:64ch;margin:0 0 26px;}
+.cshero__lede strong{color:var(--n-ink);font-weight:600;}
+.cshero__metarow{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:30px;padding-top:24px;border-top:1px solid var(--hairline);}
+.cshero__metarow dt{font:600 var(--t-12)/1 var(--sans);text-transform:uppercase;letter-spacing:.08em;color:var(--steel);margin-bottom:7px;}
+.cshero__metarow dd{margin:0;color:var(--n-ink);font-size:.94rem;font-weight:500;line-height:1.3;}
+@media(max-width:640px){.cshero__metarow{grid-template-columns:repeat(2,1fr);gap:18px;}}
+@media(max-width:980px){
+  .layout{display:block;padding-inline:0;max-width:none;}
+  .toc{display:none;}
+  .layout .wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter);}
+}

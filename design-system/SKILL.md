@@ -32,6 +32,11 @@ The copy is as much a part of this system as the color. Match the tone of the so
 - **Middle dot for meta.** Use ` · ` to join kickers, dates, and breadcrumbs (e.g. "PRODUCT MANAGEMENT · CASE STUDY · 2023"), never a dash.
 - **Sentence case** for headings and buttons; UPPERCASE only for the small eyebrow labels.
 
+## Page templates
+
+- **Case study page**: the full layout (sticky two-group left nav + left-aligned editorial hero + Role/Company/Scope/Timeline row + sectioned content). Spec in `references/case-study-template.md`; paste-ready CSS in `references/case-study.css`. **Use this for every new case study.** Live examples: `/razorpay/product-manager/recon`, `/internshala/product-manager/monetisation`.
+- **Homepage**: warm hero card + numbered-pill "Selected work" filter with horizontal feature cards. (See the live `index.html`.)
+
 ## Quick start
 
 1. Copy `references/tokens.css` into your project and `@import` or paste it at the top of your stylesheet. It defines every color, type size, space, radius, and shadow as a CSS custom property, including the `html.dark` overrides.
