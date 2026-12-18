@@ -2,6 +2,11 @@
    Paste after tokens.css. See case-study-template.md for the HTML skeleton.
    Requires the tokens.css custom properties. */
 
+/* Reset the browser default margin:1em 40px on <figure>. Without this, any
+   figure-based card (.flow, .merge, .fig) sits inset 40px on each side and
+   will not line up with tables, callouts, or prose. Keep this. */
+figure{margin:0;}
+
 /* ---- two-column layout with left TOC ---- */
 .layout{max-width:1240px;margin-inline:auto;padding-inline:var(--gutter);display:grid;grid-template-columns:200px minmax(0,1fr);gap:48px;align-items:start;}
 .layout__main{min-width:0;}
