@@ -350,6 +350,29 @@ tr.danger td:first-child{box-shadow:inset 3px 0 0 var(--rose);}
 .reveal.in{opacity:1;transform:none;}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}.reveal{opacity:1;transform:none;}html{scroll-behavior:auto;}}
 </style>
+<style>
+/* personas + cost ladder (ServiceNow) */
+.personas{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px;}
+@media(max-width:560px){.personas{grid-template-columns:1fr;}}
+.ptile{background:var(--canvas);border:1px solid var(--hairline);border-radius:var(--radius);box-shadow:var(--sh-2);padding:24px;}
+.ptile--primary{background:var(--tint-sky);border-color:transparent;}
+.ptile__n{font-family:var(--ff-display);font-weight:700;font-size:2rem;letter-spacing:-.03em;color:var(--charcoal);line-height:1;}
+.ptile--primary .ptile__n{color:var(--sky);}
+.ptile__l{margin-top:8px;color:var(--steel);font-size:var(--t-14);}
+.ptile--primary .ptile__l{color:var(--sky);}
+.ladder{margin-top:24px;border:1px solid var(--hairline);border-radius:var(--radius);box-shadow:var(--sh-2);overflow:hidden;background:var(--canvas);}
+.ladder__r{display:grid;grid-template-columns:1.6fr 1fr 1fr;align-items:center;border-bottom:1px solid var(--hairline-soft);}
+.ladder__r:last-child{border-bottom:0;}
+.ladder__r--head{background:var(--n-surface);border-bottom:1px solid var(--hairline);}
+.ladder__r--head>div{font:600 var(--t-12)/1.2 var(--sans);text-transform:uppercase;letter-spacing:.07em;color:var(--steel);padding:12px 16px;}
+.ladder__r--head .aft{color:var(--sky);}
+.ladder__m{padding:14px 16px;}
+.ladder__m b{color:var(--n-ink);font-size:.95rem;font-weight:600;}
+.ladder__m span{display:block;color:var(--steel);font-size:var(--t-12);margin-top:3px;}
+.ladder__v{padding:14px 16px;font-weight:700;color:var(--charcoal);font-size:1.05rem;font-variant-numeric:tabular-nums;}
+.ladder__v.aft{color:var(--b2c);}
+@media(max-width:560px){.ladder__r{grid-template-columns:1fr 1fr;} .ladder__m{grid-column:1 / -1;padding-bottom:0;}}
+</style>
 </head>
 <body>
 <header class="site-head">
@@ -384,6 +407,7 @@ tr.danger td:first-child{box-shadow:inset 3px 0 0 var(--rose);}
           <a class="toc__plain" href="#overview">Overview</a>
           <a class="toc__plain" href="#problem">The problem</a>
           <a class="toc__plain" href="#flow">Before and after</a>
+          <a class="toc__plain" href="#personas">Who uses it</a>
           <a class="toc__plain" href="#merge">What a merge moves</a>
           <a class="toc__plain" href="#cost">The cost math</a>
           <a class="toc__plain" href="#results">Results</a>
@@ -431,63 +455,77 @@ tr.danger td:first-child{box-shadow:inset 3px 0 0 var(--rose);}
         <p class="kicker">Before and after</p>
         <h2 class="display display--3">Manual hand-offs became one migration.</h2>
         <figure class="flow reveal">
-          <figcaption class="flow__cap">Before &middot; a support ticket</figcaption>
+          <figcaption class="flow__cap">Self-serve cut an ID change from up to 7 days to about 4 hours</figcaption>
+          <div class="flow__rule" style="margin-top:4px;"><span>Before &middot; a support ticket</span></div>
           <div class="flow__lane">
-            <div class="node"><b>User</b><span class="node__s">needs a merge or email change</span></div>
+            <div class="node"><b>Ticket raised</b><span class="node__s">user asks support</span></div>
             <span class="arrow" aria-hidden="true">&rarr;</span>
-            <div class="node node--gray"><b>Support ticket</b><span class="node__s">manual triage</span></div>
+            <div class="node node--gray"><b>Support triages</b><span class="node__s">~3 hours of effort</span></div>
             <span class="arrow" aria-hidden="true">&rarr;</span>
-            <div class="node node--gray"><b>Each downstream system</b><span class="node__s">updated by hand</span></div>
+            <div class="node node--gray"><b>Systems updated</b><span class="node__s">a ticket per system</span></div>
             <span class="arrow" aria-hidden="true">&rarr;</span>
-            <div class="node node--out danger"><b>Up to 7 days</b></div>
+            <div class="node node--out danger"><b>Done</b><span class="node__s">up to 7 days</span></div>
           </div>
           <div class="flow__rule"><span>After &middot; self-serve in Universal Profile</span></div>
           <div class="flow__lane">
-            <div class="node"><b>User</b><span class="node__s">in Universal Profile</span></div>
+            <div class="node"><b>User self-serves</b><span class="node__s">in Universal Profile</span></div>
             <span class="arrow" aria-hidden="true">&rarr;</span>
-            <div class="node node--engine"><b>Automated migration</b><span class="node__s">moves the data across systems</span></div>
+            <div class="node node--engine"><b>Data migrated</b><span class="node__s">across all systems</span></div>
             <span class="arrow" aria-hidden="true">&rarr;</span>
-            <div class="node node--out ok"><b>About 4 hours</b></div>
+            <div class="node node--out ok"><b>Done</b><span class="node__s">about 4 hours</span></div>
           </div>
-          <p class="flow__note">The manual hand-offs between systems became one automated migration. Only edge cases still reach support.</p>
+          <p class="flow__note">Edge cases only still reach support, about 850 cases a month. The manual hand-offs between systems became one automated migration.</p>
         </figure>
+      </section>
+
+      <section class="section wrap" id="personas">
+        <p class="kicker">Who uses it</p>
+        <h2 class="display display--3">Learners make up 90% of users.</h2>
+        <div class="prose"><p>The feature is built first for learners (ServiceNow University), who are the overwhelming majority of external IDs.</p></div>
+        <div class="personas reveal">
+          <div class="ptile ptile--primary"><div class="ptile__n">90%</div><div class="ptile__l">Learner (SNU)</div></div>
+          <div class="ptile"><div class="ptile__n">8%</div><div class="ptile__l">Partner</div></div>
+          <div class="ptile"><div class="ptile__n">2%</div><div class="ptile__l">Employee</div></div>
+        </div>
       </section>
 
       <section class="section wrap" id="merge">
         <p class="kicker">The merge</p>
         <h2 class="display display--3">What moves, and what doesn&#8217;t.</h2>
-        <div class="prose">
-          <p>A merge takes a <strong>source ID</strong> into a <strong>target ID</strong>. The rule is deliberately narrow, so a merge never overwrites the identity someone is keeping.</p>
-        </div>
-        <div class="tbl-wrap reveal">
-          <table>
-            <thead><tr><th>From the source ID</th><th>From the target ID</th></tr></thead>
-            <tbody>
-              <tr><td class="ok"><b>Learning data</b>, the only thing copied</td><td>Everything else: profile, settings, achievements and identity</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="callout reveal"><b>Learning data is the only thing copied from the source ID.</b> Everything else comes from the target ID.</div>
+        <figure class="flow reveal">
+          <figcaption class="flow__cap">A merge combines learning history and keeps the rest from the target ID</figcaption>
+          <div class="flow__recon">
+            <div class="flow__inputs">
+              <div class="node"><b>Source ID (X)</b><span class="node__s">the ID being retired</span></div>
+              <div class="node node--gray"><b>Target ID (Y)</b><span class="node__s">the ID that stays</span></div>
+            </div>
+            <span class="arrow" aria-hidden="true">&rarr;</span>
+            <div class="node node--engine"><b>Merge</b></div>
+            <span class="arrow" aria-hidden="true">&rarr;</span>
+            <div class="flow__outcomes">
+              <div class="node node--out ok"><b>Combined: X + Y</b><span class="node__s">learning data: certificates, achievements</span></div>
+              <div class="node node--gray"><b>Kept from Y only</b><span class="node__s">email, core profile, community data, developer instance, preferences</span></div>
+              <div class="node node--gray"><b>X set to inactive</b><span class="node__s">Y stays the active ID</span></div>
+            </div>
+          </div>
+        </figure>
+        <div class="callout reveal"><b>Learning data is the only thing copied from the source ID.</b> Everything else comes from the target ID, so a merge never overwrites the identity someone is keeping.</div>
       </section>
 
       <section class="section wrap" id="cost">
         <p class="kicker">The cost math</p>
-        <h2 class="display display--3">From 54 people to 16.</h2>
+        <h2 class="display display--3">V1 cut the work from 54 people to 16.</h2>
         <div class="prose">
-          <p>Each case took about <strong>3 hours</strong>: taking the request, raising a ticket in each downstream system, and following up until it was done. At that rate the queue needed about 54 people.</p>
+          <p>Each case took about <strong>3 hours</strong>: taking the request, raising a ticket in each downstream system, and following up until it was done. The chain of math runs from cases to people to cost.</p>
         </div>
-        <div class="tbl-wrap reveal">
-          <table>
-            <thead><tr><th>Metric</th><th>Before</th><th>After V1</th></tr></thead>
-            <tbody>
-              <tr><td><b>Cases a month</b></td><td>2,900</td><td class="ok">850</td></tr>
-              <tr><td><b>Time per case</b></td><td>~3 hours, manual</td><td class="ok">~4 hours, automated</td></tr>
-              <tr><td><b>Manual hours a month</b></td><td>~8,700</td><td class="ok">~2,550</td></tr>
-              <tr><td><b>People on it</b></td><td>54</td><td class="ok">16</td></tr>
-            </tbody>
-          </table>
+        <div class="ladder reveal">
+          <div class="ladder__r ladder__r--head"><div>Metric</div><div>Before</div><div class="aft">After V1</div></div>
+          <div class="ladder__r"><div class="ladder__m"><b>Support cases a month</b></div><div class="ladder__v">2,900</div><div class="ladder__v aft">850</div></div>
+          <div class="ladder__r"><div class="ladder__m"><b>Hours of work a month</b><span>&times; 3 hours per case</span></div><div class="ladder__v">8,700</div><div class="ladder__v aft">2,550</div></div>
+          <div class="ladder__r"><div class="ladder__m"><b>People needed</b><span>&divide; 160 hours per person a month</span></div><div class="ladder__v">54</div><div class="ladder__v aft">16</div></div>
+          <div class="ladder__r"><div class="ladder__m"><b>Cost a year</b><span>&times; $150K per person a year</span></div><div class="ladder__v">$8.1M</div><div class="ladder__v aft">$2.4M</div></div>
         </div>
-        <p class="flow__note" style="text-align:left;">Figures are rounded. 54.4 people rounds to 54.</p>
+        <p class="flow__note" style="text-align:left;">Figures are rounded; 54.4 people rounds to 54. The gap is about $5.7M a year.</p>
       </section>
 
       <section class="section wrap" id="results">
@@ -497,7 +535,7 @@ tr.danger td:first-child{box-shadow:inset 3px 0 0 var(--rose);}
           <li><span class="lead">71% fewer support cases</span>, from 2,900 to 850 a month.</li>
           <li><span class="lead">6,150 hours a month</span> of manual work avoided.</li>
           <li><span class="lead">38 people&#8217;s worth of work freed</span>, from 54 to 16.</li>
-          <li><span class="lead">About $5.7M a year</span> in support cost avoided.</li>
+          <li><span class="lead">About $5.7M a year</span> in support cost avoided ($8.1M to $2.4M).</li>
           <li><span class="lead">7 days to about 4 hours</span> to merge an ID or change an email.</li>
         </ul>
       </section>
