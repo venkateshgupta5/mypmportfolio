@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Self-serve ID management at ServiceNow · Venkatesh Gupta</title>
-<meta name="description" content="At ServiceNow I built self-serve ID merge and email change in Universal Profile for 4M+ users, cutting support cases 71% and avoiding about $5.7M a year.">
+<meta name="description" content="At ServiceNow I shipped self-serve ID merge and email change in Universal Profile for 4M+ users. Over three releases, monthly support cases fell 95%, from 2,900 to 140, avoiding about $3.1M a year.">
 <link rel="canonical" href="https://venkateshgupta.in/servicenow/product-manager/id-management">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Venkatesh Gupta">
 <meta property="og:title" content="Self-serve identity management for 4M+ users">
-<meta property="og:description" content="At ServiceNow I built self-serve ID merge and email change in Universal Profile for 4M+ users, cutting support cases 71% and avoiding about $5.7M a year.">
+<meta property="og:description" content="At ServiceNow I shipped self-serve ID merge and email change in Universal Profile for 4M+ users. Over three releases, monthly support cases fell 95%, from 2,900 to 140, avoiding about $3.1M a year.">
 <meta property="og:url" content="https://venkateshgupta.in/servicenow/product-manager/id-management">
 <meta property="og:image" content="https://venkateshgupta.in/assets/og/servicenow-id-management.png">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="Self-serve ID management at ServiceNow, a product case study by Venkatesh Gupta">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Self-serve identity management for 4M+ users">
-<meta name="twitter:description" content="At ServiceNow I built self-serve ID merge and email change in Universal Profile for 4M+ users, cutting support cases 71% and avoiding about $5.7M a year.">
+<meta name="twitter:description" content="At ServiceNow I shipped self-serve ID merge and email change in Universal Profile for 4M+ users. Over three releases, monthly support cases fell 95%, from 2,900 to 140, avoiding about $3.1M a year.">
 <meta name="twitter:image" content="https://venkateshgupta.in/assets/og/servicenow-id-management.png">
 <style>
 /* ============================================================
@@ -351,7 +351,7 @@ tr.danger td:first-child{box-shadow:inset 3px 0 0 var(--rose);}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}.reveal{opacity:1;transform:none;}html{scroll-behavior:auto;}}
 </style>
 <style>
-/* personas + cost ladder (ServiceNow) */
+/* personas */
 .personas{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px;}
 @media(max-width:560px){.personas{grid-template-columns:1fr;}}
 .ptile{background:var(--canvas);border:1px solid var(--hairline);border-radius:var(--radius);box-shadow:var(--sh-2);padding:24px;}
@@ -360,6 +360,7 @@ tr.danger td:first-child{box-shadow:inset 3px 0 0 var(--rose);}
 .ptile--primary .ptile__n{color:var(--sky);}
 .ptile__l{margin-top:8px;color:var(--steel);font-size:var(--t-14);}
 .ptile--primary .ptile__l{color:var(--sky);}
+/* cost ladder */
 .ladder{margin-top:24px;border:1px solid var(--hairline);border-radius:var(--radius);box-shadow:var(--sh-2);overflow:hidden;background:var(--canvas);}
 .ladder__r{display:grid;grid-template-columns:1.6fr 1fr 1fr;align-items:center;border-bottom:1px solid var(--hairline-soft);}
 .ladder__r:last-child{border-bottom:0;}
@@ -372,7 +373,7 @@ tr.danger td:first-child{box-shadow:inset 3px 0 0 var(--rose);}
 .ladder__v{padding:14px 16px;font-weight:700;color:var(--charcoal);font-size:1.05rem;font-variant-numeric:tabular-nums;}
 .ladder__v.aft{color:var(--b2c);}
 @media(max-width:560px){.ladder__r{grid-template-columns:1fr 1fr;} .ladder__m{grid-column:1 / -1;padding-bottom:0;}}
-/* merge diagram (Source + Target = Result) */
+/* merge diagram */
 .merge{margin-top:24px;background:var(--canvas);border:1px solid var(--hairline);border-radius:var(--radius);box-shadow:var(--sh-2);padding:clamp(22px,3vw,34px);}
 .merge__cap{font:600 var(--t-12)/1.3 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--steel);margin:0 0 22px;}
 .merge__grid{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;gap:14px;}
@@ -392,6 +393,15 @@ tr.danger td:first-child{box-shadow:inset 3px 0 0 var(--rose);}
 .merge__res .rx{background:var(--tint-mint);color:var(--b2c);font-weight:600;border-radius:9px;padding:10px 12px;font-size:var(--t-14);}
 .merge__foot{margin-top:18px;color:var(--steel);font-size:var(--t-13,.8rem);text-align:center;}
 @media(max-width:820px){.merge__grid{grid-template-columns:1fr;}.merge__op{padding:2px 0;}}
+/* release bar chart */
+.bars{margin-top:24px;display:grid;gap:12px;}
+.bar{display:grid;grid-template-columns:96px 1fr auto;align-items:center;gap:14px;}
+.bar__label{font-size:var(--t-14);color:var(--slate);}
+.bar__label b{color:var(--n-ink);font-weight:600;}
+.bar__track{background:var(--n-surface);border-radius:8px;height:30px;}
+.bar__fill{height:100%;background:var(--b2c);border-radius:8px;min-width:4px;}
+.bar__val{font-weight:700;color:var(--charcoal);font-variant-numeric:tabular-nums;min-width:46px;text-align:right;}
+@media(max-width:560px){.bar{grid-template-columns:70px 1fr auto;gap:10px;}}
 </style>
 </head>
 <body>
@@ -399,12 +409,12 @@ tr.danger td:first-child{box-shadow:inset 3px 0 0 var(--rose);}
   <a class="brand" href="/#top">Venkatesh Gupta</a>
   <nav class="tabs">
     <a class="tab" href="#problem">Problem</a>
-    <a class="tab" href="#cost">Cost</a>
+    <a class="tab" href="#releases">Releases</a>
     <a class="tab" href="#results">Results</a>
   </nav>
   <div class="head-actions">
     <button class="btn-icon" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">&#9790;</button>
-    <a class="btn btn--primary" href="https://docs.google.com/document/d/1U3zYWVJKqAjjQKPwYXAXWg3O7WdJQxIfQor8aee0seM/edit" target="_blank" rel="noopener">Read the doc &#8599;</a>
+    <a class="btn btn--primary" href="https://docs.google.com/document/d/1hy1Vegq4ZH8vPO2sxT0_RhPFUo6EkrOJ6ivRSut_kMk/edit" target="_blank" rel="noopener">Read the doc &#8599;</a>
   </div>
 </header>
 
@@ -414,11 +424,11 @@ tr.danger td:first-child{box-shadow:inset 3px 0 0 var(--rose);}
       <div class="toc__group">
         <p class="toc__h">In 60 seconds</p>
         <div class="toc__list">
-          <a class="toc__num" href="#results"><span class="n">1</span><span class="t">Results<span class="s">71% fewer cases, ~$5.7M saved</span></span></a>
+          <a class="toc__num" href="#results"><span class="n">1</span><span class="t">Results<span class="s">95% fewer cases, ~$3.1M saved</span></span></a>
           <a class="toc__num" href="#problem"><span class="n">2</span><span class="t">The problem<span class="s">A ticket and up to 7 days</span></span></a>
-          <a class="toc__num" href="#flow"><span class="n">3</span><span class="t">Before &amp; after<span class="s">One automated migration</span></span></a>
-          <a class="toc__num" href="#merge"><span class="n">4</span><span class="t">The merge<span class="s">Only learning data moves</span></span></a>
-          <a class="toc__num" href="#cost"><span class="n">5</span><span class="t">The cost math<span class="s">54 people to 16</span></span></a>
+          <a class="toc__num" href="#releases"><span class="n">3</span><span class="t">Three releases<span class="s">2,900 to 140 cases a month</span></span></a>
+          <a class="toc__num" href="#v2"><span class="n">4</span><span class="t">The V2 fix<span class="s">Why 850 cases still came</span></span></a>
+          <a class="toc__num" href="#cost"><span class="n">5</span><span class="t">The cost math<span class="s">54 people to 3</span></span></a>
         </div>
       </div>
       <div class="toc__group">
@@ -429,6 +439,7 @@ tr.danger td:first-child{box-shadow:inset 3px 0 0 var(--rose);}
           <a class="toc__plain" href="#flow">Before and after</a>
           <a class="toc__plain" href="#personas">Who uses it</a>
           <a class="toc__plain" href="#merge">What a merge moves</a>
+          <a class="toc__plain" href="#releases">Three releases</a>
           <a class="toc__plain" href="#cost">The cost math</a>
           <a class="toc__plain" href="#results">Results</a>
         </div>
@@ -440,10 +451,10 @@ tr.danger td:first-child{box-shadow:inset 3px 0 0 var(--rose);}
         <a class="backlink" href="/#work">&#8592; All work</a>
         <div class="cshero__meta"><span class="chip chip--b2b">B2B</span> <b>ServiceNow</b> &middot; Enterprise SaaS &middot; Identity</div>
         <h1 class="cshero__title">Self-serve identity management for 4M+ users</h1>
-        <p class="cshero__metric"><mark class="hl">7 days &#8594; 4 hours</mark> to merge an ID or change an email, and about $5.7M a year in support avoided.</p>
-        <p class="cshero__lede">External users had to raise a support ticket to merge their IDs or change their email, up to 7 days of manual work across several systems. I built self-serve ID merge and email change into <strong>Universal Profile</strong>.</p>
+        <p class="cshero__metric"><mark class="hl">2,900 &#8594; 140 support cases a month</mark>, 95% fewer over three releases, and about $3.1M a year avoided.</p>
+        <p class="cshero__lede">External users had to raise a support ticket to merge their IDs or change their email, up to 7 days of manual work across several systems. I shipped self-serve ID merge and email change in <strong>Universal Profile</strong>, then two more releases that fixed why users still raised cases.</p>
         <div class="hero-cta">
-          <a class="btn btn--primary" href="https://docs.google.com/document/d/1U3zYWVJKqAjjQKPwYXAXWg3O7WdJQxIfQor8aee0seM/edit" target="_blank" rel="noopener">Read the doc &#8599;</a>
+          <a class="btn btn--primary" href="https://docs.google.com/document/d/1hy1Vegq4ZH8vPO2sxT0_RhPFUo6EkrOJ6ivRSut_kMk/edit" target="_blank" rel="noopener">Read the doc &#8599;</a>
           <a class="btn btn--ghost" href="#results">See the results &#8595;</a>
         </div>
         <dl class="cshero__metarow">
@@ -494,7 +505,7 @@ tr.danger td:first-child{box-shadow:inset 3px 0 0 var(--rose);}
             <span class="arrow" aria-hidden="true">&rarr;</span>
             <div class="node node--out ok"><b>Done</b><span class="node__s">about 4 hours</span></div>
           </div>
-          <p class="flow__note">Edge cases only still reach support, about 850 cases a month. The manual hand-offs between systems became one automated migration.</p>
+          <p class="flow__note">Only edge cases still reach support. The manual hand-offs between systems became one automated migration.</p>
         </figure>
       </section>
 
@@ -526,11 +537,7 @@ tr.danger td:first-child{box-shadow:inset 3px 0 0 var(--rose);}
               <div class="merge__tag">Target ID (Y)</div>
               <div class="merge__sub">the ID that stays</div>
               <ul class="merge__list">
-                <li>Email</li>
-                <li>Core profile</li>
-                <li>Community data</li>
-                <li>Developer instance</li>
-                <li>Preferences</li>
+                <li>Email</li><li>Core profile</li><li>Community data</li><li>Developer instance</li><li>Preferences</li>
               </ul>
             </div>
             <div class="merge__op" aria-hidden="true">=</div>
@@ -547,30 +554,66 @@ tr.danger td:first-child{box-shadow:inset 3px 0 0 var(--rose);}
         </figure>
       </section>
 
+      <section class="section wrap" id="releases">
+        <p class="kicker">Three releases</p>
+        <h2 class="display display--3">From 2,900 cases a month to 140.</h2>
+        <div class="prose">
+          <p>About <strong>2,800 ID requests</strong> come in a month, roughly 33,600 a year. Shipping self-serve was V1; the next two releases went after why people still raised a ticket. Self-serve handled <strong>70% after V1, 93% after V2, and 95% after V3</strong>.</p>
+        </div>
+        <div class="bars reveal" role="img" aria-label="Monthly support cases: 2,900 before, 850 after V1, 200 after V2, 140 after V3">
+          <div class="bar"><div class="bar__label"><b>Before</b></div><div class="bar__track"><div class="bar__fill" style="width:100%;background:var(--stone);"></div></div><div class="bar__val">2,900</div></div>
+          <div class="bar"><div class="bar__label">After <b>V1</b></div><div class="bar__track"><div class="bar__fill" style="width:29.3%;"></div></div><div class="bar__val">850</div></div>
+          <div class="bar"><div class="bar__label">After <b>V2</b></div><div class="bar__track"><div class="bar__fill" style="width:6.9%;"></div></div><div class="bar__val">200</div></div>
+          <div class="bar"><div class="bar__label">After <b>V3</b></div><div class="bar__track"><div class="bar__fill" style="width:4.8%;"></div></div><div class="bar__val">140</div></div>
+        </div>
+        <p class="flow__note" style="text-align:left;">Monthly support cases, before and after each release.</p>
+
+        <p class="subhead" id="v1">V1 &middot; self-serve merge and email change</p>
+        <div class="prose"><p>Users could merge IDs and change their email themselves in Universal Profile, with data moving across systems in about 4 hours. <strong>Result: 2,900 to 850 cases a month, 71% fewer.</strong></p></div>
+
+        <p class="subhead" id="v2">V2 &middot; fixing why 850 cases still came in</p>
+        <div class="prose"><p>The remaining cases had four causes. Three were product problems I could fix.</p></div>
+        <div class="tbl-wrap reveal">
+          <table>
+            <thead><tr><th>Cause</th><th>Share</th><th>What users hit</th><th>Fix in V2</th></tr></thead>
+            <tbody>
+              <tr><td><b>Couldn't find the feature</b></td><td>60%</td><td>It sat three clicks deep in Profile</td><td>Link sent when a case is raised; shared by NAVA, the assistant; a card in SNU, where 90% of users start; and moved onto the profile homepage</td></tr>
+              <tr><td><b>Didn't understand the words</b></td><td>20%</td><td>"Merge" and "update" read like database terms; users meant "move my achievements"</td><td>Plain labels: "Merge achievements from another account" and "Change this account's email"</td></tr>
+              <tr><td><b>Lost access to the old ID</b></td><td>13%</td><td>Left the company, with no MFA on the old ID</td><td>Still needs a manual identity check</td></tr>
+              <tr><td><b>Bugs</b></td><td>7%</td><td>Assorted defects in the flow</td><td>Fixed</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose"><p>After V2 both actions sat on the profile homepage, in plain words. <strong>Result: 850 to 200 cases a month, 76% fewer.</strong></p></div>
+
+        <p class="subhead" id="v3">V3 &middot; achievement transfers for people leaving a company</p>
+        <div class="prose"><p>As more users left their employers, more asked to move achievements from a company ID to a personal one. About <strong>60% ask before leaving</strong>, while they still have access, and can self-serve; V3 opened that path for them. The other <strong>40% ask after leaving</strong>, with no MFA on the old ID, and still need a manual identity check. <strong>Result: 200 to 140 cases a month, 30% fewer.</strong></p></div>
+      </section>
+
       <section class="section wrap" id="cost">
         <p class="kicker">The cost math</p>
-        <h2 class="display display--3">V1 cut the work from 54 people to 16.</h2>
+        <h2 class="display display--3">From 54 people to 3.</h2>
         <div class="prose">
           <p>Each case took about <strong>3 hours</strong>: taking the request, raising a ticket in each downstream system, and following up until it was done. The chain of math runs from cases to people to cost.</p>
         </div>
         <div class="ladder reveal">
-          <div class="ladder__r ladder__r--head"><div>Metric</div><div>Before</div><div class="aft">After V1</div></div>
-          <div class="ladder__r"><div class="ladder__m"><b>Support cases a month</b></div><div class="ladder__v">2,900</div><div class="ladder__v aft">850</div></div>
-          <div class="ladder__r"><div class="ladder__m"><b>Hours of work a month</b><span>&times; 3 hours per case</span></div><div class="ladder__v">8,700</div><div class="ladder__v aft">2,550</div></div>
-          <div class="ladder__r"><div class="ladder__m"><b>People needed</b><span>&divide; 160 hours per person a month</span></div><div class="ladder__v">54</div><div class="ladder__v aft">16</div></div>
-          <div class="ladder__r"><div class="ladder__m"><b>Cost a year</b><span>&times; $150K per person a year</span></div><div class="ladder__v">$8.1M</div><div class="ladder__v aft">$2.4M</div></div>
+          <div class="ladder__r ladder__r--head"><div>Metric</div><div>Before</div><div class="aft">After V3</div></div>
+          <div class="ladder__r"><div class="ladder__m"><b>Support cases a month</b></div><div class="ladder__v">2,900</div><div class="ladder__v aft">140</div></div>
+          <div class="ladder__r"><div class="ladder__m"><b>Hours of work a month</b><span>&times; 3 hours per case</span></div><div class="ladder__v">8,700</div><div class="ladder__v aft">420</div></div>
+          <div class="ladder__r"><div class="ladder__m"><b>People needed</b><span>&divide; 160 hours per person a month</span></div><div class="ladder__v">54</div><div class="ladder__v aft">3</div></div>
+          <div class="ladder__r"><div class="ladder__m"><b>Cost a year</b><span>&times; $60K blended per person a year</span></div><div class="ladder__v">$3.2M</div><div class="ladder__v aft">$0.2M</div></div>
         </div>
-        <p class="flow__note" style="text-align:left;">Figures are rounded; 54.4 people rounds to 54. The gap is about $5.7M a year.</p>
+        <p class="flow__note" style="text-align:left;">Cost avoided is about $3.1M a year: (54 &#8722; 3) &times; $60K. $60K is a blended yearly cost for the support workforce across India, Ireland, the US and APAC. People are rounded: 54.4 to 54, and 2.6 up to 3.</p>
       </section>
 
       <section class="section wrap" id="results">
         <p class="kicker">Results</p>
-        <h2 class="display display--3">71% fewer cases, <mark class="hl">about $5.7M saved a year.</mark></h2>
+        <h2 class="display display--3">95% fewer cases, <mark class="hl">about $3.1M saved a year.</mark></h2>
         <ul class="blist blist--check">
-          <li><span class="lead">71% fewer support cases</span>, from 2,900 to 850 a month.</li>
-          <li><span class="lead">6,150 hours a month</span> of manual work avoided.</li>
-          <li><span class="lead">38 people&#8217;s worth of work freed</span>, from 54 to 16.</li>
-          <li><span class="lead">About $5.7M a year</span> in support cost avoided ($8.1M to $2.4M).</li>
+          <li><span class="lead">95% fewer support cases</span>, from 2,900 to 140 a month, over three releases.</li>
+          <li><span class="lead">51 people&#8217;s worth of work freed</span>, from 54 to 3.</li>
+          <li><span class="lead">About $3.1M a year</span> in support cost avoided.</li>
+          <li><span class="lead">95% of ID requests</span> now self-served, up from 70% after V1.</li>
           <li><span class="lead">7 days to about 4 hours</span> to merge an ID or change an email.</li>
         </ul>
       </section>
@@ -583,7 +626,7 @@ tr.danger td:first-child{box-shadow:inset 3px 0 0 var(--rose);}
   <div class="foot-in">
     <p class="status"><span class="dot"></span> Based in &#127470;&#127475; &middot; Open to senior PM roles</p>
     <nav class="foot-links">
-      <a href="https://docs.google.com/document/d/1U3zYWVJKqAjjQKPwYXAXWg3O7WdJQxIfQor8aee0seM/edit" target="_blank" rel="noopener">Full write-up &#8599;</a>
+      <a href="https://docs.google.com/document/d/1hy1Vegq4ZH8vPO2sxT0_RhPFUo6EkrOJ6ivRSut_kMk/edit" target="_blank" rel="noopener">Full write-up &#8599;</a>
       <a href="#top">Back to top &#8593;</a>
     </nav>
   </div>
