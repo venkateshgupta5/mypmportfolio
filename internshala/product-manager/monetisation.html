@@ -115,6 +115,7 @@ a:hover{text-decoration:underline;}
   .layout{display:block;padding-inline:0;max-width:none;}
   .toc{display:none;}
   .layout .wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter);}
+  .cshero{max-width:var(--maxw);margin-inline:auto;padding-left:var(--gutter);padding-right:var(--gutter);}
 }
 
 /* ---- sticky header ---- */
@@ -358,6 +359,16 @@ tr.danger td:first-child{box-shadow:inset 3px 0 0 var(--rose);}
 .reveal{opacity:0;transform:translateY(10px);transition:opacity .6s var(--e-out),transform .6s var(--e-out);}
 .reveal.in{opacity:1;transform:none;}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}.reveal{opacity:1;transform:none;}html{scroll-behavior:auto;}}
+</style>
+<style>
+/* mobile QA fixes */
+@media(max-width:560px){
+  .site-head{gap:12px;}
+  .site-head .btn--primary{padding:9px 13px;}
+  .brand{font-size:var(--t-14);}
+  .cshero__title{font-size:2.05rem;line-height:1.12;overflow-wrap:break-word;}
+  .cshero__metric{overflow-wrap:break-word;}
+}
 </style>
 </head>
 <body>
