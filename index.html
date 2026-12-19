@@ -150,8 +150,9 @@ html.dark .site-head{background:rgba(7,15,36,.85);}
   grid-template-columns:minmax(0,360px) minmax(0,1fr);align-items:stretch;
   background:var(--canvas);border:1px solid var(--hairline);border-radius:var(--radius);box-shadow:var(--sh-3);overflow:hidden;}
 .hero__split .hero__card{max-width:none;border:0;border-radius:0;box-shadow:none;}
-.hero-chat{display:flex;min-height:100%;border-right:1px solid var(--hairline);
+.hero-chat{position:relative;overflow:hidden;border-right:1px solid var(--hairline);
   background:linear-gradient(185deg,#dcecfa 0%,#eaf2fb 45%,#f4f8fd 100%);}
+.hero-chat > #vc-mount{position:absolute;inset:0;display:flex;}
 html.dark .hero-chat{background:linear-gradient(185deg,#0a1836 0%,#0a1530 60%,#0a1530 100%);}
 @media(max-width:860px){.hero__split{grid-template-columns:1fr;}.hero-chat{display:none;}}
 .chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;}
