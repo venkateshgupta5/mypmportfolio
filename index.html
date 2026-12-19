@@ -776,16 +776,15 @@ html.dark .wlogo img{background:#fff;}
   window.addEventListener('resize',update,{passive:true});
   update();
 })();
-// copy-to-clipboard (footer email)
+// copy-to-clipboard (footer email) with fallback + guaranteed feedback
 (function(){
+  function legacy(t){try{var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);}catch(e){}}
+  function copy(t){try{if(navigator.clipboard&&navigator.clipboard.writeText){return navigator.clipboard.writeText(t).catch(function(){legacy(t);});}}catch(e){}legacy(t);return Promise.resolve();}
+  function showOk(b){if(b.dataset.ok)return;b.dataset.ok='1';var o=b.innerHTML;b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg>';setTimeout(function(){b.innerHTML=o;delete b.dataset.ok;},1400);}
   document.addEventListener('click',function(e){
     var b=e.target.closest('[data-copy]'); if(!b) return;
     e.preventDefault();
-    var t=b.getAttribute('data-copy');
-    navigator.clipboard&&navigator.clipboard.writeText(t).then(function(){
-      var o=b.innerHTML; b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg>';
-      setTimeout(function(){b.innerHTML=o;},1400);
-    });
+    copy(b.getAttribute('data-copy')); showOk(b);
   });
 })();
 </script>
