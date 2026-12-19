@@ -64,13 +64,13 @@
       acts:["snproto","sn"],
       follow:["Tell me about ServiceNow","What's your biggest impact?"] },
 
-    { keys:["razorpay","reconciliation","recon","upi","payments","fintech","genai","gen ai","finops"],
+    { keys:["razorpay","reconciliation","recon","upi","payments","fintech","finops","payouts"],
       lead:"At Razorpay I owned UPI reconciliation end to end.",
       bullets:[
         "Scaled to <b>1.5 billion transactions a year</b> at <b>99.97% automated</b>, <b>99.99% accuracy</b>.",
         "Moved all <b>7 bank gateways</b> onto a new platform and built a self-serve FinOps dashboard.",
-        "Cut the reconciliation team from <b>12 to 4</b>.",
-        "Shipped the company's <b>first GenAI product</b>."
+        "Cut the reconciliation team from <b>12 to 4</b>, about <b>₹1.2 crore a year</b> saved.",
+        "Built a self-serve FinOps dashboard; failed reconciliation cases down about <b>67%</b>."
       ],
       acts:["rzp"],
       follow:["What's your biggest impact?","Tell me about ServiceNow","Are you open to new roles?"] },
