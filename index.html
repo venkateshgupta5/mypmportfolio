@@ -360,16 +360,19 @@ html.dark .wlogo img{background:#fff;}
 .workcard__title{font-weight:700;color:var(--charcoal);font-size:var(--t-20);letter-spacing:-.015em;margin:12px 0 6px;line-height:1.24;}
 .workcard__desc{color:var(--slate);font-size:var(--t-14);margin:0 0 14px;line-height:1.5;}
 .workcard__cta{color:var(--link);font-weight:600;font-size:var(--t-14);}
-.exp{margin-top:28px;display:grid;gap:18px;}
-.exprow{background:var(--canvas);border:1px solid var(--hairline);border-radius:var(--radius);box-shadow:var(--sh-2);padding:24px 26px;}
-.exprow__top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline;}
-.exprow__co{font-weight:700;color:var(--charcoal);font-size:var(--t-18);letter-spacing:-.01em;}
-.exprow__co .role{color:var(--slate);font-weight:500;}
-.exprow__date{color:var(--steel);font-size:var(--t-14);white-space:nowrap;}
-.exprow__sum{color:var(--slate);font-size:.95rem;margin:10px 0 0;}
-.exprow .chip-row{margin:12px 0 0;}
-.exprow .blist{margin-top:12px;}
-.exprow .blist li{font-size:.95rem;margin:9px 0;}
+.xp{margin:26px 0 0;list-style:none;padding:0;max-width:620px;}
+.xp__item{position:relative;display:grid;grid-template-columns:52px 1fr;column-gap:16px;padding-bottom:24px;}
+.xp__item:last-child{padding-bottom:0;}
+.xp__item:not(:last-child)::before{content:"";position:absolute;left:25px;top:60px;bottom:4px;width:2px;background:var(--hairline);border-radius:2px;}
+.xp__logo{width:52px;height:52px;border-radius:12px;background:#fff;border:1px solid var(--hairline);box-shadow:var(--sh-2);display:grid;place-items:center;padding:8px;z-index:1;}
+.xp__logo img{width:100%;height:100%;object-fit:contain;display:block;}
+.xp__body{padding-top:2px;min-width:0;}
+.xp__role{font-family:var(--ff-display);font-weight:700;font-size:var(--t-18);color:var(--charcoal);margin:0;letter-spacing:-.01em;line-height:1.25;}
+.xp__co{margin:2px 0 0;font-size:.95rem;color:var(--n-ink);display:flex;align-items:center;gap:6px;flex-wrap:wrap;line-height:1.3;}
+.xp__co b{font-weight:600;}
+.xp__co .t{color:var(--steel);font-weight:400;}
+.xp__badge{width:15px;height:15px;flex:none;}
+.xp__date{margin:3px 0 0;font-size:var(--t-14);color:var(--steel);}
 .foot-big{background:var(--canvas);border-top:1px solid var(--hairline);margin-top:8px;}
 .foot-big .wrap{padding-block:48px;}
 .foot-big h2{font-family:var(--ff-display);font-size:var(--fs-d3);font-weight:700;letter-spacing:-.02em;color:var(--charcoal);margin:0 0 10px;}
@@ -568,48 +571,45 @@ html.dark .wlogo img{background:#fff;}
   <section class="section wrap" id="experience">
     <p class="kicker">Experience</p>
     <h2 class="display display--3">7+ years across SaaS, fintech and marketplaces.</h2>
-    <div class="exp">
+    <ol class="xp reveal">
 
-      <div class="exprow reveal">
-        <div class="exprow__top"><div class="exprow__co">ServiceNow <span class="role">&middot; Senior Product Manager</span></div><div class="exprow__date">Feb 2024 &ndash; present</div></div>
-        <p class="exprow__sum">User lifecycle management and a LinkedIn-style profile for 4M+ users on a multi-tenant identity platform.</p>
-        <div class="chip-row"><span class="chip chip--b2b">Enterprise SaaS</span><span class="chip chip--sky">Identity</span></div>
-        <ul class="blist">
-          <li>Self-serve identity workflows cut support cases by <strong>95%</strong> (2,900 to 140 a month) and avoided about <strong>$3.1M a year</strong>, cutting the team from 54 to 3.</li>
-          <li>Unified profile for 4M+ users drove <strong>1M+ monthly visitors</strong> at <strong>80%+ CSAT</strong>.</li>
-          <li>0&#8594;1 tenant-aware account relationship platform powering <strong>$20M+</strong> in downstream workflows and 10M+ monthly API calls.</li>
-        </ul>
-      </div>
+      <li class="xp__item">
+        <div class="xp__logo"><img src="/assets/logos/servicenow.png" alt="ServiceNow"></div>
+        <div class="xp__body">
+          <h3 class="xp__role">Senior Product Manager</h3>
+          <p class="xp__co"><b>ServiceNow</b> <svg class="xp__badge" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#e7a917"/><path d="M8 12.5l2.4 2.4L16 9" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> <span class="t">&middot; Full-time</span></p>
+          <p class="xp__date">Feb 2024 &ndash; Present &middot; 2 yrs 10 mos</p>
+        </div>
+      </li>
 
-      <div class="exprow reveal">
-        <div class="exprow__top"><div class="exprow__co">Razorpay <span class="role">&middot; Product Manager 2</span></div><div class="exprow__date">Mar 2022 &ndash; Jan 2024</div></div>
-        <p class="exprow__sum">Payments developer experience and reconciliation, serving 5M+ merchants across India and South-East Asia.</p>
-        <div class="chip-row"><span class="chip chip--b2b">Fintech</span><span class="chip chip--sky">Dev experience</span><span class="chip chip--role">GenAI</span></div>
-        <ul class="blist">
-          <li>Rebuilt UPI reconciliation to <strong>99.97% automated</strong> at <strong>99.99% accuracy</strong> across <strong>1.5 billion transactions a year</strong>, cutting the team from 12 to 4.</li>
-          <li>Shipped Razorpay's <strong>first GenAI product</strong>: a RAG chatbot handling 220K+ queries/month at 93% effectiveness.</li>
-          <li>Built a 0&#8594;1 self-serve developer console; lifted docs search success from <strong>47% to 89%</strong>.</li>
-        </ul>
-      </div>
+      <li class="xp__item">
+        <div class="xp__logo"><img src="/assets/logos/razorpay.png" alt="Razorpay"></div>
+        <div class="xp__body">
+          <h3 class="xp__role">Product Manager 2</h3>
+          <p class="xp__co"><b>Razorpay</b> <svg class="xp__badge" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#e7a917"/><path d="M8 12.5l2.4 2.4L16 9" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> <span class="t">&middot; Full-time</span></p>
+          <p class="xp__date">Mar 2022 &ndash; Jan 2024 &middot; 1 yr 11 mos</p>
+        </div>
+      </li>
 
-      <div class="exprow reveal">
-        <div class="exprow__top"><div class="exprow__co">Internshala <span class="role">&middot; Product Manager 2</span></div><div class="exprow__date">Sep 2019 &ndash; Feb 2022</div></div>
-        <p class="exprow__sum">Owned the employer side of the marketplace: onboarding, hiring funnel and monetisation for 450k+ recruiters and 11M+ job-seekers.</p>
-        <div class="chip-row"><span class="chip chip--mint">Marketplace</span><span class="chip chip--gray">Monetisation</span></div>
-        <ul class="blist">
-          <li>Launched <strong>Internshala Fresher Jobs</strong> (0&#8594;1), a new growth vertical.</li>
-          <li>Took employer monetisation from <strong>&#8377;0 to &#8377;2 crore ARR</strong> in six months, two-thirds from subscriptions.</li>
-          <li>Trust &amp; safety: app rating <strong>3.6 &#8594; 4.2</strong>, fraud complaints down 43%.</li>
-        </ul>
-      </div>
+      <li class="xp__item">
+        <div class="xp__logo"><img src="/assets/logos/internshala.png" alt="Internshala"></div>
+        <div class="xp__body">
+          <h3 class="xp__role">Product Manager 2</h3>
+          <p class="xp__co"><b>Internshala</b> <svg class="xp__badge" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#e7a917"/><path d="M8 12.5l2.4 2.4L16 9" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> <span class="t">&middot; Full-time</span></p>
+          <p class="xp__date">Sep 2019 &ndash; Feb 2022 &middot; 2 yrs 6 mos</p>
+        </div>
+      </li>
 
-      <div class="exprow reveal">
-        <div class="exprow__top"><div class="exprow__co">Frontbench <span class="role">&middot; Co-Founder</span></div><div class="exprow__date">Sep 2018 &ndash; Aug 2019</div></div>
-        <p class="exprow__sum">Built a 1:1 mentorship marketplace for students; 1,500+ sessions a month, 30K+ MAU at zero CAC.</p>
-        <div class="chip-row"><span class="chip chip--gray">0&#8594;1</span><span class="chip chip--gray">Marketplace</span></div>
-      </div>
+      <li class="xp__item">
+        <div class="xp__logo"><img src="/assets/logos/frontbench.png" alt="Frontbench"></div>
+        <div class="xp__body">
+          <h3 class="xp__role">Co-Founder</h3>
+          <p class="xp__co"><b>Frontbench</b> <svg class="xp__badge" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#e7a917"/><path d="M8 12.5l2.4 2.4L16 9" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> <span class="t">&middot; Self-employed</span></p>
+          <p class="xp__date">Sep 2018 &ndash; Aug 2019 &middot; 1 yr</p>
+        </div>
+      </li>
 
-    </div>
+    </ol>
   </section>
 </main>
 
