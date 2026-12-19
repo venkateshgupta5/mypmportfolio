@@ -1,11 +1,12 @@
 /* ============================================================
    Venkatesh Gupta · portfolio conversational assistant
    Curated, keyword-routed answers drawn from the case studies.
+   Two render modes: floating bar (default) + inline column (#vc-mount).
    No backend; fully client-side.
    ============================================================ */
 (function(){
   "use strict";
-  if (document.querySelector('.vc')) return;
+  if (window.__vcInit) return; window.__vcInit = true;
 
   var EMAIL = "mailto:venkateshgupta1800@gmail.com?subject=Hello%20from%20your%20portfolio";
   var LINKEDIN = "https://www.linkedin.com/in/vg50/";
@@ -22,7 +23,6 @@
     fb:   {label:"Read the post-mortem", href:"/frontbench/product-manager/shutdown"}
   };
 
-  // intents, checked in order; first keyword hit wins
   var INTENTS = [
     { keys:["biggest impact","impact","best work","most proud","proud","achievement","results","highlight"],
       lead:"Measurable business outcomes across SaaS, fintech and marketplaces.",
@@ -145,7 +145,7 @@
   };
 
   var INTRO = {
-    lead:"Hi, I'm Venkatesh's assistant. Ask me anything about his work.",
+    lead:"Hi, I'm Venkatesh's assistant. I answer with real numbers from his case studies, ask me anything.",
     bullets:[],
     acts:[],
     follow:["What's your biggest impact?","Tell me about ServiceNow","Why did Frontbench shut down?","Are you open to new roles?"]
@@ -165,135 +165,126 @@
     return FALLBACK;
   }
 
-  // ---- build DOM ----
   var ICON = {
     mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
     cv:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V4h12v5M6 18h12v3H6zM6 18a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2"/><path d="M8 14h.01"/></svg>',
     send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>'
   };
 
-  var root = document.createElement('div');
-  root.className = 'vc';
-  root.innerHTML =
-    '<div class="vc-panel" role="dialog" aria-label="Chat with Venkatesh\'s assistant">'+
-      '<div class="vc-head"><div class="t">Screening Venkatesh?<small>Ask anything about his work</small></div>'+
-      '<button class="vc-x" aria-label="Close">&#10005;</button></div>'+
-      '<div class="vc-msgs"></div>'+
-    '</div>'+
-    '<form class="vc-bar">'+
-      '<input class="vc-input" type="text" autocomplete="off" aria-label="Ask about Venkatesh\'s work" placeholder="Ask anything about my work...">'+
-      '<div class="vc-tools">'+
-        '<button type="button" class="vc-tbtn vc-mic" title="Voice input" aria-label="Voice input">'+ICON.mic+'</button>'+
-        '<a class="vc-tbtn vc-cv" href="'+CV+'" target="_blank" rel="noopener" title="Open CV">'+ICON.cv+'CV</a>'+
-        '<button type="submit" class="vc-send" title="Send" aria-label="Send">'+ICON.send+'</button>'+
+  function build(opts){
+    var inline = !!opts.inline;
+    var root = document.createElement('div');
+    root.className = 'vc ' + (inline ? 'vc--inline' : 'vc--float');
+    root.innerHTML =
+      '<div class="vc-panel" role="dialog" aria-label="Chat with Venkatesh\'s assistant">'+
+        '<div class="vc-head"><div class="t">Screening Venkatesh?<small>Ask anything about his work</small></div>'+
+        '<button class="vc-x" aria-label="Close">&#10005;</button></div>'+
+        '<div class="vc-msgs"></div>'+
       '</div>'+
-    '</form>';
-  document.body.appendChild(root);
+      '<form class="vc-bar">'+
+        '<input class="vc-input" type="text" autocomplete="off" aria-label="Ask about Venkatesh\'s work" placeholder="Ask anything about my work...">'+
+        '<div class="vc-tools">'+
+          '<button type="button" class="vc-tbtn vc-mic" title="Voice input" aria-label="Voice input">'+ICON.mic+'</button>'+
+          '<a class="vc-tbtn vc-cv" href="'+CV+'" target="_blank" rel="noopener" title="Open CV">'+ICON.cv+'CV</a>'+
+          '<button type="submit" class="vc-send" title="Send" aria-label="Send">'+ICON.send+'</button>'+
+        '</div>'+
+      '</form>';
+    opts.container.appendChild(root);
 
-  var panel = root.querySelector('.vc-panel');
-  var msgs  = root.querySelector('.vc-msgs');
-  var form  = root.querySelector('.vc-bar');
-  var input = root.querySelector('.vc-input');
-  var micBtn= root.querySelector('.vc-mic');
-  var seeded = false;
+    var panel = root.querySelector('.vc-panel');
+    var msgs  = root.querySelector('.vc-msgs');
+    var form  = root.querySelector('.vc-bar');
+    var input = root.querySelector('.vc-input');
+    var micBtn= root.querySelector('.vc-mic');
+    var seeded = false;
 
-  function scrollDown(){ msgs.scrollTop = msgs.scrollHeight; }
-  function openPanel(){
-    if(!root.classList.contains('open')){ root.classList.add('open'); }
-    if(!seeded){ seeded = true; botSay(INTRO); }
-  }
-  function closePanel(){ root.classList.remove('open'); }
-
-  function addUser(text){
-    var d = document.createElement('div'); d.className='vc-msg user'; d.textContent=text;
-    msgs.appendChild(d); scrollDown();
-  }
-
-  function actEl(key){
-    var a = ACT[key]; if(!a) return null;
-    var tag = a.href ? 'a' : 'button';
-    var el = document.createElement(tag);
-    el.className = 'vc-act'+(a.dark?' vc-act--dark':'');
-    el.textContent = a.label;
-    if(a.href){ el.href=a.href; if(a.blank){el.target='_blank';el.rel='noopener';} }
-    return el;
-  }
-
-  function renderBot(payload){
-    var wrap = document.createElement('div'); wrap.className='vc-msg bot';
-    if(payload.lead){ var p=document.createElement('p'); p.className='vc-lead'; p.textContent=payload.lead; wrap.appendChild(p); }
-    if(payload.bullets && payload.bullets.length){
-      var ul=document.createElement('ul'); ul.className='vc-bul';
-      payload.bullets.forEach(function(b){ var li=document.createElement('li'); li.innerHTML=b; ul.appendChild(li); });
-      wrap.appendChild(ul);
+    function scrollDown(){ msgs.scrollTop = msgs.scrollHeight; }
+    function openPanel(){
+      if(!root.classList.contains('open')) root.classList.add('open');
+      if(!seeded){ seeded = true; renderBot(INTRO); }
     }
-    if(payload.acts && payload.acts.length){
-      var ac=document.createElement('div'); ac.className='vc-acts';
-      payload.acts.forEach(function(k){ var e=actEl(k); if(e) ac.appendChild(e); });
-      wrap.appendChild(ac);
+    function addUser(text){
+      var d=document.createElement('div'); d.className='vc-msg user'; d.textContent=text;
+      msgs.appendChild(d); scrollDown();
     }
-    if(payload.follow && payload.follow.length){
-      var fw=document.createElement('div'); fw.className='vc-follow';
-      payload.follow.forEach(function(q){
-        var b=document.createElement('button'); b.type='button'; b.className='vc-fq';
-        b.innerHTML='<span class="i">&#9679;</span><span>'+q+'</span>';
-        b.addEventListener('click',function(){ ask(q); });
-        fw.appendChild(b);
-      });
-      wrap.appendChild(fw);
+    function actEl(key){
+      var a=ACT[key]; if(!a) return null;
+      var el=document.createElement(a.href?'a':'button');
+      el.className='vc-act'+(a.dark?' vc-act--dark':''); el.textContent=a.label;
+      if(a.href){ el.href=a.href; if(a.blank){el.target='_blank';el.rel='noopener';} }
+      return el;
     }
-    msgs.appendChild(wrap); scrollDown();
-  }
+    function renderBot(payload){
+      var wrap=document.createElement('div'); wrap.className='vc-msg bot';
+      if(payload.lead){ var p=document.createElement('p'); p.className='vc-lead'; p.textContent=payload.lead; wrap.appendChild(p); }
+      if(payload.bullets && payload.bullets.length){
+        var ul=document.createElement('ul'); ul.className='vc-bul';
+        payload.bullets.forEach(function(b){ var li=document.createElement('li'); li.innerHTML=b; ul.appendChild(li); });
+        wrap.appendChild(ul);
+      }
+      if(payload.acts && payload.acts.length){
+        var ac=document.createElement('div'); ac.className='vc-acts';
+        payload.acts.forEach(function(k){ var e=actEl(k); if(e) ac.appendChild(e); });
+        wrap.appendChild(ac);
+      }
+      if(payload.follow && payload.follow.length){
+        var fw=document.createElement('div'); fw.className='vc-follow';
+        payload.follow.forEach(function(q){
+          var b=document.createElement('button'); b.type='button'; b.className='vc-fq';
+          b.innerHTML='<span class="i">&#9679;</span><span>'+q+'</span>';
+          b.addEventListener('click',function(){ ask(q); });
+          fw.appendChild(b);
+        });
+        wrap.appendChild(fw);
+      }
+      msgs.appendChild(wrap); scrollDown();
+    }
+    function botSay(payload){
+      var t=document.createElement('div'); t.className='vc-typing'; t.innerHTML='<i></i><i></i><i></i>';
+      msgs.appendChild(t); scrollDown();
+      setTimeout(function(){ t.remove(); renderBot(payload); }, 520);
+    }
+    function ask(q){ openPanel(); addUser(q); botSay(route(q)); }
 
-  function botSay(payload){
-    var t=document.createElement('div'); t.className='vc-typing'; t.innerHTML='<i></i><i></i><i></i>';
-    msgs.appendChild(t); scrollDown();
-    setTimeout(function(){ t.remove(); renderBot(payload); }, 520);
-  }
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var q=input.value.trim();
+      if(!q){ openPanel(); return; }
+      input.value=''; ask(q);
+    });
+    if(!inline) input.addEventListener('focus', openPanel);
+    root.querySelector('.vc-x').addEventListener('click', function(){ root.classList.remove('open'); });
+    if(!inline) document.addEventListener('keydown', function(e){ if(e.key==='Escape') root.classList.remove('open'); });
 
-  function ask(q){
-    openPanel();
-    addUser(q);
-    botSay(route(q));
-  }
-
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    var q = input.value.trim();
-    if(!q){ openPanel(); return; }
-    input.value='';
-    ask(q);
-  });
-  input.addEventListener('focus', openPanel);
-  root.querySelector('.vc-x').addEventListener('click', closePanel);
-  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closePanel(); });
-
-  // rotating placeholder when idle
-  var pi=0, rot;
-  function startRot(){
-    stopRot();
-    rot=setInterval(function(){
+    // rotating placeholder when idle
+    var pi=0;
+    setInterval(function(){
       if(document.activeElement===input || input.value) return;
       pi=(pi+1)%PLACEHOLDERS.length; input.placeholder=PLACEHOLDERS[pi];
     }, 3200);
-  }
-  function stopRot(){ if(rot) clearInterval(rot); }
-  startRot();
 
-  // voice input (Web Speech API, graceful if unsupported)
-  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if(!SR){ micBtn.style.display='none'; }
-  else {
-    var rec=new SR(); rec.lang='en-US'; rec.interimResults=false; rec.maxAlternatives=1;
-    var listening=false;
-    micBtn.addEventListener('click', function(){
-      if(listening){ rec.stop(); return; }
-      try{ rec.start(); }catch(e){}
-    });
-    rec.onstart=function(){ listening=true; micBtn.classList.add('rec'); openPanel(); };
-    rec.onend=function(){ listening=false; micBtn.classList.remove('rec'); };
-    rec.onresult=function(ev){
-      var t=ev.results[0][0].transcript; if(t){ ask(t); }
-    };
+    // voice input
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if(!SR){ micBtn.style.display='none'; }
+    else {
+      var rec=new SR(); rec.lang='en-US'; rec.interimResults=false; rec.maxAlternatives=1;
+      var listening=false;
+      micBtn.addEventListener('click', function(){ if(listening){rec.stop();return;} try{rec.start();}catch(e){} });
+      rec.onstart=function(){ listening=true; micBtn.classList.add('rec'); openPanel(); };
+      rec.onend=function(){ listening=false; micBtn.classList.remove('rec'); };
+      rec.onresult=function(ev){ var t=ev.results[0][0].transcript; if(t) ask(t); };
+    }
+
+    // inline mode: always open, pre-seeded with a short sample conversation
+    if(inline){
+      root.classList.add('open'); seeded = true;
+      renderBot({lead:"Hi, I'm Venkatesh's assistant. I answer with real numbers from his case studies.", acts:[], follow:[]});
+      addUser("What's your biggest impact?");
+      renderBot(INTENTS[0]);
+    }
   }
+
+  var mount = document.getElementById('vc-mount');
+  if(mount){ document.documentElement.classList.add('has-inline-chat'); build({inline:true, container:mount}); }
+  build({inline:false, container:document.body});
 })();

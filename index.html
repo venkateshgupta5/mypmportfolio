@@ -146,6 +146,14 @@ html.dark .site-head{background:rgba(7,15,36,.85);}
 .hero__card{position:relative;z-index:1;max-width:900px;width:100%;
   background:var(--canvas);border:1px solid var(--hairline);border-radius:var(--radius);box-shadow:var(--sh-3);
   padding:clamp(28px,5vw,56px);}
+.hero__split{position:relative;z-index:1;width:100%;max-width:1180px;display:grid;
+  grid-template-columns:minmax(0,360px) minmax(0,1fr);align-items:stretch;
+  background:var(--canvas);border:1px solid var(--hairline);border-radius:var(--radius);box-shadow:var(--sh-3);overflow:hidden;}
+.hero__split .hero__card{max-width:none;border:0;border-radius:0;box-shadow:none;}
+.hero-chat{display:flex;min-height:100%;border-right:1px solid var(--hairline);
+  background:linear-gradient(185deg,#dcecfa 0%,#eaf2fb 45%,#f4f8fd 100%);}
+html.dark .hero-chat{background:linear-gradient(185deg,#0a1836 0%,#0a1530 60%,#0a1530 100%);}
+@media(max-width:860px){.hero__split{grid-template-columns:1fr;}.hero-chat{display:none;}}
 .chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;}
 .hero h1{font-family:var(--ff-display);color:var(--charcoal);font-weight:600;line-height:1.07;letter-spacing:-.03em;
   font-size:var(--fs-d1);margin:0 0 20px;}
@@ -421,6 +429,8 @@ tr.danger td:first-child{box-shadow:inset 3px 0 0 var(--rose);}
 
 <main id="top">
   <section class="hero" id="overview">
+    <div class="hero__split">
+      <aside class="hero-chat" aria-label="Chat with Venkatesh's assistant"><div id="vc-mount"></div></aside>
     <div class="hero__card home-hero reveal">
       <p class="eyebrow">Senior Product Manager &middot; 7+ years &middot; 1x founder</p>
       <div class="chip-row">
@@ -450,6 +460,7 @@ tr.danger td:first-child{box-shadow:inset 3px 0 0 var(--rose);}
         <p class="worked__label">Worked with</p>
         <div class="worked__row"><span>ServiceNow</span><span>Razorpay</span><span>Internshala</span><span>Frontbench</span></div>
       </div>
+    </div>
     </div>
   </section>
 

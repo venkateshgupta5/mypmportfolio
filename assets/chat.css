@@ -87,3 +87,17 @@ html.dark .vc-typing{background:#132244;}html.dark .vc-typing i{background:#5a6b
   .social-dock{bottom:92px;}
 }
 @media print{.vc{display:none;}}
+
+/* ---- inline mode (homepage hero left column) ---- */
+.vc--inline{position:static;left:auto;right:auto;bottom:auto;transform:none;width:100%;height:100%;display:flex;flex-direction:column;min-height:460px;}
+.vc--inline .vc-panel{display:flex;opacity:1;transform:none;flex:1 1 auto;margin:0;border:0;border-radius:0;
+  box-shadow:none;background:transparent;max-height:none;min-height:0;}
+.vc--inline .vc-head{border-bottom-color:rgba(20,20,15,.08);background:transparent;}
+.vc--inline .vc-x{display:none;}
+.vc--inline .vc-msgs{flex:1 1 auto;}
+.vc--inline .vc-bar{margin:0 14px 14px;border-radius:16px;}
+html.dark .vc--inline .vc-head{border-bottom-color:rgba(255,255,255,.1);}
+
+/* on desktop the inline chat replaces the floating bar; on mobile use floating */
+@media(min-width:861px){ html.has-inline-chat .vc--float{display:none;} }
+@media(max-width:860px){ .vc--inline{display:none;} }
