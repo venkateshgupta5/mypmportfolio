@@ -33,25 +33,16 @@
         "<b>Frontbench:</b> founded and shut down a mentorship marketplace, a clear-eyed post-mortem on unit economics."
       ],
       acts:["cv","email"],
-      follow:["Why did you shut down your startup Frontbench?","Why should we hire you?","B2B vs B2C: what has been more interesting for you?","Are you open to new roles?"] },
+      follow:["In the age of AI, why should we hire you?","Why did you shut down your startup Frontbench?","Tell me about ServiceNow","Are you open to new roles?"] },
 
-    { keys:["why should we hire","why should i hire","why hire","hire you","shortlist","should we hire","why you"],
+    { keys:["why should we hire","why should i hire","why hire","hire you","shortlist","should we hire","why you","age of ai"],
       lead:"In the age of AI, building is no longer a differentiator.",
       bullets:[
-        "The real differentiators are <b>taste</b>, <b>agency</b>, and the ability to gather <b>qualitative feedback</b>.",
-        "My job as a PM is to leverage <b>7 years</b> of learning and experience to make better product decisions and drive <b>faster GTM</b>."
+        "The real differentiators are <b>taste</b>, <b>agency</b>, and the ability to <b>gather and interpret qualitative feedback</b>.",
+        "As a PM, my core job is to leverage <b>7 years</b> of learning and experience to exercise <b>better judgment</b>, make <b>sharper product decisions</b>, and drive <b>faster GTM</b>."
       ],
       acts:["cv","email"],
-      follow:["What's your biggest impact?","B2B vs B2C: what has been more interesting for you?","Are you open to new roles?"] },
-
-    { keys:["b2b vs b2c","b2c vs b2b","b2b or b2c","b2b vs","b2c vs","more interesting","b2b and b2c","b2b b2c"],
-      lead:"B2B, easily.",
-      bullets:[
-        "I love the craft of building <b>large-scale platform products</b>.",
-        "Building products <b>at scale</b> and thinking in <b>platforms</b> is what I find most interesting."
-      ],
-      acts:["sn","rzp"],
-      follow:["Tell me about ServiceNow","What's your biggest impact?","Why should we hire you?"] },
+      follow:["What's your biggest impact?","Tell me about ServiceNow","Are you open to new roles?"] },
 
     { keys:["servicenow","service now","identity","merge","universal profile","id management","4m","lifecycle"],
       lead:"At ServiceNow I lead user lifecycle and profile for 4M+ users.",
@@ -94,7 +85,7 @@
       acts:["int"],
       follow:["What's your biggest impact?","Why did Frontbench shut down?","How do I reach you?"] },
 
-    { keys:["frontbench","shut","shutdown","failure","fail","startup","founder","founded","mentorship","post-mortem","postmortem","mortem"],
+    { keys:["frontbench","shut down","shutdown","shut it down","startup","founder","founded","mentorship","post-mortem","postmortem","mortem"],
       lead:"I founded Frontbench, a 1:1 mentorship marketplace, and shut it down 11 months in.",
       bullets:[
         "Hit <b>10k users in 90 days at ₹0 CAC</b>, so attention was never the problem.",
@@ -152,26 +143,26 @@
   ];
 
   var FALLBACK = {
-    lead:"I can walk you through Venkatesh's work. What would you like to know?",
+    lead:"Caught me, that one's off the record.",
     bullets:[
-      "ServiceNow, Razorpay and Internshala shipped products.",
-      "Frontbench, the startup he founded and shut down.",
-      "His strengths, or how to get in touch."
+      "I only answer from what's actually on this site and in Venkatesh's resume, no guesses, no hot takes.",
+      "Ask me about his work at ServiceNow, Razorpay, Internshala, or Frontbench and I'll bring the real numbers.",
+      "For opinions, predictions, and spicy takes, that's a conversation for the human himself."
     ],
-    acts:["cv","email"],
-    follow:["What's your biggest impact?","Tell me about ServiceNow","Why did Frontbench shut down?","How do I reach you?"]
+    acts:["email","cv"],
+    follow:["What's your biggest impact?","Tell me about ServiceNow","In the age of AI, why should we hire you?","Are you open to new roles?"]
   };
 
   var INTRO = {
-    lead:"Hi, I'm Venkatesh's assistant. I answer with real numbers from his case studies, ask me anything.",
+    lead:"Hi, I'm Venkatesh's assistant. I answer with real facts from his work and resume, ask away.",
     bullets:[],
     acts:[],
-    follow:["What's your biggest impact?","Why did you shut down your startup Frontbench?","Why should we hire you?","B2B vs B2C: what has been more interesting for you?","Are you open to new roles?"]
+    follow:["What's your biggest impact?","In the age of AI, why should we hire you?","Why did you shut down your startup Frontbench?","Tell me about ServiceNow","Are you open to new roles?"]
   };
 
   var PLACEHOLDERS = [
-    "What's your biggest impact?","Why did you shut down your startup Frontbench?","Why should we hire you?",
-    "B2B vs B2C: what has been more interesting for you?","Are you open to new roles?"
+    "What's your biggest impact?","In the age of AI, why should we hire you?","Why did you shut down your startup Frontbench?",
+    "Tell me about ServiceNow","Are you open to new roles?"
   ];
 
   function route(q){
