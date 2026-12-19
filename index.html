@@ -386,9 +386,35 @@ html.dark .wlogo img{background:#fff;}
   .xp2__dur{width:100%;}
 }
 .foot-big{background:var(--canvas);border-top:1px solid var(--hairline);margin-top:8px;}
-.foot-big .wrap{padding-block:48px;}
-.foot-big h2{font-family:var(--ff-display);font-size:var(--fs-d3);font-weight:700;letter-spacing:-.02em;color:var(--charcoal);margin:0 0 10px;}
-.foot-links-lg{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;}
+.foot-big .wrap{padding-block:56px 40px;}
+.foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;}
+@media(max-width:820px){.foot-grid{grid-template-columns:1fr;gap:34px;}}
+.foot-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--hairline);border-radius:999px;padding:7px 14px;font-size:var(--t-14);font-weight:600;color:var(--charcoal);}
+.foot-head{font-family:var(--ff-display);font-size:var(--fs-d3);font-weight:700;letter-spacing:-.02em;color:var(--charcoal);margin:22px 0 0;line-height:1.1;}
+.foot-head .mut{color:var(--stone);}
+.foot-right{display:flex;flex-direction:column;gap:24px;}
+.foot-contact{display:flex;flex-direction:column;gap:2px;}
+.foot-row{display:flex;align-items:center;gap:14px;padding:11px 6px;border-radius:10px;text-decoration:none;color:var(--n-ink);transition:background var(--dur-fast);}
+.foot-row:hover{background:var(--n-surface);text-decoration:none;}
+.foot-row__ic{color:var(--steel);display:grid;place-items:center;width:20px;height:20px;flex:none;}
+.foot-row__ic svg{width:20px;height:20px;}
+.foot-row__t{flex:1;font-size:var(--t-16);font-weight:500;}
+.foot-row__act{width:36px;height:36px;border-radius:9px;border:1px solid var(--hairline);background:var(--canvas);color:var(--steel);display:grid;place-items:center;flex:none;cursor:pointer;transition:border-color var(--dur-fast),color var(--dur-fast);}
+.foot-row__act svg{width:16px;height:16px;}
+.foot-row__act:hover{border-color:var(--hairline-strong);color:var(--n-ink);}
+.foot-card{display:flex;align-items:center;gap:14px;margin-top:24px;border:1px solid var(--hairline);border-radius:14px;padding:16px 18px;text-decoration:none;color:inherit;transition:border-color var(--dur-fast),box-shadow var(--dur-fast);max-width:460px;}
+.foot-card:hover{border-color:var(--hairline-strong);box-shadow:var(--sh-2);text-decoration:none;}
+.foot-card--note{margin-top:0;}
+.foot-card__ic{width:42px;height:42px;border-radius:10px;background:var(--n-surface);display:grid;place-items:center;color:var(--steel);flex:none;}
+.foot-card__ic svg{width:21px;height:21px;}
+.foot-card b{display:block;font-size:var(--t-16);color:var(--charcoal);font-weight:600;}
+.foot-card small{display:block;color:var(--steel);font-size:var(--t-14);margin-top:2px;}
+.foot-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--hairline);margin-top:48px;padding-top:28px;}
+.foot-copy{display:flex;align-items:center;gap:12px;color:var(--steel);font-size:var(--t-14);}
+.foot-logo{width:26px;height:26px;border-radius:7px;background:var(--ink-warm);color:var(--on-dark);display:grid;place-items:center;font-weight:700;font-size:13px;}
+.foot-nav{display:flex;flex-wrap:wrap;gap:22px;font-size:var(--t-14);}
+.foot-nav a{color:var(--slate);font-weight:500;}
+.foot-nav a:hover{color:var(--n-ink);}
 
 /* selected-work filters + feature cards */
 .filters{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px;}
@@ -526,10 +552,10 @@ html.dark .wlogo img{background:#fff;}
           <div class="fcard__meta"><span class="chip chip--b2b">B2B</span> <b>Razorpay</b> &middot; 2023</div>
           <h3 class="fcard__title">Reconciling 1.5 billion UPI transactions</h3>
           <p class="fcard__role">Product Manager 2 &middot; owned UPI reconciliation end to end</p>
-          <p class="fcard__metric"><mark class="hl"><span class="m">99.97% automated</span></mark> at 99.99% accuracy</p>
+          <p class="fcard__metric"><mark class="hl"><span class="m">&#8377;1.2 crore a year saved</span></mark> &middot; 99.97% automated</p>
           <ul class="blist">
             <li><b>Problem:</b> Reconciliation ran on a single monolith; some runs took 24+ hours and it couldn't ingest every record.</li>
-            <li><b>What I did:</b> Moved all 7 bank gateways onto a new platform and built a self-serve FinOps dashboard, cutting the team from 12 to 4.</li>
+            <li><b>What I did:</b> Moved all 7 bank gateways onto a new platform and built a self-serve FinOps dashboard, cutting the FinOps team from 12 to 4 (about &#8377;1.2 crore a year).</li>
           </ul>
           <a class="btn btn--primary" href="/razorpay/product-manager/recon">Read case study &#8594;</a>
         </div>
@@ -612,7 +638,7 @@ html.dark .wlogo img{background:#fff;}
         <div class="xp2__body">
           <p class="xp2__lead"><span class="lbl">Product lead for:</span> <b>payments reconciliation</b> across UPI and payouts, end to end</p>
           <ul class="xp2__ach">
-            <li>Rebuilt UPI reconciliation for <b>1.5 billion transactions a year</b> to <b>99.97% automated</b> at <b>99.99% accuracy</b>, cutting the FinOps team from 12 to 4.</li>
+            <li>Rebuilt UPI reconciliation for <b>1.5 billion transactions a year</b> to <b>99.97% automated</b> at <b>99.99% accuracy</b>, cutting the FinOps team from 12 to 4 (about <b>&#8377;1.2 crore a year saved</b>).</li>
             <li>Moved all <b>7 bank gateways</b> onto a new platform ingesting 100M+ records a day, taking the slowest runs from 24+ hours to same day.</li>
             <li>Built a self-serve <b>FinOps dashboard</b> with maker-checker approval to replace spreadsheets; failed reconciliation cases down about <b>67%</b> (3x fewer).</li>
           </ul>
@@ -659,13 +685,48 @@ html.dark .wlogo img{background:#fff;}
 
 <footer class="foot-big" id="contact">
   <div class="wrap">
-    <p class="kicker">Contact</p>
-    <h2>Open to senior PM roles.</h2>
-    <p class="status"><span class="dot"></span> Based in &#127470;&#127475; &middot; Open to remote or relocation</p>
-    <div class="foot-links-lg">
-      <a class="btn btn--ghost" href="mailto:venkateshgupta1800@gmail.com">Email &#8599;</a>
-      <a class="btn btn--ghost" href="https://www.linkedin.com/in/venkateshgupta5/" target="_blank" rel="noopener">LinkedIn &#8599;</a>
-      <a class="btn btn--ghost" href="/assets/venkatesh-gupta-resume.pdf" target="_blank" rel="noopener">Resume (PDF) &#8599;</a>
+    <div class="foot-grid">
+      <div class="foot-left">
+        <span class="foot-pill"><span class="dot"></span> Based in &#127470;&#127475;, open to remote and relocation</span>
+        <h2 class="foot-head">Hiring a senior PM for B2B or B2C? <span class="mut">Let's talk.</span></h2>
+        <a class="foot-card" href="mailto:venkateshgupta1800@gmail.com?subject=Thoughts%20on%20your%20portfolio">
+          <span class="foot-card__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12z"/></svg></span>
+          <span><b>I'd love to hear your thoughts.</b><small>What do you think of my work and this portfolio?</small></span>
+        </a>
+      </div>
+      <div class="foot-right">
+        <div class="foot-contact">
+          <a class="foot-row" href="mailto:venkateshgupta1800@gmail.com">
+            <span class="foot-row__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg></span>
+            <span class="foot-row__t">venkateshgupta1800@gmail.com</span>
+            <button type="button" class="foot-row__act" data-copy="venkateshgupta1800@gmail.com" aria-label="Copy email" title="Copy email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+          </a>
+          <a class="foot-row" href="/assets/venkatesh-gupta-resume.pdf" target="_blank" rel="noopener">
+            <span class="foot-row__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg></span>
+            <span class="foot-row__t">Download PDF</span>
+            <span class="foot-row__act" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 12l6 6 6-6M5 20h14"/></svg></span>
+          </a>
+          <a class="foot-row" href="https://www.linkedin.com/in/venkateshgupta5/" target="_blank" rel="noopener me">
+            <span class="foot-row__ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-.95 1.8-1.95 3.7-1.95 3.95 0 4.68 2.6 4.68 6V21h-4v-5.3c0-1.26-.02-2.9-1.77-2.9-1.77 0-2.04 1.38-2.04 2.8V21H9z"/></svg></span>
+            <span class="foot-row__t">in/venkateshgupta5</span>
+            <span class="foot-row__act" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+          </a>
+        </div>
+        <div class="foot-card foot-card--note">
+          <span class="foot-card__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4.5M8.5 13h.01M15.5 13h.01"/></svg></span>
+          <span><b>Built end to end by me.</b><small>Design, code, and the assistant up top.</small></span>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div class="foot-copy"><span class="foot-logo">V</span> &copy; 2026 Venkatesh Gupta &middot; Designed and built by me.</div>
+      <nav class="foot-nav">
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="/assets/venkatesh-gupta-resume.pdf" target="_blank" rel="noopener">Resume &#8599;</a>
+        <a href="https://www.linkedin.com/in/venkateshgupta5/" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+        <a href="#top">Back to top &#8593;</a>
+      </nav>
     </div>
   </div>
 </footer>
@@ -711,6 +772,18 @@ html.dark .wlogo img{background:#fff;}
   window.addEventListener('scroll',update,{passive:true});
   window.addEventListener('resize',update,{passive:true});
   update();
+})();
+// copy-to-clipboard (footer email)
+(function(){
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-copy]'); if(!b) return;
+    e.preventDefault();
+    var t=b.getAttribute('data-copy');
+    navigator.clipboard&&navigator.clipboard.writeText(t).then(function(){
+      var o=b.innerHTML; b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg>';
+      setTimeout(function(){b.innerHTML=o;},1400);
+    });
+  });
 })();
 </script>
 <style>
