@@ -9,7 +9,7 @@
   if (window.__vcInit) return; window.__vcInit = true;
 
   var EMAIL = "mailto:venkateshgupta1800@gmail.com?subject=Hello%20from%20your%20portfolio";
-  var LINKEDIN = "https://www.linkedin.com/in/vg50/";
+  var LINKEDIN = "https://www.linkedin.com/in/venkateshgupta5/";
   var CV = "/assets/venkatesh-gupta-resume.pdf";
 
   var ACT = {
