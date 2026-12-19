@@ -101,5 +101,8 @@ html.dark .vc-typing{background:#132244;}html.dark .vc-typing i{background:#5a6b
 html.dark .vc--inline .vc-head{border-bottom-color:rgba(255,255,255,.1);}
 
 /* on desktop the inline chat replaces the floating bar; on mobile use floating */
-@media(min-width:861px){ html.has-inline-chat .vc--float{display:none;} }
+@media(min-width:861px){
+  html.has-inline-chat .vc--float{display:none;}
+  html.has-inline-chat.chat-float-on .vc--float{display:block;}
+}
 @media(max-width:860px){ .vc--inline{display:none;} }

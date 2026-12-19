@@ -288,6 +288,13 @@
     if(inline){
       root.classList.add('open'); seeded = true;
       renderBot(INTRO);
+      // on desktop, reveal the floating chat once the hero chat scrolls out of view
+      if(window.IntersectionObserver){
+        var io=new IntersectionObserver(function(ents){
+          document.documentElement.classList.toggle('chat-float-on', !ents[0].isIntersecting);
+        },{threshold:0});
+        io.observe(root);
+      }
     }
   }
 
