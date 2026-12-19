@@ -346,6 +346,10 @@ tr.danger td:first-child{box-shadow:inset 3px 0 0 var(--rose);}
 .worked__row{display:flex;flex-wrap:wrap;gap:10px 22px;font-weight:600;color:var(--charcoal);font-size:var(--t-16);}
 .worked__row span{position:relative;}
 .worked__row span:not(:last-child)::after{content:"·";position:absolute;right:-14px;color:var(--stone);}
+.worked__logos{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;}
+.wlogo{display:inline-flex;align-items:center;gap:9px;font-weight:600;color:var(--charcoal);font-size:var(--t-15,.94rem);}
+.wlogo img{width:34px;height:34px;border-radius:8px;object-fit:contain;background:#fff;border:1px solid var(--hairline);padding:5px;box-shadow:var(--sh-2);}
+html.dark .wlogo img{background:#fff;}
 .workgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px;}
 @media(max-width:760px){.workgrid{grid-template-columns:1fr;}}
 .workcard{display:flex;flex-direction:column;background:var(--canvas);border:1px solid var(--hairline);border-radius:var(--radius);overflow:hidden;box-shadow:var(--sh-2);text-decoration:none;color:inherit;transition:box-shadow var(--dur) var(--e-out),transform var(--dur) var(--e-out);}
@@ -459,7 +463,12 @@ tr.danger td:first-child{box-shadow:inset 3px 0 0 var(--rose);}
 
       <div class="worked">
         <p class="worked__label">Worked with</p>
-        <div class="worked__row"><span>ServiceNow</span><span>Razorpay</span><span>Internshala</span><span>Frontbench</span></div>
+        <div class="worked__logos">
+          <span class="wlogo"><img src="/assets/logos/servicenow.png" alt="ServiceNow logo"><b>ServiceNow</b></span>
+          <span class="wlogo"><img src="/assets/logos/razorpay.png" alt="Razorpay logo"><b>Razorpay</b></span>
+          <span class="wlogo"><img src="/assets/logos/internshala.png" alt="Internshala logo"><b>Internshala</b></span>
+          <span class="wlogo"><img src="/assets/logos/frontbench.png" alt="Frontbench logo"><b>Frontbench</b></span>
+        </div>
       </div>
     </div>
     </div>
