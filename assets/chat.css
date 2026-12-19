@@ -36,7 +36,8 @@
 .vc-msgs{overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;}
 
 /* ---- bubbles ---- */
-.vc-msg{max-width:88%;font-size:14px;line-height:1.5;}
+.vc-msg{max-width:88%;font-size:14px;line-height:1.5;overflow-wrap:break-word;}
+.vc-fq span,.vc-lead,.vc-bul li{overflow-wrap:break-word;min-width:0;}
 .vc-msg.user{align-self:flex-end;background:#ece7db;color:#26231d;padding:9px 13px;border-radius:14px 14px 4px 14px;}
 .vc-msg.bot{align-self:flex-start;color:#1a1a1a;}
 .vc-lead{font-weight:600;color:#15140f;margin:0 0 8px;}
