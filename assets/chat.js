@@ -76,7 +76,7 @@
       follow:["What's your biggest impact?","Tell me about ServiceNow","Are you open to new roles?"] },
 
     { keys:["internshala","monetis","monetiz","marketplace","arr","subscription","revenue","employer","crore"],
-      lead:"At Internshala I owned employer monetisation for an 11M+ job-seeker marketplace.",
+      lead:"At Internshala I owned employer monetisation for a marketplace of 5.4M students and 100K+ employers.",
       bullets:[
         "Took employer monetisation from <b>₹0 to ₹2 crore ARR</b> in six months.",
         "<b>Two-thirds</b> of new revenue came from subscriptions.",
