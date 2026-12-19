@@ -635,23 +635,20 @@ tr.danger td:first-child{box-shadow:inset 3px 0 0 var(--rose);}
 </script>
 <style>
 /* subtle always-on social dock */
-.social-dock{position:fixed;right:16px;bottom:16px;z-index:46;display:flex;flex-direction:column;gap:9px;}
-.sd-btn{position:relative;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
-  background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-  border:1px solid rgba(20,20,15,.1);color:#6b6b63;box-shadow:0 2px 8px rgba(20,20,15,.08);
-  opacity:.5;transition:opacity .2s,transform .2s,color .2s,box-shadow .2s;text-decoration:none;}
-.social-dock:hover .sd-btn{opacity:.85;}
-.sd-btn:hover{opacity:1;transform:translateY(-2px);box-shadow:0 8px 18px rgba(20,20,15,.16);}
-.sd-btn svg{width:19px;height:19px;display:block;}
-.sd-btn--ig:hover{color:#e1306c;border-color:#e1306c;}
-.sd-btn--li:hover{color:#0a66c2;border-color:#0a66c2;}
-.sd-btn::after{content:attr(data-label);position:absolute;right:50px;top:50%;transform:translateY(-50%) translateX(6px);
+.social-dock{position:fixed;right:18px;bottom:18px;z-index:46;display:flex;flex-direction:column;gap:12px;}
+.sd-btn{position:relative;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;
+  color:#fff;border:0;box-shadow:0 6px 18px rgba(20,20,15,.24);
+  transition:transform .18s,box-shadow .18s,filter .18s;text-decoration:none;}
+.sd-btn:hover{transform:translateY(-3px) scale(1.06);box-shadow:0 12px 26px rgba(20,20,15,.3);filter:saturate(1.08);}
+.sd-btn svg{width:23px;height:23px;display:block;}
+.sd-btn--ig{background:radial-gradient(circle at 30% 107%,#fdd765 0%,#fa7e1e 22%,#d62976 50%,#962fbf 74%,#4f5bd5 100%);}
+.sd-btn--li{background:#0a66c2;}
+.sd-btn::after{content:attr(data-label);position:absolute;right:58px;top:50%;transform:translateY(-50%) translateX(6px);
   white-space:nowrap;background:#15140f;color:#fff;font:600 12px/1 -apple-system,Inter,sans-serif;
   padding:7px 10px;border-radius:7px;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;box-shadow:0 4px 12px rgba(0,0,0,.18);}
 .sd-btn:hover::after{opacity:1;transform:translateY(-50%) translateX(0);}
-html.dark .sd-btn{background:rgba(16,26,52,.66);border-color:rgba(255,255,255,.12);color:#aab3c5;}
 html.dark .sd-btn::after{background:#f3f5fb;color:#0a1124;}
-@media(max-width:640px){.social-dock{right:12px;bottom:12px;gap:8px;}.sd-btn{width:36px;height:36px;}.sd-btn svg{width:17px;height:17px;}}
+@media(max-width:640px){.social-dock{right:14px;bottom:88px;gap:10px;}.sd-btn{width:44px;height:44px;}.sd-btn svg{width:21px;height:21px;}}
 @media print{.social-dock{display:none;}}
 </style>
 <div class="social-dock" aria-label="Follow and contact Venkatesh Gupta">
