@@ -7,3 +7,8 @@ Projects/
 .env
 .env.*
 !.env.example
+
+# Dev/test tooling (not part of the deployed site)
+node_modules/
+test-results/
+playwright-report/

@@ -1,0 +1,12 @@
+{
+  "name": "venkateshgupta-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static portfolio site. Playwright regression suite under tests/.",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}
