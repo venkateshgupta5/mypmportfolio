@@ -399,6 +399,17 @@ thead th{background:transparent!important;}
 .node--engine b,.node--engine .node__s,.arch__node--engine .arch__t,.arch__node--engine .arch__d{color:var(--charcoal)!important;opacity:1!important;}
 .statband{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;gap:28px!important;}
 .stat{background:transparent!important;padding:0!important;}
+/* impact bar chart (monochrome) */
+.bars{margin:24px 0;display:grid;gap:12px;max-width:68ch;}
+.bar{display:grid;grid-template-columns:160px 1fr auto;align-items:center;gap:14px;}
+.bar__label{font-size:var(--t-14);color:var(--slate);}
+.bar__label b{color:var(--n-ink);font-weight:600;}
+.bar__track{background:var(--n-surface);border-radius:8px;height:30px;}
+.bar__fill{height:100%;background:var(--charcoal);border-radius:8px;min-width:4px;}
+.bar__fill--mute{background:var(--stone);}
+.bar__val{font-family:var(--ff-display);font-weight:600;color:var(--n-ink);font-variant-numeric:tabular-nums;min-width:66px;text-align:right;}
+.bar__note{font-size:var(--t-14);color:var(--steel);margin:14px 0 0;}
+@media(max-width:560px){.bar{grid-template-columns:92px 1fr auto;gap:10px;}}
 </style>
 </head>
 <body>
@@ -557,6 +568,11 @@ thead th{background:transparent!important;}
     <div class="prose">
       <p>Cut the FinOps team for manual reconciliation from <strong>12 to 4</strong> people (<strong>67%</strong> fewer). At about &#8377;15 lakh per person a year, that is roughly <strong>&#8377;1.2 crore a year</strong> saved (8 &times; &#8377;15 lakh).</p>
     </div>
+    <div class="bars reveal" role="img" aria-label="Annual cost of manual reconciliation: 1.8 crore rupees before, 0.6 crore after">
+      <div class="bar"><div class="bar__label"><b>Before</b></div><div class="bar__track"><div class="bar__fill bar__fill--mute" style="width:100%"></div></div><div class="bar__val">&#8377;1.8 cr</div></div>
+      <div class="bar"><div class="bar__label">After</div><div class="bar__track"><div class="bar__fill" style="width:33.3%"></div></div><div class="bar__val">&#8377;0.6 cr</div></div>
+    </div>
+    <p class="bar__note">Annual cost of manual reconciliation, down two-thirds. The FinOps team went from 12 to 4 people, saving about &#8377;1.2 crore a year.</p>
     <ul class="blist">
       <li><span class="lead">Cut failed reconciliation cases by ~67% (3× fewer),</span> by feeding every resolved exception back into the rule engine.</li>
       <li><span class="lead">Improved operational efficiency</span> with a dedicated dashboard that streamlined manual reconciliation, removing the need to jump between multiple tools.</li>

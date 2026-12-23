@@ -403,6 +403,17 @@ thead th{background:transparent!important;}
 .node--engine b,.node--engine .node__s,.arch__node--engine .arch__t,.arch__node--engine .arch__d{color:var(--charcoal)!important;opacity:1!important;}
 .statband{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;gap:28px!important;}
 .stat{background:transparent!important;padding:0!important;}
+/* impact bar chart (monochrome) */
+.bars{margin:24px 0;display:grid;gap:12px;max-width:68ch;}
+.bar{display:grid;grid-template-columns:160px 1fr auto;align-items:center;gap:14px;}
+.bar__label{font-size:var(--t-14);color:var(--slate);}
+.bar__label b{color:var(--n-ink);font-weight:600;}
+.bar__track{background:var(--n-surface);border-radius:8px;height:30px;}
+.bar__fill{height:100%;background:var(--charcoal);border-radius:8px;min-width:4px;}
+.bar__fill--mute{background:var(--stone);}
+.bar__val{font-family:var(--ff-display);font-weight:600;color:var(--n-ink);font-variant-numeric:tabular-nums;min-width:66px;text-align:right;}
+.bar__note{font-size:var(--t-14);color:var(--steel);margin:14px 0 0;}
+@media(max-width:560px){.bar{grid-template-columns:92px 1fr auto;gap:10px;}}
 </style>
 </head>
 <body>
@@ -583,6 +594,11 @@ thead th{background:transparent!important;}
         <p class="kicker">Results</p>
         <h2 class="display display--3">&#8377;2 crore ARR, <mark class="hl">without pricing every internship.</mark></h2>
         <div class="prose"><p>In the six months from July 2021, employers paid us <strong>&#8377;1 crore</strong>, a &#8377;2 crore annual pace, and we got there without putting a price on every internship. Two-thirds came from subscriptions.</p></div>
+        <div class="bars reveal" role="img" aria-label="First six months of revenue by source: subscriptions 67 lakh, one-off posts 33 lakh">
+          <div class="bar"><div class="bar__label"><b>Subscriptions</b></div><div class="bar__track"><div class="bar__fill" style="width:100%"></div></div><div class="bar__val">&#8377;67L</div></div>
+          <div class="bar"><div class="bar__label">One-off posts</div><div class="bar__track"><div class="bar__fill bar__fill--mute" style="width:49.3%"></div></div><div class="bar__val">&#8377;33L</div></div>
+        </div>
+        <p class="bar__note">The first &#8377;1 crore of revenue by source. Subscriptions drove two-thirds, without pricing every internship.</p>
         <div class="tbl-wrap reveal">
           <table>
             <thead><tr><th></th><th>6-month revenue</th><th>Avg price (est.)</th><th>Sold (est.)</th></tr></thead>
