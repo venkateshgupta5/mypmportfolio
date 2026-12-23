@@ -169,6 +169,11 @@ for (const route of ROUTES) {
     await page.goto(route);
     const toggle = page.locator('#themeToggle');
     if (await toggle.count() === 0) test.skip(true, 'no theme toggle on this page');
+    // the homepage header only slides in after the hero has scrolled away
+    if (route === HOME) {
+      await page.evaluate(() => window.scrollTo({ top: 1500, behavior: 'instant' }));
+      await expect(page.locator('.site-head--home')).toHaveClass(/is-on/);
+    }
     const before = await page.evaluate(() => document.documentElement.classList.contains('dark'));
     await toggle.click();
     const after = await page.evaluate(() => document.documentElement.classList.contains('dark'));
