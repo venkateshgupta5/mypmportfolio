@@ -374,6 +374,32 @@ tr.danger td:first-child{box-shadow:inset 3px 0 0 var(--rose);}
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="any" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/favicon.png">
+<style>
+/* Case-study restrained palette — neutralise diagram hues to the card's greys
+   (keep category chips, blue links, and the yellow highlight) */
+.node--sky,.node--lav,.node--out.ok,.node--out.warn,.node--out.danger{background:var(--n-surface)!important;border-color:transparent!important;}
+.node--sky b,.node--lav b,.node--out.ok b,.node--out.warn b,.node--out.danger b{color:var(--charcoal)!important;}
+.node--sky .node__s,.node--lav .node__s,.node--out .node__s{color:var(--steel)!important;opacity:1!important;}
+.lbl-det,.lbl-llm,.lbl-human,.lbl-exec,.lbl-loop{background:var(--tag-gray)!important;color:var(--charcoal)!important;}
+.ba--after .ba__tag{background:var(--tag-gray)!important;color:var(--steel)!important;}
+tr.danger td{background:transparent!important;}
+tr.danger td:first-child{box-shadow:none!important;}
+.ok{color:var(--charcoal)!important;}.bad{color:var(--charcoal)!important;}
+.chip--role,.chip--sky{background:var(--tag-gray)!important;color:var(--charcoal)!important;}
+.callout{border-left-color:var(--stone)!important;}
+.blist li::before,.blist--check li::before{background:var(--stone)!important;}
+/* ---- no-card, text-first case study ---- */
+.card,.learn__card,.note,.step,.ba__col{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;}
+.callout{background:transparent!important;border:0!important;border-left:2px solid var(--hairline-strong)!important;border-radius:0!important;box-shadow:none!important;padding:2px 0 2px 18px!important;margin-top:20px!important;}
+.goal{background:transparent!important;color:var(--charcoal)!important;border:0!important;border-radius:0!important;padding:0!important;font-size:var(--t-20)!important;font-weight:600!important;}
+.flow{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;}
+.tbl-wrap{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;}
+thead th{background:transparent!important;}
+.node,.arch__node,.node--engine,.arch__node--engine{background:transparent!important;border:1px solid var(--hairline)!important;box-shadow:none!important;}
+.node--engine b,.node--engine .node__s,.arch__node--engine .arch__t,.arch__node--engine .arch__d{color:var(--charcoal)!important;opacity:1!important;}
+.statband{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;gap:28px!important;}
+.stat{background:transparent!important;padding:0!important;}
+</style>
 </head>
 <body>
 
