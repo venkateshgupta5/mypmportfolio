@@ -72,6 +72,7 @@ body{
 a{color:var(--link);text-decoration:none;}
 a:hover{text-decoration:underline;}
 .wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter);}
+figure{margin:0;}
 @media(max-width:640px){:root{--gutter:20px;--sec:52px;}}
 
 /* ---- two-column layout with left TOC ---- */
@@ -439,7 +440,7 @@ html.dark .wlogo img{background:#fff;}
 #work,#experience,#testimonials{--maxw:clamp(1000px,88vw,1616px);}
 
 /* ---- testimonials / recommendations ---- */
-.tcards{display:grid;grid-template-columns:repeat(6,1fr);gap:20px;margin-top:28px;}
+.tcards{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:28px;}
 .tcard{grid-column:span 2;display:flex;flex-direction:column;gap:18px;
   background:var(--canvas);border:1px solid var(--hairline);border-radius:var(--r-media);box-shadow:none;
   padding:24px;transition:border-color var(--dur-fast);}
