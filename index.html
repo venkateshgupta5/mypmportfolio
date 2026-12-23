@@ -26,7 +26,7 @@
   --ff-display:"Inter Tight","Inter",-apple-system,system-ui,"Segoe UI",Helvetica,sans-serif;
   --sans:"Inter",-apple-system,system-ui,"Segoe UI",Helvetica,sans-serif;
   --ff-mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-  --t-12:.75rem;--t-14:.875rem;--t-16:1rem;--t-18:1.125rem;--t-20:1.25rem;--t-24:1.5rem;--t-32:2rem;--t-48:3rem;
+  --t-12:.75rem;--t-14:.875rem;--t-16:1rem;--t-18:1.125rem;--t-20:1.25rem;--t-24:1.5rem;--t-28:1.75rem;--t-32:2rem;--t-48:3rem;
   --fs-d1:clamp(2.375rem,1.4rem + 3.6vw,4.25rem);
   --fs-d2:clamp(2rem,1.3rem + 2.4vw,3rem);
   --fs-d3:clamp(1.75rem,1.2rem + 1.9vw,2.5rem);
@@ -39,11 +39,11 @@
   --link:#0075de;--link-soft:rgba(0,117,222,.12);--green:#1aae39;--on-dark:#fff;
   --tint-peach:#ffe8d4;--b2b:#793400;--tint-mint:#d9f3e1;--b2c:#1a5c2b;
   --tint-lavender:#e6e0f5;--role:#391c57;--tint-sky:#dcecfa;--sky:#0b5394;
-  --tint-yellow:#fef7d6;--yellow:#956400;--tint-rose:#fde0ec;--rose:#601c41;--tag-gray:#f0eeec;
+  --tint-yellow:#fef7d6;--tint-yellow-bold:#f9e79f;--yellow:#956400;--tint-rose:#fde0ec;--rose:#601c41;--tag-gray:#f0eeec;
   --hero-sky:#c9dff0;--hero-fade:255 255 255;
   --radius:16px;--r-media:12px;--r-tag:8px;--r-mark:4px;--r-pill:999px;
   --sp-1:8px;--sp-2:16px;--sp-3:24px;--sp-4:32px;--sp-5:48px;--sp-6:64px;--sp-7:88px;
-  --sec:44px;--gutter:40px;
+  --sec:56px;--gutter:40px;
   /* shared centered content shell: frozen 1000px through 1440px (preserves desktop),
      then a gentle, capped expansion for breathing room on large/ultra-wide monitors */
   --shell:clamp(1000px, calc(20vw + 712px), 1160px);--maxw:var(--shell);
@@ -58,7 +58,7 @@ html.dark{
   --link:#4da3ff;--link-soft:rgba(77,163,255,.16);--on-dark:#1a1a1a;
   --tint-peach:#5b2700;--b2b:#ffe8d4;--tint-mint:#123f1d;--b2c:#d9f3e1;
   --tint-lavender:#391c57;--role:#e6e0f5;--tint-sky:#073863;--sky:#dcecfa;
-  --tint-yellow:#4c300f;--yellow:#fef7d6;--tint-rose:#601c41;--rose:#fde0ec;--tag-gray:#1a2a52;
+  --tint-yellow:#4c300f;--tint-yellow-bold:#4c300f;--yellow:#fef7d6;--tint-rose:#601c41;--rose:#fde0ec;--tag-gray:#1a2a52;
   --hero-sky:#0a1530;--hero-fade:7 15 36;
   --sh-2:0 4px 12px rgba(0,0,0,.45);--sh-3:0 24px 48px -8px rgba(0,0,0,.65);
 }
@@ -379,31 +379,30 @@ html.dark .wlogo img{background:#fff;}
 .workcard__title{font-weight:700;color:var(--charcoal);font-size:var(--t-20);letter-spacing:-.015em;margin:12px 0 6px;line-height:1.24;}
 .workcard__desc{color:var(--slate);font-size:var(--t-14);margin:0 0 14px;line-height:1.5;}
 .workcard__cta{color:var(--link);font-weight:600;font-size:var(--t-14);}
-.xp2{margin:26px 0 0;list-style:none;padding:0;}
-.xp2__item{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;padding:24px 0;border-top:1px solid var(--hairline-soft);}
-.xp2__item:first-child{border-top:0;padding-top:4px;}
-.xp2__meta{display:flex;flex-direction:column;align-items:flex-start;gap:9px;}
-.xp2__logo{width:52px;height:52px;border-radius:12px;background:#fff;border:1px solid var(--hairline);box-shadow:var(--sh-2);display:grid;place-items:center;padding:8px;}
-.xp2__logo img{width:100%;height:100%;object-fit:contain;display:block;}
-.xp2__co{display:flex;align-items:center;gap:6px;font-family:var(--ff-display);font-weight:700;font-size:var(--t-18);color:var(--charcoal);letter-spacing:-.01em;line-height:1.2;}
-.xp2__badge{width:15px;height:15px;flex:none;}
-.xp2__title{font-size:var(--t-14);color:var(--slate);font-weight:500;margin:-3px 0 0;}
-.xp2__dur{font-size:var(--t-14);color:var(--steel);line-height:1.5;margin-top:2px;}
-.xp2__dur .d2{display:block;}
-.xp2__body{min-width:0;}
-.xp2__lead{margin:0 0 12px;font-size:.98rem;color:var(--n-ink);line-height:1.4;}
-.xp2__lead .lbl{color:var(--steel);}
-.xp2__lead b{font-weight:600;}
-.xp2__ach{margin:0;padding:0;list-style:none;display:grid;gap:9px;}
-.xp2__ach li{position:relative;padding-left:17px;font-size:var(--t-14);color:var(--slate);line-height:1.5;}
-.xp2__ach li::before{content:"";position:absolute;left:2px;top:8px;width:5px;height:5px;border-radius:50%;background:var(--stone);}
-.xp2__ach li b{color:var(--n-ink);font-weight:600;}
-@media(max-width:720px){
-  .xp2__item{grid-template-columns:1fr;gap:14px;padding:20px 0;}
-  .xp2__meta{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 12px;}
-  .xp2__logo{order:-1;}
-  .xp2__dur{width:100%;}
-}
+/* experience — nileshanand.in style cards with an impact panel */
+.xp{display:grid;gap:24px;margin:28px 0 0;}
+.xpcard{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,3vw,44px);
+  background:var(--canvas);border:1px solid var(--hairline);border-radius:var(--r-media);padding:clamp(24px,3vw,34px);}
+.xp__head{font-family:var(--sans);font-weight:600;font-size:var(--t-24);letter-spacing:normal;color:var(--n-ink);margin:0 0 14px;line-height:1.3;}
+.xp__head .co{color:var(--steel);}
+.xp__tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;}
+.xp__desc{color:var(--slate);font-size:var(--t-16);line-height:1.55;margin:0 0 16px;}
+.xp__desc b{color:var(--n-ink);font-weight:600;}
+.xp__list{list-style:none;margin:0;padding:0;display:grid;gap:12px;}
+.xp__list li{position:relative;padding-left:20px;color:var(--slate);font-size:var(--t-15,.94rem);line-height:1.5;}
+.xp__list li::before{content:"";position:absolute;left:3px;top:9px;width:6px;height:6px;border-radius:50%;background:var(--stone);}
+.xp__list li b{color:var(--n-ink);font-weight:600;}
+.xp__list a{color:var(--link);font-weight:600;}
+.xp__impact{display:flex;flex-direction:column;}
+.xp__ihead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;}
+.xp__ilbl{font:700 var(--t-12)/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--steel);}
+.xp__date{font-size:var(--t-13,.8rem);color:var(--steel);background:var(--n-surface);border:1px solid var(--hairline);border-radius:var(--r-pill);padding:5px 12px;white-space:nowrap;}
+.xp__tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.tile{background:var(--n-surface);border-radius:12px;padding:18px 20px;}
+.tile--wide{grid-column:1 / -1;}
+.tile__n{font-family:var(--ff-display);font-weight:700;font-size:clamp(1.45rem,1rem + 1.1vw,2rem);letter-spacing:-.03em;color:var(--charcoal);line-height:1.05;}
+.tile__l{margin-top:7px;font-size:var(--t-14);color:var(--steel);line-height:1.35;}
+@media(max-width:820px){.xpcard{grid-template-columns:1fr;gap:22px;}}
 .foot-big{background:var(--canvas);border-top:1px solid var(--hairline);margin-top:8px;}
 .foot-big .wrap{padding-block:56px 40px;}
 .foot-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;}
@@ -452,7 +451,7 @@ html.dark .wlogo img{background:#fff;}
 .tcard__av{width:44px;height:44px;border-radius:50%;flex:none;overflow:hidden;background:var(--n-surface);border:1px solid var(--hairline);}
 .tcard__av img{width:100%;height:100%;object-fit:cover;display:block;}
 .tcard__meta{display:flex;flex-direction:column;min-width:0;}
-.tcard__meta b{font-size:var(--t-14);color:var(--charcoal);font-weight:600;line-height:1.3;}
+.tcard__meta b{font-size:var(--t-16);color:var(--n-ink);font-weight:600;line-height:1.3;}
 .tcard__meta small{font-size:var(--t-12);color:var(--steel);line-height:1.35;margin-top:2px;}
 @media(max-width:860px){
   .tcards{grid-template-columns:repeat(2,1fr);}
@@ -464,19 +463,18 @@ html.dark .wlogo img{background:#fff;}
 .filterbtn:hover{border-color:var(--hairline-strong);}
 .filterbtn.is-active{background:var(--ink-warm);color:var(--on-dark);border-color:var(--ink-warm);}
 .fcards{display:grid;gap:24px;margin-top:24px;}
-.fcard{display:grid;grid-template-columns:1fr 1fr;background:var(--canvas);border:1px solid var(--hairline);border-radius:var(--r-media);overflow:hidden;box-shadow:none;transition:box-shadow var(--dur) var(--e-out);}
-.fcard:hover{box-shadow:var(--sh-2);}
+.fcard{display:grid;grid-template-columns:1fr 1fr;background:var(--canvas);border:1px solid var(--hairline);border-radius:var(--r-media);overflow:hidden;box-shadow:none;}
 .fcard.is-hidden{display:none;}
 @media(max-width:820px){.fcard{grid-template-columns:1fr;}}
 .fcard__text{padding:clamp(24px,3vw,34px);}
 .fcard__meta{display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-size:var(--t-14);color:var(--steel);margin-bottom:14px;}
 .fcard__meta b{color:var(--n-ink);font-weight:600;}
-.fcard__title{font-family:var(--ff-display);font-weight:700;font-size:var(--t-28);letter-spacing:-.02em;color:var(--charcoal);margin:0 0 6px;line-height:1.14;}
-.fcard__role{color:var(--steel);font-size:var(--t-15,.94rem);margin:0 0 16px;}
-.fcard__metric{font-size:var(--t-20);color:var(--slate);margin:0 0 18px;line-height:1.3;}
-.fcard__metric .m{font-weight:700;color:var(--charcoal);}
-.fcard__text .blist{margin:0 0 22px;}
-.fcard__text .blist li{font-size:var(--t-15,.94rem);margin:10px 0;}
+.fcard__title{font-family:var(--sans);font-weight:600;font-size:var(--t-28);letter-spacing:normal;color:var(--n-ink);margin:0 0 6px;line-height:1.25;}
+.fcard__role{color:var(--charcoal);font-weight:500;font-size:var(--t-16);line-height:1.5;margin:0 0 18px;}
+.fcard__metric{font-size:var(--t-16);color:var(--slate);margin:0 0 20px;line-height:1.4;}
+.fcard__metric .m{font-size:var(--t-24);font-weight:600;color:var(--n-ink);}
+.fcard__text .blist{margin:0 0 24px;}
+.fcard__text .blist li{font-size:var(--t-16);line-height:1.5;margin:12px 0;}
 .fcard__media{position:relative;display:flex;align-items:stretch;justify-content:center;padding:clamp(20px,2.4vw,30px);text-decoration:none;}
 .fcard__media--sky{background:var(--tint-sky);}
 .fcard__media--lav{background:var(--tint-lavender);}
@@ -491,7 +489,10 @@ html.dark .wlogo img{background:#fff;}
 .poster__head em{font-style:normal;color:#b7a6ff;}
 .poster__tag{font-size:13px;color:rgba(255,255,255,.72);margin:14px 0 18px;}
 .poster__shot{margin-top:auto;width:92%;align-self:flex-end;border-radius:10px 10px 0 0;
-  border:1px solid rgba(255,255,255,.12);border-bottom:0;box-shadow:0 -10px 34px rgba(0,0,0,.38);display:block;}
+  border:1px solid rgba(255,255,255,.12);border-bottom:0;box-shadow:0 -10px 34px rgba(0,0,0,.38);display:block;
+  transition:transform var(--dur) var(--e-hover);}
+.fcard:hover .poster__shot{transform:translateY(-6px) scale(1.015);}
+.fcard__media:hover,.fcard__media:hover .poster__head,.fcard__media:hover .poster__eyebrow,.fcard__media:hover .poster__tag{text-decoration:none;}
 .fcard__play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;
   background:#fff;display:grid;place-items:center;box-shadow:0 12px 32px rgba(10,10,25,.4);transition:transform var(--dur) var(--e-hover);z-index:3;}
 .fcard__play svg{width:24px;height:24px;margin-left:3px;color:#15140f;display:block;}
@@ -681,76 +682,115 @@ html.dark .wlogo img{background:#fff;}
 
   <section class="section wrap" id="experience">
     <p class="kicker">Experience</p>
-    <h2 class="display display--3">7+ years across platform products, fintech and marketplaces.</h2>
-    <div class="xp2 reveal">
+    <h2 class="display display--3">7+ years, four companies, B2B and B2C.</h2>
+    <div class="xp reveal">
 
-      <div class="xp2__item">
-        <div class="xp2__meta">
-          <div class="xp2__logo"><img src="/assets/logos/servicenow.png" alt="ServiceNow"></div>
-          <div class="xp2__co">ServiceNow <svg class="xp2__badge" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#e7a917"/><path d="M8 12.5l2.4 2.4L16 9" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <p class="xp2__title">Senior Product Manager</p>
-          <p class="xp2__dur">Feb 2024 &ndash; Present<span class="d2">2 yrs 10 mos &middot; Full-time</span></p>
-        </div>
-        <div class="xp2__body">
-          <p class="xp2__lead"><span class="lbl">Product lead for:</span> <b>user lifecycle management &amp; Universal Profile</b> for 4M+ users</p>
-          <ul class="xp2__ach">
-            <li>Own <b>user management</b> end to end: bulk and individual provisioning, deprovisioning and role management on a multi-tenant identity and access platform.</li>
-            <li>Built the <b>unified, LinkedIn-style profile</b> (attributes, achievements, settings) with cross-source identity reconciliation.</li>
-            <li>Shipped self-serve ID merge and email change over three releases: support cases down <b>95%</b> (2,900 to 140 a month), annual cost from <b>$3.2M to $0.2M</b>, 51 people's work freed.</li>
+      <article class="xpcard">
+        <div class="xp__body">
+          <h3 class="xp__head">Senior Product Manager <span class="co">&middot; ServiceNow</span></h3>
+          <div class="xp__tags">
+            <span class="chip chip--b2b">B2B SaaS</span>
+            <span class="chip chip--gray">Identity &amp; access</span>
+            <span class="chip chip--gray">Universal Profile</span>
+            <span class="chip chip--gray">4M+ users</span>
+          </div>
+          <p class="xp__desc">A multi-tenant <b>identity and access</b> platform. I own user lifecycle and the unified, LinkedIn-style <b>Universal Profile</b> for 4M+ users.</p>
+          <ul class="xp__list">
+            <li>Shipped self-serve ID merge and email change over three releases. <a href="/servicenow/product-manager/id-management">Read case study</a></li>
+            <li>Own user management end to end: provisioning, deprovisioning and role management.</li>
+            <li>Built the unified profile with cross-source identity reconciliation.</li>
           </ul>
         </div>
-      </div>
-
-      <div class="xp2__item">
-        <div class="xp2__meta">
-          <div class="xp2__logo"><img src="/assets/logos/razorpay.png" alt="Razorpay"></div>
-          <div class="xp2__co">Razorpay <svg class="xp2__badge" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#e7a917"/><path d="M8 12.5l2.4 2.4L16 9" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <p class="xp2__title">Product Manager 2</p>
-          <p class="xp2__dur">Mar 2022 &ndash; Jan 2024<span class="d2">1 yr 11 mos &middot; Full-time</span></p>
+        <div class="xp__impact">
+          <div class="xp__ihead"><span class="xp__ilbl">Impact</span><span class="xp__date">Feb 2024 &ndash; Present</span></div>
+          <div class="xp__tiles">
+            <div class="tile tile--wide"><div class="tile__n">$3.2M &#8594; $0.2M</div><div class="tile__l">annual support cost</div></div>
+            <div class="tile"><div class="tile__n">95%</div><div class="tile__l">fewer support cases</div></div>
+            <div class="tile"><div class="tile__n">4M+</div><div class="tile__l">users on the platform</div></div>
+            <div class="tile tile--wide"><div class="tile__n">2,900 &#8594; 140</div><div class="tile__l">support cases a month</div></div>
+          </div>
         </div>
-        <div class="xp2__body">
-          <p class="xp2__lead"><span class="lbl">Product lead for:</span> <b>payments reconciliation</b> across UPI and payouts, end to end</p>
-          <ul class="xp2__ach">
-            <li>Rebuilt UPI reconciliation for <b>1.5 billion transactions a year</b> to <b>99.97% automated</b> at <b>99.99% accuracy</b>, cutting the FinOps team from 12 to 4 (about <b>&#8377;1.2 crore a year saved</b>).</li>
-            <li>Moved all <b>7 bank gateways</b> onto a new platform ingesting 100M+ records a day, taking the slowest runs from 24+ hours to same day.</li>
-            <li>Built a self-serve <b>FinOps dashboard</b> with maker-checker approval to replace spreadsheets; failed reconciliation cases down about <b>67%</b> (3x fewer).</li>
+      </article>
+
+      <article class="xpcard">
+        <div class="xp__body">
+          <h3 class="xp__head">Product Manager 2 <span class="co">&middot; Razorpay</span></h3>
+          <div class="xp__tags">
+            <span class="chip chip--b2b">B2B</span>
+            <span class="chip chip--gray">Fintech</span>
+            <span class="chip chip--gray">Payments</span>
+            <span class="chip chip--gray">Reconciliation</span>
+          </div>
+          <p class="xp__desc">India&#8217;s largest payments platform. I owned <b>payments reconciliation</b> across UPI and payouts, end to end.</p>
+          <ul class="xp__list">
+            <li>Rebuilt UPI reconciliation onto a new platform, from 24h+ runs to same day. <a href="/razorpay/product-manager/recon">Read case study</a></li>
+            <li>Moved all 7 bank gateways onto the platform, ingesting 100M+ records a day.</li>
+            <li>Built a self-serve FinOps dashboard with maker-checker approval.</li>
           </ul>
         </div>
-      </div>
-
-      <div class="xp2__item">
-        <div class="xp2__meta">
-          <div class="xp2__logo"><img src="/assets/logos/internshala.png" alt="Internshala"></div>
-          <div class="xp2__co">Internshala <svg class="xp2__badge" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#e7a917"/><path d="M8 12.5l2.4 2.4L16 9" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <p class="xp2__title">Product Manager 2</p>
-          <p class="xp2__dur">Sep 2019 &ndash; Feb 2022<span class="d2">2 yrs 6 mos &middot; Full-time</span></p>
+        <div class="xp__impact">
+          <div class="xp__ihead"><span class="xp__ilbl">Impact</span><span class="xp__date">Mar 2022 &ndash; Jan 2024</span></div>
+          <div class="xp__tiles">
+            <div class="tile tile--wide"><div class="tile__n">1.5B / year</div><div class="tile__l">transactions reconciled</div></div>
+            <div class="tile"><div class="tile__n">99.97%</div><div class="tile__l">automated</div></div>
+            <div class="tile"><div class="tile__n">99.99%</div><div class="tile__l">accuracy</div></div>
+            <div class="tile tile--wide"><div class="tile__n">&#8377;1.2 crore</div><div class="tile__l">saved a year &middot; FinOps 12 &#8594; 4</div></div>
+          </div>
         </div>
-        <div class="xp2__body">
-          <p class="xp2__lead"><span class="lbl">Product lead for:</span> <b>employer monetisation &amp; the hiring funnel</b> for 5.4M students and 100K+ employers</p>
-          <ul class="xp2__ach">
-            <li>Took employer monetisation from <b>&#8377;0 to &#8377;2 crore ARR</b> in six months with a subscription and a premium "crown" tier; subscriptions drove two-thirds of new revenue.</li>
-            <li>Launched <b>Internshala Fresher Jobs</b> (0&#8594;1), a new growth vertical.</li>
-            <li>Built the hiring <b>ATS</b>: assignments, interview scheduling, advanced filters and ML candidate recommendations.</li>
+      </article>
+
+      <article class="xpcard">
+        <div class="xp__body">
+          <h3 class="xp__head">Product Manager 2 <span class="co">&middot; Internshala</span></h3>
+          <div class="xp__tags">
+            <span class="chip chip--mint">B2C</span>
+            <span class="chip chip--gray">Marketplace</span>
+            <span class="chip chip--gray">Monetisation</span>
+            <span class="chip chip--gray">Hiring funnel</span>
+          </div>
+          <p class="xp__desc">India&#8217;s largest internship and fresher-jobs marketplace. I owned <b>employer monetisation</b> and the hiring funnel for 5.4M students and 100K+ employers.</p>
+          <ul class="xp__list">
+            <li>Took employer monetisation from &#8377;0 to &#8377;2 crore ARR with a subscription and premium crown tier. <a href="/internshala/product-manager/monetisation">Read case study</a></li>
+            <li>Launched Internshala Fresher Jobs (0 &#8594; 1), a new growth vertical.</li>
+            <li>Built the hiring ATS: assignments, interview scheduling, ML candidate recommendations.</li>
           </ul>
         </div>
-      </div>
-
-      <div class="xp2__item">
-        <div class="xp2__meta">
-          <div class="xp2__logo"><img src="/assets/logos/frontbench.png" alt="Frontbench"></div>
-          <div class="xp2__co">Frontbench <svg class="xp2__badge" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#e7a917"/><path d="M8 12.5l2.4 2.4L16 9" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <p class="xp2__title">Co-Founder</p>
-          <p class="xp2__dur">Sep 2018 &ndash; Aug 2019<span class="d2">1 yr &middot; Self-employed</span></p>
+        <div class="xp__impact">
+          <div class="xp__ihead"><span class="xp__ilbl">Impact</span><span class="xp__date">Sep 2019 &ndash; Feb 2022</span></div>
+          <div class="xp__tiles">
+            <div class="tile tile--wide"><div class="tile__n">&#8377;0 &#8594; &#8377;2 crore</div><div class="tile__l">ARR in six months</div></div>
+            <div class="tile"><div class="tile__n">5.4M</div><div class="tile__l">students</div></div>
+            <div class="tile"><div class="tile__n">100K+</div><div class="tile__l">employers</div></div>
+            <div class="tile tile--wide"><div class="tile__n">2 / 3</div><div class="tile__l">of new revenue from subscriptions</div></div>
+          </div>
         </div>
-        <div class="xp2__body">
-          <p class="xp2__lead"><span class="lbl">Co-founder of:</span> <b>a 1:1 mentorship marketplace</b> for Tier 2 and Tier 3 college students</p>
-          <ul class="xp2__ach">
-            <li>Reached <b>10K users in 90 days at &#8377;0 CAC</b> via free, crowd-sourced career guides.</li>
-            <li>Built and ran the marketplace, matching students with mentors end to end.</li>
-            <li>Shut down after <b>11 months</b> as CAC exceeded LTV; shared the learnings in a post-mortem.</li>
+      </article>
+
+      <article class="xpcard">
+        <div class="xp__body">
+          <h3 class="xp__head">Co-Founder <span class="co">&middot; Frontbench</span></h3>
+          <div class="xp__tags">
+            <span class="chip chip--mint">B2C</span>
+            <span class="chip chip--gray">Marketplace</span>
+            <span class="chip chip--gray">EdTech</span>
+            <span class="chip chip--gray">0 &#8594; 1</span>
+          </div>
+          <p class="xp__desc">A <b>1:1 mentorship marketplace</b> for Tier 2 and Tier 3 college students, built and run end to end.</p>
+          <ul class="xp__list">
+            <li>Reached 10K users in 90 days at &#8377;0 CAC via free, crowd-sourced career guides.</li>
+            <li>Built and ran the two-sided marketplace, matching students with mentors.</li>
+            <li>Shut down after 11 months as CAC exceeded LTV. <a href="/frontbench/product-manager/shutdown">Read the post-mortem</a></li>
           </ul>
         </div>
-      </div>
+        <div class="xp__impact">
+          <div class="xp__ihead"><span class="xp__ilbl">Impact</span><span class="xp__date">Sep 2018 &ndash; Aug 2019</span></div>
+          <div class="xp__tiles">
+            <div class="tile tile--wide"><div class="tile__n">10K users</div><div class="tile__l">in 90 days at &#8377;0 CAC</div></div>
+            <div class="tile"><div class="tile__n">0 &#8594; 1</div><div class="tile__l">marketplace</div></div>
+            <div class="tile"><div class="tile__n">11 mos</div><div class="tile__l">live to post-mortem</div></div>
+          </div>
+        </div>
+      </article>
 
     </div>
   </section>

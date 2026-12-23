@@ -1,0 +1,122 @@
+/* ============================================================================
+   Design tokens — extracted 1:1 from nileshanand.in (homepage "hp" system)
+   Source of truth for venkateshgupta.in. Colours, type scale, spacing, radii,
+   shadows, fonts and easing. index.html mirrors these in its inline :root so
+   the page stays single-request; keep the two in sync (this file is canonical).
+
+   Captured: 2026-12-23 from the live site's computed stylesheets.
+   ========================================================================== */
+
+:root {
+  /* ---- fonts ---- */
+  --ff-display: "Inter Tight", "Inter", system-ui, -apple-system, "Segoe UI", Helvetica, sans-serif;
+  --ff-text:    "Inter", system-ui, -apple-system, "Segoe UI", Helvetica, sans-serif;
+  --sans:       var(--ff-text);                 /* alias used across components */
+  --ff-mono:    "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ---- type scale (rem steps) ---- */
+  --t-12: .75rem;  --t-14: .875rem; --t-16: 1rem;    --t-18: 1.125rem;
+  --t-20: 1.25rem; --t-24: 1.5rem;  --t-28: 1.75rem; --t-32: 2rem;  --t-48: 3rem;
+
+  /* fluid display sizes */
+  --fs-d1: clamp(2.375rem, 1.4rem + 3.6vw, 4.25rem);
+  --fs-d2: clamp(2rem,     1.3rem + 2.4vw, 3rem);
+  --fs-d3: clamp(1.75rem,  1.2rem + 1.9vw, 2.5rem);
+  --fs-d4: var(--t-32);
+  --fs-d5: var(--t-24);
+
+  /* letter-spacing (tracking) per display step */
+  --tr-d1: -.035em; --tr-d2: -.03em; --tr-d3: -.025em;
+  --tr-d4: -.02em;  --tr-d5: -.015em; --tr-body: -.006em; --tr-mono: .01em;
+
+  /* ---- chrome (warm shell: header, page background) ---- */
+  --bg:         #f4f2ec;
+  --bg-alt:     #ece9e1;
+  --ink-warm:   #15140f;
+  --line-chrome:#dad6cb;
+  --accent:     #9a4b1b;
+  --accent-soft:rgba(154, 75, 27, .08);
+
+  /* ---- content surface (cards, sections) ---- */
+  --canvas:         #ffffff;
+  --n-surface:      #f6f5f4;
+  --n-ink:          #1a1a1a;
+  --charcoal:       #37352f;
+  --ink-deep:       #000000;
+  --slate:          #5d5b54;
+  --steel:          #787671;
+  --stone:          #a4a097;
+  --hairline:       #e5e3df;
+  --hairline-soft:  #ede9e4;
+  --hairline-strong:#c8c4be;
+  --link:           #0075de;
+  --link-soft:      rgba(0, 117, 222, .12);
+  --green:          #1aae39;
+  --on-dark:        #ffffff;
+
+  /* ---- category tints (pale bg + bold fg pairs) ---- */
+  --tint-peach:      #ffe8d4; --b2b:  #793400;
+  --tint-mint:       #d9f3e1; --b2c:  #1a5c2b;
+  --tint-lavender:   #e6e0f5; --role: #391c57;
+  --tint-sky:        #dcecfa; --sky:  #0b5394;
+  --tint-yellow:     #fef7d6; --yellow:#956400;
+  --tint-yellow-bold:#f9e79f;
+  --tint-rose:       #fde0ec; --rose: #601c41;
+  --tag-gray:        #f0eeec;
+
+  /* hero backdrop */
+  --hero-sky:  #c9dff0;
+  --hero-fade: 255 255 255;
+
+  /* ---- radii ---- */
+  --radius:   16px;   /* large containers */
+  --r-media:  12px;   /* cards, posters, tiles (Nilesh's card radius) */
+  --r-tag:    8px;
+  --r-mark:   4px;
+  --r-pill:   999px;
+
+  /* ---- spacing ---- */
+  --sp-1: 8px;  --sp-2: 16px; --sp-3: 24px; --sp-4: 32px;
+  --sp-5: 48px; --sp-6: 64px; --sp-7: 88px;
+  --sec: 56px;        /* section vertical rhythm */
+  --sec-head: 48px;
+  --gutter: 40px;
+
+  /* ---- shadows ---- */
+  --sh-2: 0 4px 12px rgba(15, 15, 15, .08);
+  --sh-3: 0 24px 48px -8px rgba(15, 15, 15, .2);
+
+  /* ---- motion ---- */
+  --e-hover: cubic-bezier(.22, .61, .36, 1);
+  --e-out:   cubic-bezier(.16, 1, .3, 1);
+  --dur-fast:160ms;
+  --dur:     240ms;
+}
+
+/* ============================================================================
+   Dark theme (toggled via html.dark)
+   ========================================================================== */
+html.dark {
+  /* chrome */
+  --bg:#070f24; --bg-alt:#0a1530; --ink-warm:#ffffff; --line-chrome:#1a2a52; --accent:#dd5b00;
+
+  /* content surface */
+  --canvas:#070f24; --n-surface:#0a1530; --n-ink:#ffffff; --charcoal:#ede9e4; --ink-deep:#ffffff;
+  --slate:#bbb8b1; --steel:#a4a097; --stone:#83817b;
+  --hairline:#1a2a52; --hairline-soft:#111d3d; --hairline-strong:#2b3d6b;
+  --link:#4da3ff; --link-soft:rgba(77, 163, 255, .16); --on-dark:#1a1a1a;
+
+  /* tints */
+  --tint-peach:#5b2700; --b2b:#ffe8d4;
+  --tint-mint:#123f1d;  --b2c:#d9f3e1;
+  --tint-lavender:#391c57; --role:#e6e0f5;
+  --tint-sky:#073863;  --sky:#dcecfa;
+  --tint-yellow:#4c300f; --yellow:#fef7d6; --tint-yellow-bold:#4c300f;
+  --tint-rose:#601c41; --rose:#fde0ec;
+  --tag-gray:#1a2a52;
+
+  /* hero + shadows */
+  --hero-sky:#0a1530; --hero-fade:7 15 36;
+  --sh-2:0 4px 12px rgba(0, 0, 0, .45);
+  --sh-3:0 24px 48px -8px rgba(0, 0, 0, .65);
+}
