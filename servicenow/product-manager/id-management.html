@@ -481,7 +481,34 @@ thead th{background:transparent!important;}
   </div>
 </header>
 
-<main id="top">
+<style>
+/* ---- password gate (client-side; see note in code) ---- */
+.gate{max-width:380px;margin:72px auto;padding:var(--gutter);text-align:center;}
+.gate__card{background:var(--canvas);border:1px solid var(--hairline);border-radius:var(--r-media);box-shadow:var(--sh-2);padding:32px 28px;}
+.gate__icon{width:40px;height:40px;border-radius:50%;background:var(--n-surface);color:var(--steel);display:grid;place-items:center;margin:0 auto 18px;}
+.gate__icon svg{width:18px;height:18px;}
+.gate h2{font-family:var(--ff-display);font-size:var(--t-20);font-weight:600;color:var(--charcoal);margin:0 0 8px;letter-spacing:-.01em;}
+.gate p{font-size:var(--t-14);color:var(--slate);margin:0 0 20px;line-height:1.5;}
+.gate__row{display:flex;gap:8px;}
+.gate__row input{flex:1;min-width:0;font:inherit;font-size:var(--t-16);padding:11px 14px;border:1px solid var(--hairline);border-radius:var(--r-tag);background:var(--n-surface);color:var(--n-ink);}
+.gate__row input:focus{outline:2px solid var(--link);outline-offset:1px;}
+.gate__err{color:var(--rose,#b23b3b);font-size:var(--t-14);margin:12px 0 0;min-height:1.2em;}
+</style>
+
+<div class="gate" id="caseGate">
+  <div class="gate__card">
+    <div class="gate__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+    <h2>This case study is password-protected</h2>
+    <p>Enter the password to view it.</p>
+    <form id="gateForm" class="gate__row" autocomplete="off">
+      <input type="password" id="gatePass" placeholder="Password" aria-label="Password" required>
+      <button type="submit" class="btn btn--primary">Unlock</button>
+    </form>
+    <p class="gate__err" id="gateErr" role="alert"></p>
+  </div>
+</div>
+
+<main id="top" style="display:none">
   <div class="layout">
     <aside class="toc" aria-label="On this page">
       <div class="toc__group">
@@ -760,5 +787,47 @@ html.dark .sd-btn::after{background:#f3f5fb;color:#0a1124;}
   <a class="sd-btn sd-btn--li" href="https://www.linkedin.com/in/venkateshgupta5/" target="_blank" rel="noopener me" data-label="Connect on LinkedIn" aria-label="Connect on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-.95 1.8-1.95 3.7-1.95 3.95 0 4.68 2.6 4.68 6V21h-4v-5.3c0-1.26-.02-2.9-1.77-2.9-1.77 0-2.04 1.38-2.04 2.8V21H9z"/></svg></a>
 </div>
 <script defer src="/assets/chat.js"></script>
+<script>
+// Password gate for this case study. Client-side only: this hides the
+// content in the browser but is not real access control (the password's
+// hash ships in this file's source, and determined visitors could still
+// find other ways to reach the content). Use for casual gating only.
+(function(){
+  var KEY = 'sn-id-mgmt-unlocked';
+  var HASH = '15e2b0d3c33891ebb0f1ef609ec419420c20e320ce94c65fbc8c3312448eb225';
+  var gate = document.getElementById('caseGate');
+  var main = document.getElementById('top');
+  var form = document.getElementById('gateForm');
+  var input = document.getElementById('gatePass');
+  var err = document.getElementById('gateErr');
+
+  function unlock(){
+    gate.style.display='none';
+    main.style.display='';
+  }
+
+  async function sha256Hex(text){
+    var enc = new TextEncoder().encode(text);
+    var buf = await crypto.subtle.digest('SHA-256', enc);
+    return Array.prototype.map.call(new Uint8Array(buf), function(b){ return b.toString(16).padStart(2,'0'); }).join('');
+  }
+
+  if (sessionStorage.getItem(KEY) === '1') { unlock(); }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    sha256Hex(input.value).then(function(hex){
+      if (hex === HASH) {
+        sessionStorage.setItem(KEY, '1');
+        err.textContent = '';
+        unlock();
+      } else {
+        err.textContent = 'Incorrect password. Try again.';
+        input.select();
+      }
+    });
+  });
+})();
+</script>
 </body>
 </html>
