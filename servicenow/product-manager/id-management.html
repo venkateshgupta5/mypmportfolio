@@ -354,10 +354,17 @@ tr.danger td:first-child{box-shadow:inset 3px 0 0 var(--rose);}
 </style>
 <style>
 /* personas */
-.personas{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px;}
-@media(max-width:560px){.personas{grid-template-columns:1fr;}}
+.persona-row{display:flex;align-items:center;gap:40px;flex-wrap:wrap;margin-top:24px;
+  --slice-1:#2f6fb3;--slice-2:var(--stone);--slice-3:var(--hairline-strong);}
+html.dark .persona-row{--slice-1:#5b9bd9;--slice-2:var(--steel);--slice-3:var(--hairline-strong);}
+.pie-wrap{flex:none;}
+.pie-wrap svg{display:block;width:180px;height:180px;}
+.pie-wrap path{stroke:var(--bg);stroke-width:2;}
+.personas{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;flex:1 1 420px;min-width:280px;}
+@media(max-width:560px){.personas{grid-template-columns:1fr;}.persona-row{gap:24px;}}
 .ptile{background:var(--canvas);border:1px solid var(--hairline);border-radius:var(--r-media);box-shadow:none;padding:24px;}
 .ptile--primary{background:var(--tint-sky);border-color:transparent;}
+.ptile__dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:2px;}
 .ptile__n{font-family:var(--ff-display);font-weight:700;font-size:2rem;letter-spacing:-.03em;color:var(--charcoal);line-height:1;}
 .ptile--primary .ptile__n{color:var(--sky);}
 .ptile__l{margin-top:8px;color:var(--steel);font-size:var(--t-14);}
@@ -564,10 +571,19 @@ thead th{background:transparent!important;}
         <p class="kicker">Who uses it</p>
         <h2 class="display display--3">Learners make up 90% of users.</h2>
         <div class="prose"><p>The feature is built first for learners (ServiceNow University), who are the overwhelming majority of external IDs.</p></div>
-        <div class="personas reveal">
-          <div class="ptile ptile--primary"><div class="ptile__n">90%</div><div class="ptile__l">Learner (SNU)</div></div>
-          <div class="ptile"><div class="ptile__n">8%</div><div class="ptile__l">Partner</div></div>
-          <div class="ptile"><div class="ptile__n">2%</div><div class="ptile__l">Employee</div></div>
+        <div class="persona-row reveal">
+          <figure class="pie-wrap">
+            <svg viewBox="0 0 220 220" role="img" aria-label="External IDs by persona: 90% learner, 8% partner, 2% employee">
+              <path d="M110,110 L110,15 A95,95 0 1 1 54.16,33.14 Z" fill="var(--slice-1)"/>
+              <path d="M110,110 L54.16,33.14 A95,95 0 0 1 98.09,15.75 Z" fill="var(--slice-2)"/>
+              <path d="M110,110 L98.09,15.75 A95,95 0 0 1 110,15 Z" fill="var(--slice-3)"/>
+            </svg>
+          </figure>
+          <div class="personas">
+            <div class="ptile ptile--primary"><div class="ptile__n"><span class="ptile__dot" style="background:var(--slice-1)"></span>90%</div><div class="ptile__l">Learner (SNU)</div></div>
+            <div class="ptile"><div class="ptile__n"><span class="ptile__dot" style="background:var(--slice-2)"></span>8%</div><div class="ptile__l">Partner</div></div>
+            <div class="ptile"><div class="ptile__n"><span class="ptile__dot" style="background:var(--slice-3)"></span>2%</div><div class="ptile__l">Employee</div></div>
+          </div>
         </div>
       </section>
 
