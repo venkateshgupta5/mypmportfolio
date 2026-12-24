@@ -13,7 +13,7 @@
 .vc-input{width:100%;border:0;background:transparent;outline:none;font-size:15px;color:#1a1a1a;padding:2px 2px 8px;line-height:1.4;}
 .vc-input::placeholder{color:#8a8880;}
 .vc-tools{display:flex;align-items:center;gap:6px;}
-.vc-tbtn{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;cursor:pointer;color:#7a7870;
+.vc-tbtn{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;cursor:pointer;color:#4a4842;
   font:600 13px/1 inherit;padding:7px 9px;border-radius:9px;text-decoration:none;transition:background .15s,color .15s;}
 .vc-tbtn:hover{background:rgba(20,20,15,.06);color:#26231d;}
 .vc-tbtn svg{width:17px;height:17px;display:block;}
