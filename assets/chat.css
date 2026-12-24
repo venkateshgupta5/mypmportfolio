@@ -64,20 +64,20 @@
 @keyframes vcb{0%,60%,100%{opacity:.3;transform:translateY(0);}30%{opacity:1;transform:translateY(-3px);}}
 
 /* ---- dark mode ---- */
-html.dark .vc-bar{background:rgba(10,21,48,.92);border-color:#223257;box-shadow:0 10px 34px rgba(0,0,0,.5);}
-html.dark .vc-input{color:#f3f5fb;}html.dark .vc-input::placeholder{color:#8794ad;}
-html.dark .vc-tbtn{color:#aab3c5;}html.dark .vc-tbtn:hover{background:rgba(255,255,255,.08);color:#fff;}
-html.dark .vc-send{background:#f3f5fb;color:#0a1124;}
-html.dark .vc-panel{background:#0a1530;border-color:#223257;box-shadow:0 20px 60px rgba(0,0,0,.6);}
-html.dark .vc-head{border-bottom-color:#1a2a52;}html.dark .vc-head .t{color:#f3f5fb;}html.dark .vc-head .t small{color:#8794ad;}
-html.dark .vc-x{color:#8794ad;}html.dark .vc-x:hover{background:rgba(255,255,255,.08);color:#fff;}
-html.dark .vc-msg.user{background:#1c2b52;color:#eaf0fb;}
-html.dark .vc-msg.bot{color:#dfe4f0;}
-html.dark .vc-lead{color:#fff;}html.dark .vc-bul li{color:#b9c1d4;}html.dark .vc-bul li b{color:#fff;}
-html.dark .vc-act{background:#101c3b;border-color:#2b3d6b;color:#eaf0fb;}html.dark .vc-act:hover{border-color:#4da3ff;background:#132244;}
-html.dark .vc-act--dark{background:#f3f5fb;color:#0a1124;border-color:#f3f5fb;}
-html.dark .vc-fq{color:#c3ccde;}html.dark .vc-fq:hover{background:rgba(255,255,255,.06);color:#fff;}
-html.dark .vc-typing{background:#132244;}html.dark .vc-typing i{background:#5a6b8c;}
+html.dark .vc-bar{background:rgba(22,21,18,.92);border-color:#3a3830;box-shadow:0 10px 34px rgba(0,0,0,.5);}
+html.dark .vc-input{color:#f3f5fb;}html.dark .vc-input::placeholder{color:#a4a097;}
+html.dark .vc-tbtn{color:#a4a097;}html.dark .vc-tbtn:hover{background:rgba(255,255,255,.08);color:#fff;}
+html.dark .vc-send{background:#f3f5fb;color:#161512;}
+html.dark .vc-panel{background:#161512;border-color:#3a3830;box-shadow:0 20px 60px rgba(0,0,0,.6);}
+html.dark .vc-head{border-bottom-color:#2c2a24;}html.dark .vc-head .t{color:#f3f5fb;}html.dark .vc-head .t small{color:#a4a097;}
+html.dark .vc-x{color:#a4a097;}html.dark .vc-x:hover{background:rgba(255,255,255,.08);color:#fff;}
+html.dark .vc-msg.user{background:#2a2822;color:#ede9e4;}
+html.dark .vc-msg.bot{color:#ede9e4;}
+html.dark .vc-lead{color:#fff;}html.dark .vc-bul li{color:#bbb8b1;}html.dark .vc-bul li b{color:#fff;}
+html.dark .vc-act{background:#201f1a;border-color:#3d3a32;color:#ede9e4;}html.dark .vc-act:hover{border-color:#4da3ff;background:#26241e;}
+html.dark .vc-act--dark{background:#f3f5fb;color:#161512;border-color:#f3f5fb;}
+html.dark .vc-fq{color:#bbb8b1;}html.dark .vc-fq:hover{background:rgba(255,255,255,.06);color:#fff;}
+html.dark .vc-typing{background:#26241e;}html.dark .vc-typing i{background:#6b675e;}
 
 /* keep the social dock above the chat bar so they don't overlap */
 .social-dock{bottom:84px;}
