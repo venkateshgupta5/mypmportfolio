@@ -33,13 +33,15 @@
         "<b>Frontbench:</b> founded and shut down a mentorship marketplace, a clear-eyed post-mortem on unit economics."
       ],
       acts:["cv","email"],
-      follow:["In the age of AI, why should we hire you?","Why did you shut down your startup Frontbench?","Tell me about ServiceNow","Are you open to new roles?"] },
+      follow:["In the age of AI, what skills matter for a PM?","Why did you shut down your startup Frontbench?","Tell me about ServiceNow","Are you open to new roles?"] },
 
-    { keys:["why should we hire","why should i hire","why hire","hire you","shortlist","should we hire","why you","age of ai"],
-      lead:"In the age of AI, building is no longer a differentiator.",
+    { keys:["what skills","skills matter","skills for a pm","pm skills","what matters","skills","why should we hire","why should i hire","why hire","hire you","shortlist","should we hire","why you","age of ai"],
+      lead:"When building becomes cheap, judgment becomes expensive.",
       bullets:[
-        "The real differentiators are <b>taste</b>, <b>agency</b>, and the ability to <b>gather and interpret qualitative feedback</b>.",
-        "As a PM, my core job is to leverage <b>7 years</b> of learning and experience to exercise <b>better judgment</b>, make <b>sharper product decisions</b>, and drive <b>faster GTM</b>."
+        "<b>Taste:</b> knowing what's worth building, and what isn't.",
+        "<b>Agency:</b> turning ambiguity into action, moving from ideas to outcomes without waiting for permission.",
+        "<b>Customer intuition:</b> gathering qualitative feedback, uncovering latent needs, and translating them into product decisions.",
+        "My edge isn't building what AI can build. It's leveraging <b>7 years</b> of accumulated learning and experience to make <b>better bets</b>, <b>sharper product decisions</b>, and drive <b>faster GTM</b>."
       ],
       acts:["cv","email"],
       follow:["What's your biggest impact?","Tell me about ServiceNow","Are you open to new roles?"] },
@@ -150,18 +152,18 @@
       "For opinions, predictions, and spicy takes, that's a conversation for the human himself."
     ],
     acts:["email","cv"],
-    follow:["What's your biggest impact?","Tell me about ServiceNow","In the age of AI, why should we hire you?","Are you open to new roles?"]
+    follow:["What's your biggest impact?","Tell me about ServiceNow","In the age of AI, what skills matter for a PM?","Are you open to new roles?"]
   };
 
   var INTRO = {
     lead:"Hi, I'm Venkatesh's assistant. I answer with real facts from his work and resume, ask away.",
     bullets:[],
     acts:[],
-    follow:["What's your biggest impact?","In the age of AI, why should we hire you?","Why did you shut down your startup Frontbench?","Tell me about ServiceNow","Are you open to new roles?"]
+    follow:["What's your biggest impact?","In the age of AI, what skills matter for a PM?","Why did you shut down your startup Frontbench?","Tell me about ServiceNow","Are you open to new roles?"]
   };
 
   var PLACEHOLDERS = [
-    "What's your biggest impact?","In the age of AI, why should we hire you?","Why did you shut down your startup Frontbench?",
+    "What's your biggest impact?","In the age of AI, what skills matter for a PM?","Why did you shut down your startup Frontbench?",
     "Tell me about ServiceNow","Are you open to new roles?"
   ];
 
