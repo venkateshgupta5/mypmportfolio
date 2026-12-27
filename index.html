@@ -418,6 +418,7 @@ html.dark .wlogo img{background:#fff;}
   .xp__date{white-space:normal;}
 }
 .foot-big{background:var(--canvas);border-top:1px solid var(--hairline);margin-top:8px;}
+@media(max-width:860px){.foot-big .wrap{padding-bottom:104px;}}  /* clear the fixed chat bar */
 .foot-big .wrap{padding-block:56px 40px;}
 .foot-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;}
 @media(max-width:820px){.foot-grid{grid-template-columns:minmax(0,1fr);gap:34px;}}
@@ -550,32 +551,64 @@ html.dark .wlogo img{background:#fff;}
     <div class="hero__split">
       <aside class="hero-chat" aria-label="Chat with Venkatesh's assistant"><div id="vc-mount"></div></aside>
     <div class="hero__card home-hero reveal">
+      <style>
+      .hero-stat{margin:0 0 26px;}
+      .hero-stat__k{display:inline-flex;align-items:center;gap:7px;font:700 var(--t-12)/1 var(--sans);text-transform:uppercase;letter-spacing:.08em;color:var(--sky);background:var(--tint-sky);padding:6px 12px;border-radius:var(--r-pill);margin-bottom:18px;}
+      .hero-stat__n{font-family:var(--ff-display);font-weight:700;line-height:1.02;letter-spacing:-.035em;color:var(--charcoal);font-size:clamp(2.9rem,1.4rem + 5.1vw,5.4rem);}
+      .hero-stat__n .v,.hero-stat__n .to{white-space:nowrap;}
+      .hero-stat__n .arr{color:var(--sky);font-weight:400;margin:0 .06em;}
+      .home-hero h1 .hl{white-space:nowrap;}
+      .hero-stat__l{font-size:var(--t-16);color:var(--slate);margin-top:16px;max-width:46ch;line-height:1.55;}
+      .hero-stat__l strong{color:var(--n-ink);font-weight:600;}
+      .hero-proof{display:flex;flex-wrap:wrap;margin:30px 0 2px;border-top:1px solid var(--hairline);}
+      .hero-proof__i{flex:1 1 0;min-width:150px;padding:20px 26px 0 0;}
+      .hero-proof__i + .hero-proof__i{padding-left:26px;border-left:1px solid var(--hairline);}
+      .hero-proof__n{font-family:var(--ff-display);font-weight:700;font-size:var(--t-24);letter-spacing:-.02em;color:var(--charcoal);line-height:1.08;}
+      .hero-proof__n .arr{color:var(--b2c);font-weight:400;}
+      .hero-proof__l{font-size:var(--t-14);color:var(--steel);margin-top:7px;line-height:1.4;}
+      @media(max-width:560px){
+        .hero-stat{margin:0 0 20px;}
+        .hero-stat__n{font-size:clamp(2.6rem,1.1rem + 9vw,3.4rem);line-height:1.05;}
+        .hero-stat__l{margin-top:12px;font-size:var(--t-14);}
+        .home-hero h1{font-size:clamp(1.55rem,1rem + 3.4vw,1.9rem);margin-bottom:14px;}
+        .lede{font-size:var(--t-16);margin-bottom:0;}
+        .hero-proof{display:grid;grid-template-columns:1fr 1fr;margin-top:22px;border-top:1px solid var(--hairline);}
+        .hero-proof__i{flex:none;min-width:0;padding:16px 14px 0 0;border-top:0;}
+        .hero-proof__i + .hero-proof__i{padding-left:0;border-left:0;}
+        .hero-proof__i:nth-child(2){padding-left:14px;border-left:1px solid var(--hairline);}
+        .hero-proof__i:nth-child(3){grid-column:1 / -1;padding:16px 0 0;border-top:1px solid var(--hairline);margin-top:16px;}
+        .hero-proof__n{font-size:var(--t-20);}
+      }
+      </style>
       <p class="eyebrow">Senior Product Manager &middot; 7+ years &middot; 1x founder</p>
-      <div class="chip-row">
-        <span class="chip chip--b2b">B2B platform products</span>
-        <span class="chip chip--mint">B2C marketplace</span>
-        <span class="chip chip--sky">AI / ML</span>
-        <span class="chip chip--role">Fintech</span>
-        <span class="chip chip--gray">7+ years</span>
+      <div class="hero-stat">
+        <span class="hero-stat__k"><span class="dot"></span> ServiceNow &middot; Senior PM</span>
+        <div class="hero-stat__n"><span class="v">$3.2M</span> <span class="to"><span class="arr">&#8594;</span> $0.2M</span></div>
+        <div class="hero-stat__l">a year in support cost. The self-serve identity I shipped cut support cases <strong>95%</strong> for <strong>4M+ users</strong>.</div>
       </div>
-      <h1>I take products <mark class="hl">0 to 1</mark>, scale them to millions of users, and save companies millions.</h1>
-      <p class="lede">7+ years across AI/ML, fintech and marketplaces. Today I lead user lifecycle &amp; profile for <strong>4M+ users at ServiceNow</strong>.</p>
+      <h1>I take products <mark class="hl">0 to 1</mark>, then scale them to millions of users.</h1>
+      <p class="lede">7+ years across AI/ML, fintech and marketplaces.</p>
 
-      <div class="impact"><span class="chip chip--b2b">ServiceNow</span>
-        <p>Self-serve identity cut support cases <strong>95%</strong>, saving <strong>~$3.1M a year</strong>.</p>
-      </div>
-      <div class="impact"><span class="chip chip--sky">Razorpay</span>
-        <p>Scaled UPI reconciliation to <strong>1.5B transactions a year</strong> at <strong>99.99% accuracy</strong>.</p>
-      </div>
-      <div class="impact"><span class="chip chip--mint">Internshala</span>
-        <p>Took employer monetisation from <strong>&#8377;0 to &#8377;2 crore ARR (~$240K)</strong>.</p>
+      <div class="hero-proof">
+        <div class="hero-proof__i">
+          <div class="hero-proof__n">1.5B<span style="font-weight:400;color:var(--steel);font-size:.6em"> / yr</span></div>
+          <div class="hero-proof__l">payments reconciled at 99.99% &middot; Razorpay</div>
+        </div>
+        <div class="hero-proof__i">
+          <div class="hero-proof__n">&#8377;0 <span class="arr">&#8594;</span> &#8377;2cr</div>
+          <div class="hero-proof__l">employer ARR (~$240K) &middot; Internshala</div>
+        </div>
+        <div class="hero-proof__i">
+          <div class="hero-proof__n">10K <span style="font-weight:400;color:var(--steel);font-size:.6em">in 90 days</span></div>
+          <div class="hero-proof__l">users at &#8377;0 CAC, as founder &middot; Frontbench</div>
+        </div>
       </div>
 
       <div class="hero-cta" style="margin-top:28px;">
         <a class="btn btn--primary" href="#work">See the work &#8595;</a>
         <a class="btn btn--ghost" href="/assets/venkatesh-gupta-resume.pdf" target="_blank" rel="noopener">Resume (PDF) &#8599;</a>
       </div>
-      <p class="status" style="margin-top:22px;"><span class="dot"></span> Based in &#127470;&#127475; &middot; Open to senior PM roles</p>
+      <p class="status" style="margin-top:22px;"><span class="dot"></span> Based in &#127470;&#127475; India &middot; open to relocation &amp; remote &middot; senior PM roles</p>
 
       <div class="worked">
         <p class="worked__label">Worked with</p>
