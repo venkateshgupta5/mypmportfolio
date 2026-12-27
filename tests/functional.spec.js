@@ -34,24 +34,21 @@ test('external links use target=_blank and rel=noopener', async ({ page }) => {
   expect(bad, 'external link safety attrs').toEqual([]);
 });
 
-// --- Resume PDF actually resolves to a real PDF, not a 404/HTML error ------
-test('resume PDF download is a real file', async ({ page, request }) => {
+// --- Resume and email are hidden site-wide (privacy) -----------------------
+test('resume PDF and email are not exposed anywhere on the homepage', async ({ page, request }) => {
   await page.goto(HOME);
-  const href = await page.locator('a[href$="resume.pdf"]').first().getAttribute('href');
-  expect(href).toBeTruthy();
-  const resp = await request.get(href);
-  expect(resp.status(), 'resume.pdf status').toBeLessThan(400);
-  const ct = resp.headers()['content-type'] || '';
-  expect(ct, 'resume.pdf content-type').toContain('pdf');
+  expect(await page.locator('a[href*="resume.pdf"]').count(), 'no resume PDF link').toBe(0);
+  expect(await page.locator('a[href^="mailto:"]').count(), 'no mailto link').toBe(0);
+  // the file itself should no longer be served
+  const resp = await request.get('/assets/venkatesh-gupta-resume.pdf');
+  expect(resp.status(), 'resume.pdf should 404').toBeGreaterThanOrEqual(400);
 });
 
 // --- Social links point at real external destinations ----------------------
-test('social links (LinkedIn/email) are present and well-formed', async ({ page }) => {
+test('LinkedIn link is present and well-formed', async ({ page }) => {
   await page.goto(HOME);
   const linkedin = page.locator('a[href*="linkedin.com"]').first();
   expect(await linkedin.count(), 'LinkedIn link present').toBeGreaterThan(0);
-  const mailto = page.locator('a[href^="mailto:"]').first();
-  expect(await mailto.count(), 'mailto link present').toBeGreaterThan(0);
 });
 
 // --- Work card "Read case study" / "Read the post-mortem" CTAs resolve ----

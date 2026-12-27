@@ -127,10 +127,10 @@ test('homepage internal links resolve', async ({ page, request }) => {
 });
 
 // --- 6. Key CTAs point at the correct destinations ------------------------
-test('resume + external doc CTAs are correct', async ({ page }) => {
+test('external doc CTA is correct (resume/email hidden)', async ({ page }) => {
   await page.goto(HOME);
-  const resumeCount = await page.locator('a[href$="resume.pdf"]').count();
-  expect(resumeCount, 'resume PDF link present on homepage').toBeGreaterThan(0);
+  const resumeCount = await page.locator('a[href*="resume.pdf"]').count();
+  expect(resumeCount, 'resume PDF link should be hidden on homepage').toBe(0);
 
   await page.goto('/razorpay/product-manager/recon.html');
   const doc = page.locator('a[href^="https://docs.google.com"]').first();
@@ -167,6 +167,12 @@ for (const route of NESTED_ROUTES) {
 for (const route of ROUTES) {
   test(`theme toggle works: ${route}`, async ({ page }) => {
     await page.goto(route);
+    // dismiss the client-side password gate if this page has one, so it
+    // doesn't intercept clicks on the theme toggle underneath.
+    const gate = page.locator('#gateOverlay');
+    if (await gate.count() > 0) {
+      await page.evaluate(() => { const g = document.getElementById('gateOverlay'); if (g) g.hidden = true; });
+    }
     const toggle = page.locator('#themeToggle');
     if (await toggle.count() === 0) test.skip(true, 'no theme toggle on this page');
     const before = await page.evaluate(() => document.documentElement.classList.contains('dark'));
