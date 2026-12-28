@@ -284,9 +284,9 @@ tr.danger td:first-child{box-shadow:inset 3px 0 0 var(--rose);}
 
 /* ---- sub-headings & numbered list ---- */
 .subhead{font-weight:700;color:var(--charcoal);font-size:var(--t-18);letter-spacing:-.01em;margin:32px 0 0;}
-.blist--num li{padding-left:34px;}
+.blist--num li{padding-left:26px;}
 .blist--num{counter-reset:n;}
-.blist--num li::before{content:counter(n);counter-increment:n;background:var(--ink-warm);color:var(--on-dark);width:22px;height:22px;border-radius:50%;font:700 12px/22px var(--sans);text-align:center;top:1px;left:0;}
+.blist--num li::before{content:counter(n) ".";counter-increment:n;background:none!important;color:var(--slate);width:auto;height:auto;border-radius:0;font:600 var(--t-16)/1.5 var(--sans);text-align:left;top:1px;left:0;}
 .goal{margin-top:26px;background:var(--ink-warm);border-radius:var(--r-media);padding:22px 26px;color:var(--on-dark);font-size:var(--t-18);font-weight:600;line-height:1.45;letter-spacing:-.01em;}
 
 /* ---- agent architecture diagram ---- */
@@ -398,9 +398,10 @@ tr.danger td:first-child{box-shadow:none!important;}
 .hl{background:none!important;font-weight:700!important;}
 .chip--mint{background:var(--tag-gray)!important;color:var(--charcoal)!important;}
 .blist li::before,.blist--check li::before{background:var(--stone)!important;}
+.blist--num li::before{background:none!important;color:var(--slate)!important;}
 /* ---- no-card, text-first case study ---- */
 .card,.learn__card,.note,.step,.ba__col{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;}
-.callout{background:transparent!important;border:0!important;border-left:2px solid var(--hairline-strong)!important;border-radius:0!important;box-shadow:none!important;padding:2px 0 2px 18px!important;margin-top:20px!important;}
+.callout{background:transparent!important;border:0!important;border-left:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;margin-top:20px!important;}
 .goal{background:transparent!important;color:var(--charcoal)!important;border:0!important;border-radius:0!important;padding:0!important;font-size:var(--t-20)!important;font-weight:600!important;}
 .flow{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;}
 .tbl-wrap{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;}
@@ -488,7 +489,6 @@ thead th{background:transparent!important;}
 
   <!-- WHAT I SHIPPED + PROBLEM -->
   <section class="section wrap" id="problem">
-    <p class="kicker">What I shipped</p>
     <h2 class="display display--3">The check on the money was slower than the money.</h2>
     <div class="prose">
       <p>In 2023 Razorpay processed <strong>$100 billion across 2.5 billion transactions</strong>, yet reconciliation (the check that every payment really arrived) still ran on a single monolith. Runs could take 24+ hours, it couldn't ingest every record, and each patch was expensive. A late check means a late discovery, only <strong>after the money has gone out</strong>. UPI was the biggest slice: <mark class="hl">1.5 billion payments a year</mark>, about 60% of the total.</p>
@@ -502,7 +502,6 @@ thead th{background:transparent!important;}
 
   <!-- HOW IT WORKS -->
   <section class="section wrap" id="how">
-    <p class="kicker">How it works</p>
     <h2 class="display display--3">How one UPI payment is reconciled.</h2>
     <div class="prose">
       <p>Money doesn't go straight to the merchant: it lands in Razorpay's <strong>escrow</strong> first. ART paired the bank's file and Razorpay's database by <strong>UTR</strong> (the reference number on a bank transfer), then compared the status on each side. This is two-way reconciliation.</p>
@@ -556,7 +555,6 @@ thead th{background:transparent!important;}
 
   <!-- APPROACH -->
   <section class="section wrap" id="approach">
-    <p class="kicker">My approach</p>
     <h2 class="display display--3">The rules were the easy part.</h2>
     <div class="prose">
       <p>Matching two records by rule is simple. The work was getting <strong>every bank onto the platform</strong>, then dealing with what the rules couldn't settle.</p>
@@ -573,7 +571,6 @@ thead th{background:transparent!important;}
 
   <!-- RESULTS -->
   <section class="section wrap" id="results">
-    <p class="kicker">Results</p>
     <h2 class="display display--3">A third of the people, <mark class="hl">two-thirds less cost.</mark></h2>
     <div class="prose">
       <p>Cut the FinOps team for manual reconciliation from <strong>12 to 4</strong> people (<strong>67%</strong> fewer). At about &#8377;15 lakh per person a year, that is roughly <strong>&#8377;1.2 crore a year</strong> saved (8 &times; &#8377;15 lakh).</p>
@@ -603,7 +600,6 @@ thead th{background:transparent!important;}
 
   <!-- PERSONAL NOTE -->
   <section class="section wrap" id="note">
-    <p class="kicker">My personal note</p>
     <h2 class="display display--3">What scale actually taught me.</h2>
     <div class="note reveal">
       <p>Working on payments infrastructure can be boring for a PM, but over two years I learnt the art of building platforms at scale for the first time.</p>
@@ -616,7 +612,6 @@ thead th{background:transparent!important;}
 
   <!-- WHAT I'D BUILD NEXT -->
   <section class="section wrap" id="next">
-    <p class="kicker">What I would build next</p>
     <h2 class="display display--3">AI agents for the last 0.03%.</h2>
     <div class="prose">
       <p>The first 99.97% is a rules problem, and ART already handles it. The last 0.03%, about <strong>450,000 cases a year</strong>, needs investigation. I wouldn't replace ART. I'd add an AI layer on top that investigates each case and recommends a fix.</p>

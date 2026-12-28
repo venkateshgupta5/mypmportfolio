@@ -283,9 +283,9 @@ tr.danger td:first-child{box-shadow:inset 3px 0 0 var(--rose);}
 
 /* ---- sub-headings & numbered list ---- */
 .subhead{font-weight:700;color:var(--charcoal);font-size:var(--t-18);letter-spacing:-.01em;margin:32px 0 0;}
-.blist--num li{padding-left:34px;}
+.blist--num li{padding-left:26px;}
 .blist--num{counter-reset:n;}
-.blist--num li::before{content:counter(n);counter-increment:n;background:var(--ink-warm);color:var(--on-dark);width:22px;height:22px;border-radius:50%;font:700 12px/22px var(--sans);text-align:center;top:1px;left:0;}
+.blist--num li::before{content:counter(n) ".";counter-increment:n;background:none!important;color:var(--slate);width:auto;height:auto;border-radius:0;font:600 var(--t-16)/1.5 var(--sans);text-align:left;top:1px;left:0;}
 .goal{margin-top:26px;background:var(--ink-warm);border-radius:var(--r-media);padding:22px 26px;color:var(--on-dark);font-size:var(--t-18);font-weight:600;line-height:1.45;letter-spacing:-.01em;}
 
 /* ---- agent architecture diagram ---- */
@@ -402,9 +402,10 @@ tr.danger td:first-child{box-shadow:none!important;}
 .hl{background:none!important;font-weight:700!important;}
 .chip--mint{background:var(--tag-gray)!important;color:var(--charcoal)!important;}
 .blist li::before,.blist--check li::before{background:var(--stone)!important;}
+.blist--num li::before{background:none!important;color:var(--slate)!important;}
 /* ---- no-card, text-first case study ---- */
 .card,.learn__card,.note,.step,.ba__col{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;}
-.callout{background:transparent!important;border:0!important;border-left:2px solid var(--hairline-strong)!important;border-radius:0!important;box-shadow:none!important;padding:2px 0 2px 18px!important;margin-top:20px!important;}
+.callout{background:transparent!important;border:0!important;border-left:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;margin-top:20px!important;}
 .goal{background:transparent!important;color:var(--charcoal)!important;border:0!important;border-radius:0!important;padding:0!important;font-size:var(--t-20)!important;font-weight:600!important;}
 .flow{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;}
 .tbl-wrap{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;}
@@ -491,7 +492,6 @@ thead th{background:transparent!important;}
 
 
       <section class="section wrap" id="problem">
-        <p class="kicker">The problem</p>
         <h2 class="display display--3">Everything was free.</h2>
         <div class="prose">
           <p>By early 2021, Internshala had about <strong>5.4 million students</strong> and more than <strong>100,000 employers</strong>, but posting an internship was still completely free. The task: get employers to pay <mark class="hl">without losing the free internships</mark> the rest of the business depended on.</p>
@@ -512,7 +512,6 @@ thead th{background:transparent!important;}
       </section>
 
       <section class="section wrap" id="perhire">
-        <p class="kicker">The argument</p>
         <h2 class="display display--3">Why I argued against charging per hire.</h2>
         <div class="prose">
           <p>On 3 August 2021 I emailed our founder to argue against an experiment we were already designing: charging employers for each hire. It sounded fair. Most marketplaces had moved from "1.0" (charge for discovery) to "2.0" (take a cut of each transaction).</p>
@@ -534,7 +533,6 @@ thead th{background:transparent!important;}
       </section>
 
       <section class="section wrap" id="options">
-        <p class="kicker">The options</p>
         <h2 class="display display--3">The option that looked best on paper would have lost half the market.</h2>
         <div class="prose"><p>Charging for every post was simpler and modelled better. But "about half the market" was exactly what we couldn't afford to lose, since fewer internships meant fewer students and fewer course sales.</p></div>
         <div class="tbl-wrap reveal">
@@ -555,7 +553,6 @@ thead th{background:transparent!important;}
       </section>
 
       <section class="section wrap" id="insight">
-        <p class="kicker">The insight</p>
         <h2 class="display display--3">Lock what the heaviest users would miss.</h2>
         <div class="prose">
           <p>I'd been reading about how LinkedIn first started charging: for the features only its heaviest users relied on. We'd been doing the opposite, trying to sell more of what everyone already got for free. So I moved <strong>applicant phone numbers, Excel export, and the academic filters</strong> behind a premium "crown".</p>
@@ -568,7 +565,6 @@ thead th{background:transparent!important;}
       </section>
 
       <section class="section wrap" id="whopays">
-        <p class="kicker">Who would pay</p>
         <h2 class="display display--3">A subscription needed very few people to say yes.</h2>
         <div class="prose"><p>Looking at posting frequency (Jul 2020 to Jun 2021), most employers would never need a plan. But the heaviest posters were growing fastest, and we were asking them to pay one post at a time.</p></div>
         <div class="tbl-wrap reveal">
@@ -601,7 +597,6 @@ thead th{background:transparent!important;}
       </section>
 
       <section class="section wrap" id="results">
-        <p class="kicker">Results</p>
         <h2 class="display display--3">&#8377;2 crore ARR, <mark class="hl">without pricing every internship.</mark></h2>
         <div class="prose"><p>In the six months from July 2021, employers paid us <strong>&#8377;1 crore</strong>, a &#8377;2 crore annual pace, and we got there without putting a price on every internship. Two-thirds came from subscriptions.</p></div>
         <div class="bars reveal" role="img" aria-label="First six months of revenue by source: subscriptions 67 lakh, one-off posts 33 lakh">
@@ -621,7 +616,6 @@ thead th{background:transparent!important;}
       </section>
 
       <section class="section wrap" id="hard">
-        <p class="kicker">The hard part</p>
         <h2 class="display display--3">I'd pitched one number when there were really two.</h2>
         <div class="prose"><p>On paper we had the market: 100,000+ employers, about 65% of yearly posters posting more than once. Yet only about 110 bought a plan. It came down to <strong>who</strong> they were.</p></div>
         <div class="tbl-wrap reveal">
