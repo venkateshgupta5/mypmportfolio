@@ -17,6 +17,7 @@ const ROUTES = [
   '/index.html',
   '/razorpay/product-manager/recon.html',
   '/internshala/product-manager/monetisation.html',
+  '/internshala/product-manager/ats.html',
   '/servicenow/product-manager/id-management.html',
   '/frontbench/product-manager/shutdown.html',
   '/servicenow/prototype/merge-id.html',
