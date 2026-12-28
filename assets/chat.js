@@ -33,7 +33,7 @@
         "<b>Frontbench:</b> founded and shut down a mentorship marketplace, a clear-eyed post-mortem on unit economics."
       ],
       acts:["li"],
-      follow:["In the age of AI, what skills matter for a PM?","Summarise the Internshala ATS and retention","Tell me about ServiceNow","Are you open to new roles?"] },
+      follow:["In the age of AI, what skills matter for a PM?","How did you lift employer retention at Internshala?","Tell me about ServiceNow","Are you open to new roles?"] },
 
     { kw:"skills matter pm age of ai why hire shortlist taste agency customer intuition judgment differentiator good pm",
       lead:"When building becomes cheap, judgment becomes expensive.",
@@ -84,7 +84,7 @@
         "Also launched Internshala Fresher Jobs (0 → 1)."
       ],
       acts:["int"],
-      follow:["Summarise the Internshala ATS and retention","Why did Frontbench shut down?","What's your biggest impact?"] },
+      follow:["How did you lift employer retention at Internshala?","Why did Frontbench shut down?","What's your biggest impact?"] },
 
     { kw:"internshala ats applicant tracking hiring workflow retention employer retention employers come back fulfillment internships closed hire recommendations match triage shortlist not interested assignment interview scheduler interviews chain insight applications per internship hires",
       lead:"At Internshala I rebuilt the employer ATS, and the headline result was retention: employers who hire come back.",
@@ -158,18 +158,18 @@
       "Try impact, retention, reconciliation, monetisation, a specific company, or how he thinks about product."
     ],
     acts:["li"],
-    follow:["What's your biggest impact?","Summarise the Internshala ATS and retention","Tell me about Razorpay reconciliation","Are you open to new roles?"]
+    follow:["What's your biggest impact?","How did you lift employer retention at Internshala?","Tell me about Razorpay reconciliation","Are you open to new roles?"]
   };
 
   var INTRO = {
     lead:"Hi, I'm Venkatesh's assistant. I answer from what's on this site, his real work, ask away.",
     bullets:[],
     acts:[],
-    follow:["What's your biggest impact?","Summarise the Internshala ATS and retention","In the age of AI, what skills matter for a PM?","Tell me about ServiceNow","Are you open to new roles?"]
+    follow:["What's your biggest impact?","How did you lift employer retention at Internshala?","In the age of AI, what skills matter for a PM?","Tell me about ServiceNow","Are you open to new roles?"]
   };
 
   var PLACEHOLDERS = [
-    "What's your biggest impact?","Summarise the Internshala ATS and retention","Why did you shut down Frontbench?",
+    "What's your biggest impact?","How did you lift employer retention at Internshala?","Why did you shut down Frontbench?",
     "Tell me about Razorpay reconciliation","Are you open to new roles?"
   ];
 
