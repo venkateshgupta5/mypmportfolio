@@ -15,45 +15,48 @@
     sn:   {label:"ServiceNow case study", href:"/servicenow/product-manager/id-management"},
     snproto:{label:"Try the prototype", href:"/servicenow/prototype/merge-id"},
     rzp:  {label:"Razorpay case study", href:"/razorpay/product-manager/recon"},
-    int:  {label:"Internshala case study", href:"/internshala/product-manager/monetisation"},
+    int:  {label:"Internshala monetisation case study", href:"/internshala/product-manager/monetisation"},
+    atscs:{label:"Internshala ATS case study", href:"/internshala/product-manager/ats"},
     fb:   {label:"Read the post-mortem", href:"/frontbench/product-manager/shutdown"}
   };
 
-  var INTENTS = [
-    { keys:["biggest impact","impact","best work","most proud","proud","achievement","results","highlight"],
+  // Indexed knowledge base, drawn from the actual case studies on this site.
+  // Each entry carries keyword terms (kw) plus the answer; the retriever below
+  // scores a question against this content and answers only if something matches.
+  var KB = [
+    { kw:"biggest impact best work most proud achievement results highlights outcomes numbers",
       lead:"Measurable business outcomes across SaaS, fintech and marketplaces.",
       bullets:[
-        "<b>ServiceNow:</b> self-serve identity cut support cases <b>95%</b> (2,900 to 140 a month) and avoided about <b>$3.1M a year</b>.",
+        "<b>ServiceNow:</b> self-serve identity cut support cases <b>95%</b> (2,900 to 140 a month), about <b>$3.1M a year</b> saved.",
         "<b>Razorpay:</b> rebuilt UPI reconciliation to <b>99.97% automated</b> at <b>99.99% accuracy</b> across <b>1.5 billion transactions a year</b>.",
-        "<b>Internshala:</b> took employer monetisation from <b>₹0 to ₹2 crore ARR</b> in six months.",
+        "<b>Internshala:</b> employer monetisation <b>₹0 → ₹2 crore ARR</b>, and a rebuilt hiring ATS that lifted employer retention <b>+21%</b>.",
         "<b>Frontbench:</b> founded and shut down a mentorship marketplace, a clear-eyed post-mortem on unit economics."
       ],
       acts:["li"],
-      follow:["In the age of AI, what skills matter for a PM?","Why did you shut down your startup Frontbench?","Tell me about ServiceNow","Are you open to new roles?"] },
+      follow:["In the age of AI, what skills matter for a PM?","Summarise the Internshala ATS and retention","Tell me about ServiceNow","Are you open to new roles?"] },
 
-    { keys:["what skills","skills matter","skills for a pm","pm skills","what matters","skills","why should we hire","why should i hire","why hire","hire you","shortlist","should we hire","why you","age of ai"],
+    { kw:"skills matter pm age of ai why hire shortlist taste agency customer intuition judgment differentiator good pm",
       lead:"When building becomes cheap, judgment becomes expensive.",
       bullets:[
         "<b>Taste:</b> knowing what's worth building, and what isn't.",
-        "<b>Agency:</b> turning ambiguity into action, moving from ideas to outcomes without waiting for permission.",
-        "<b>Customer intuition:</b> gathering qualitative feedback, uncovering latent needs, and translating them into product decisions.",
-        "My edge isn't building what AI can build. It's leveraging <b>7 years</b> of accumulated learning and experience to make <b>better bets</b>, <b>sharper product decisions</b>, and drive <b>faster GTM</b>."
+        "<b>Agency:</b> turning ambiguity into action without waiting for permission.",
+        "<b>Customer intuition:</b> uncovering latent needs and turning them into product decisions.",
+        "My edge isn't building what AI can build. It's using 8 years of experience to make better bets, sharper decisions and faster GTM."
       ],
       acts:["li"],
       follow:["What's your biggest impact?","Tell me about ServiceNow","Are you open to new roles?"] },
 
-    { keys:["servicenow","service now","identity","merge","universal profile","id management","4m","lifecycle"],
-      lead:"At ServiceNow I lead user lifecycle and profile for 4M+ users.",
+    { kw:"servicenow identity access universal profile merge email change user lifecycle 4m users provisioning deprovisioning role management support cost releases self serve current now",
+      lead:"At ServiceNow (now) I lead user lifecycle and the Universal Profile for 4M+ users.",
       bullets:[
-        "Shipped <b>self-serve ID merge and email change</b> in Universal Profile over three releases.",
-        "Support cases fell <b>95%</b>, from 2,900 to 140 a month.",
-        "Avoided about <b>$3.1M a year</b>; the team went from <b>54 to 3</b>.",
-        "<b>95% of ID requests</b> are now self-served."
+        "Shipped <b>self-serve ID merge and email change</b> over three releases.",
+        "Support cases fell <b>95%</b> (2,900 → 140 a month); about <b>$3.1M a year</b> saved; team <b>54 → 3</b>.",
+        "Own provisioning, deprovisioning and role management end to end."
       ],
       acts:["sn","snproto"],
-      follow:["How did the three releases work?","Show me the prototype","What's your biggest impact?"] },
+      follow:["Show me the prototype","What's your biggest impact?","Tell me about Razorpay"] },
 
-    { keys:["prototype","demo","try it","clickable","merge flow"],
+    { kw:"prototype demo try clickable merge flow merge old id interactive",
       lead:"There's a live, clickable prototype of the ServiceNow Merge old ID flow.",
       bullets:[
         "Enter the old ID with real validation, verify by email, review what migrates, and submit.",
@@ -62,114 +65,140 @@
       acts:["snproto","sn"],
       follow:["Tell me about ServiceNow","What's your biggest impact?"] },
 
-    { keys:["razorpay","reconciliation","recon","upi","payments","fintech","finops","payouts"],
-      lead:"At Razorpay I owned UPI reconciliation end to end.",
+    { kw:"razorpay reconciliation recon upi payments payouts fintech finops bank gateways 1.5 billion transactions automated accuracy crore utr edge amount mismatch dashboard maker checker records",
+      lead:"At Razorpay I owned UPI and payouts reconciliation end to end.",
       bullets:[
-        "Scaled to <b>1.5 billion transactions a year</b> at <b>99.97% automated</b>, <b>99.99% accuracy</b>.",
-        "Moved all <b>7 bank gateways</b> onto a new platform and built a self-serve FinOps dashboard.",
-        "Cut the reconciliation team from <b>12 to 4</b>, about <b>₹1.2 crore a year</b> saved.",
-        "Built a self-serve FinOps dashboard; failed reconciliation cases down about <b>67%</b>."
+        "Scaled to <b>1.5 billion transactions a year</b>, <b>99.97% automated</b> at <b>99.99% accuracy</b>.",
+        "Moved all <b>7 bank gateways</b> onto a new platform, ingesting 100M+ records a day.",
+        "Built a self-serve FinOps dashboard with maker-checker; team <b>12 → 4</b>, ~<b>₹1.2 crore a year</b> saved.",
+        "Handled the hard edge cases: changed UTRs, one UTR with several credits, and amount mismatches."
       ],
       acts:["rzp"],
       follow:["What's your biggest impact?","Tell me about ServiceNow","Are you open to new roles?"] },
 
-    { keys:["internshala","monetis","monetiz","marketplace","arr","subscription","revenue","employer","crore"],
-      lead:"At Internshala I owned employer monetisation for a marketplace of 5.4M students and 100K+ employers.",
+    { kw:"internshala monetisation monetization arr subscription crown premium revenue employer crore pricing free to paid marketplace students employers fresher jobs",
+      lead:"At Internshala I took employer monetisation from zero to a ₹2 crore ARR pace.",
       bullets:[
-        "Took employer monetisation from <b>₹0 to ₹2 crore ARR</b> in six months.",
-        "<b>Two-thirds</b> of new revenue came from subscriptions.",
-        "Locked premium features behind a crown and launched a subscription; also launched <b>Fresher Jobs 0 to 1</b>."
+        "<b>₹0 → ₹2 crore ARR (~$240K)</b> in six months; <b>two-thirds</b> from a subscription I pitched.",
+        "Locked premium features behind a crown and launched the subscription.",
+        "Also launched Internshala Fresher Jobs (0 → 1)."
       ],
       acts:["int"],
-      follow:["What's your biggest impact?","Why did Frontbench shut down?","How do I reach you?"] },
+      follow:["Summarise the Internshala ATS and retention","Why did Frontbench shut down?","What's your biggest impact?"] },
 
-    { keys:["frontbench","shut down","shutdown","shut it down","startup","founder","founded","mentorship","post-mortem","postmortem","mortem"],
+    { kw:"internshala ats applicant tracking hiring workflow retention employer retention employers come back fulfillment internships closed hire recommendations match triage shortlist not interested assignment interview scheduler interviews chain insight applications per internship hires",
+      lead:"At Internshala I rebuilt the employer ATS, and the headline result was retention: employers who hire come back.",
+      bullets:[
+        "Employer retention rose <b>0.39 → 0.47 internships per employer per month (+21%)</b>.",
+        "The insight: retention is the end of a chain. Employers who hired at least once returned <b>~3&times;</b> as often, so I worked backwards, fix the workflow &rarr; more decisions &rarr; more closures &rarr; they return.",
+        "Fulfillment rose <b>15.4% → 24.7%</b> (60% more internships closed) via recommendations, faster triage, an assignment tool and an interview scheduler.",
+        "Applications per internship were unchanged, so every gain came from what employers did with the applications they already had."
+      ],
+      acts:["atscs"],
+      follow:["Tell me about Internshala monetisation","What's your biggest impact?","Are you open to new roles?"] },
+
+    { kw:"frontbench shut down shutdown startup founder founded mentorship marketplace post-mortem postmortem cac ltv vitamin painkiller tier students users failed",
       lead:"I founded Frontbench, a 1:1 mentorship marketplace, and shut it down 11 months in.",
       bullets:[
         "Hit <b>10k users in 90 days at ₹0 CAC</b>, so attention was never the problem.",
-        "<b>Demand broke:</b> CAC beat LTV, mentorship read as a vitamin not a painkiller.",
-        "<b>Supply broke:</b> mentor time was priced too low and quality never standardised.",
-        "<b>Culture:</b> students are wired not to pay for advice."
+        "<b>Demand broke:</b> CAC beat LTV; mentorship was a vitamin, not a painkiller.",
+        "<b>Supply broke:</b> mentor time was priced too low and quality never standardised."
       ],
       acts:["fb"],
       follow:["What did you learn from it?","What's your biggest impact?"] },
 
-    { keys:["learn","lesson","takeaway","learned"],
+    { kw:"learn lesson takeaway learned learnings",
       lead:"The questions I now ask on day one of any product:",
       bullets:[
-        "Sell <b>painkillers, not vitamins</b> — people pay for outcomes.",
+        "Sell <b>painkillers, not vitamins</b>, people pay for outcomes.",
         "Watch <b>LTV vs CAC</b> early; rare repeat kills a marketplace.",
-        "Human (homogeneous) supply is 10x harder than Uber-style supply.",
-        "Traction is not a business, and knowing when to stop is a skill."
+        "Human supply is 10x harder than Uber-style supply, and knowing when to stop is a skill."
       ],
       acts:["fb"],
       follow:["What's your biggest impact?","Are you open to new roles?"] },
 
-    { keys:["strength","skill","good at","superpower","what do you do","expertise"],
+    { kw:"strength good at superpower expertise strong what do you do",
       lead:"0-to-1 product, platform thinking, and shipping with measurable outcomes.",
       bullets:[
         "Scaling high-throughput systems (1.5B transactions) to near-total automation.",
-        "Monetisation that sticks (₹0 to ₹2 crore ARR).",
-        "Self-serve UX that removes support load (95% fewer cases).",
-        "A founder's instinct for unit economics, and I build — even the prototype on this site."
+        "Monetisation that sticks (₹0 → ₹2 crore ARR) and retention that compounds (+21%).",
+        "Self-serve UX that removes support load (95% fewer cases)."
       ],
       acts:["li"],
       follow:["What's your biggest impact?","Tell me about ServiceNow","How do I reach you?"] },
 
-    { keys:["who are you","about you","about","years","experience","background","domain","profile","yourself"],
-      lead:"Senior Product Manager, 7+ years across B2B SaaS, AI/ML, fintech and marketplaces.",
+    { kw:"who are you background domain profile yourself years experience senior product manager eight years b2b b2c founder bio",
+      lead:"Senior Product Manager, 8 years across B2B SaaS, AI/ML, fintech and marketplaces.",
       bullets:[
-        "<b>ServiceNow</b> — user lifecycle & profile (B2B SaaS), today.",
+        "<b>ServiceNow</b> — user lifecycle & profile (B2B SaaS), now.",
         "<b>Razorpay</b> — payments reconciliation (fintech).",
-        "<b>Internshala</b> — employer marketplace monetisation.",
-        "<b>Frontbench</b> — founder of a mentorship marketplace (1x entrepreneur)."
+        "<b>Internshala</b> — employer monetisation & the hiring ATS.",
+        "<b>Frontbench</b> — founder of a mentorship marketplace."
       ],
       acts:["li"],
       follow:["What's your biggest impact?","What are your strengths?","Are you open to new roles?"] },
 
-    { keys:["contact","reach","connect","get in touch","available","remote","relocat","open to","role","opportunit","recruit"],
+    { kw:"contact reach connect get touch available remote relocation open roles opportunity recruit hiring email linkedin new role",
       lead:"Open to senior PM roles. The best way to reach me:",
       bullets:[],
       acts:["li"],
       follow:["What's your biggest impact?","What are your strengths?"] },
 
-    { keys:["cv","resume","download"],
+    { kw:"cv resume download curriculum vitae",
       lead:"My resume isn't posted here. Connect with me on LinkedIn and I'll gladly share it.",
       bullets:[],
       acts:["li"],
       follow:["What's your biggest impact?","How do I reach you?"] }
   ];
 
-  var FALLBACK = {
-    lead:"Caught me, that one's off the record.",
+  var NEGATIVE = {
+    lead:"I don't have anything on that in Venkatesh's work on this site.",
     bullets:[
-      "I only answer from what's actually on this site, no guesses, no hot takes.",
-      "Ask me about his work at ServiceNow, Razorpay, Internshala, or Frontbench and I'll bring the real numbers.",
-      "For opinions, predictions, and spicy takes, that's a conversation for the human himself."
+      "I only answer from what's actually written here: his work at <b>ServiceNow</b>, <b>Razorpay</b>, <b>Internshala</b> and <b>Frontbench</b>.",
+      "Try impact, retention, reconciliation, monetisation, a specific company, or how he thinks about product."
     ],
     acts:["li"],
-    follow:["What's your biggest impact?","Tell me about ServiceNow","In the age of AI, what skills matter for a PM?","Are you open to new roles?"]
+    follow:["What's your biggest impact?","Summarise the Internshala ATS and retention","Tell me about Razorpay reconciliation","Are you open to new roles?"]
   };
 
   var INTRO = {
-    lead:"Hi, I'm Venkatesh's assistant. I answer with real facts from his work, ask away.",
+    lead:"Hi, I'm Venkatesh's assistant. I answer from what's on this site, his real work, ask away.",
     bullets:[],
     acts:[],
-    follow:["What's your biggest impact?","In the age of AI, what skills matter for a PM?","Why did you shut down your startup Frontbench?","Tell me about ServiceNow","Are you open to new roles?"]
+    follow:["What's your biggest impact?","Summarise the Internshala ATS and retention","In the age of AI, what skills matter for a PM?","Tell me about ServiceNow","Are you open to new roles?"]
   };
 
   var PLACEHOLDERS = [
-    "What's your biggest impact?","In the age of AI, what skills matter for a PM?","Why did you shut down your startup Frontbench?",
-    "Tell me about ServiceNow","Are you open to new roles?"
+    "What's your biggest impact?","Summarise the Internshala ATS and retention","Why did you shut down Frontbench?",
+    "Tell me about Razorpay reconciliation","Are you open to new roles?"
   ];
 
+  // ---- retrieval over the indexed content above (client-side, no backend) ----
+  var STOP = {the:1,a:1,an:1,and:1,or:1,of:1,to:1,in:1,on:1,for:1,is:1,are:1,was:1,were:1,be:1,it:1,its:1,as:1,at:1,by:1,"with":1,about:1,me:1,my:1,you:1,your:1,his:1,he:1,i:1,we:1,us:1,do:1,did:1,does:1,can:1,could:1,would:1,should:1,what:1,whats:1,how:1,why:1,who:1,tell:1,give:1,show:1,please:1,summarise:1,summarize:1,summary:1,"case":1,study:1,work:1,more:1,some:1,any:1,that:1,this:1,these:1,from:1,into:1,over:1,know:1,explain:1,anything:1};
+  function toks(s){
+    return (s||"").toLowerCase().replace(/[^a-z0-9₹%]+/g," ").split(" ")
+      .filter(function(w){ return w.length>1 && !STOP[w]; });
+  }
+  KB.forEach(function(c){
+    c._kw = " " + (c.kw||"").toLowerCase().replace(/[^a-z0-9₹%]+/g," ").replace(/\s+/g," ").trim() + " ";
+    c._hay = c._kw + " " + ((c.lead||"") + " " + (c.bullets||[]).join(" ")).toLowerCase();
+  });
+  var THRESH = 0.6;
   function route(q){
-    var s = (q||"").toLowerCase();
-    for (var i=0;i<INTENTS.length;i++){
-      var it = INTENTS[i];
-      for (var k=0;k<it.keys.length;k++){ if (s.indexOf(it.keys[k])>-1) return it; }
+    var qt = toks(q);
+    if(!qt.length) return NEGATIVE;
+    var best = NEGATIVE, bestScore = 0;
+    for(var i=0;i<KB.length;i++){
+      var c = KB[i], sc = 0;
+      for(var j=0;j<qt.length;j++){
+        var t = qt[j];
+        if(c._kw.indexOf(" "+t+" ") > -1) sc += 3;      // strong: indexed keyword
+        else if(c._hay.indexOf(t) > -1) sc += 1;         // weak: appears in the answer text
+      }
+      sc = sc / qt.length;
+      if(sc > bestScore){ bestScore = sc; best = c; }
     }
-    return FALLBACK;
+    return bestScore >= THRESH ? best : NEGATIVE;
   }
 
   var ICON = {
