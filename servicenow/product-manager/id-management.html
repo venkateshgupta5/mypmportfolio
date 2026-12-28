@@ -543,7 +543,7 @@ thead th{background:transparent!important;}
         <div class="cshero__meta"><span class="chip chip--b2b">B2B</span> <b>ServiceNow</b> &middot; Enterprise SaaS &middot; Identity</div>
         <h1 class="cshero__title">Self-serve identity management for 4M+ users</h1>
         <p class="cshero__metric"><mark class="hl">$3.2M &#8594; $0.2M a year</mark> in support cost, as cases fell 95% (2,900 &#8594; 140) over three releases.</p>
-        <p class="cshero__lede">External users had to raise a support ticket to merge their IDs or change their email, up to 7 days of manual work across several systems. I shipped self-serve ID merge and email change in <strong>Universal Profile</strong>, then two more releases that fixed why users still raised cases.</p>
+        <p class="cshero__lede">If you wanted to merge your IDs or change your email, you had to raise a support ticket and then wait. Up to 7 days, with someone doing manual work across several systems behind the scenes. I shipped self-serve ID merge and email change inside <strong>Universal Profile</strong>, then two more releases that went after the real reason people still kept raising tickets.</p>
         <div class="hero-cta">
           <a class="btn btn--primary" href="/servicenow/prototype/merge-id">Try the prototype &#8599;</a>
           <a class="btn btn--ghost" href="https://docs.google.com/document/d/1hy1Vegq4ZH8vPO2sxT0_RhPFUo6EkrOJ6ivRSut_kMk/edit" target="_blank" rel="noopener">Read the doc &#8599;</a>
@@ -560,7 +560,7 @@ thead th{background:transparent!important;}
       <section class="section wrap" id="problem">
         <h2 class="display display--3">Merging an ID took a ticket and up to 7 days.</h2>
         <div class="prose">
-          <p>External users had to raise a support ticket to <strong>merge their IDs</strong> or <strong>change their email</strong>. Each request meant manual work across several downstream systems and took <mark class="hl">up to 7 days</mark>.</p>
+          <p>Here is how it worked, or rather, did not. If an external user wanted to <strong>merge their IDs</strong> or <strong>change their email</strong>, there was no button for it. They raised a support ticket, and then someone updated several downstream systems by hand. Every request took <mark class="hl">up to 7 days</mark>.</p>
         </div>
         <div class="tbl-wrap reveal">
           <table>
@@ -601,7 +601,7 @@ thead th{background:transparent!important;}
 
       <section class="section wrap" id="personas">
         <h2 class="display display--3">Learners make up 90% of users.</h2>
-        <div class="prose"><p>The feature is built first for learners (ServiceNow University), who are the overwhelming majority of external IDs.</p></div>
+        <div class="prose"><p>Who actually hits this? Mostly learners. We built it first for learners on ServiceNow University, since they make up the overwhelming majority of external IDs.</p></div>
         <div class="persona-row reveal">
           <figure class="pie-wrap">
             <svg viewBox="0 0 220 220" role="img" aria-label="External IDs by persona: 90% learner, 8% partner, 2% employee">
@@ -654,7 +654,7 @@ thead th{background:transparent!important;}
       <section class="section wrap" id="releases">
         <h2 class="display display--3">From 2,900 cases a month to 140.</h2>
         <div class="prose">
-          <p>About <strong>2,800 ID requests</strong> come in a month, roughly 33,600 a year. Shipping self-serve was V1; the next two releases went after why people still raised a ticket. Self-serve handled <strong>70% after V1, 93% after V2, and 95% after V3</strong>.</p>
+          <p>About <strong>2,800 ID requests</strong> land every month, roughly 33,600 a year. Shipping self-serve was V1. The interesting part was the next two releases, where I went after the people who still raised a ticket despite the new flow. Self-serve covered <strong>70% after V1, 93% after V2, and 95% after V3</strong>.</p>
         </div>
         <div class="bars reveal" role="img" aria-label="Monthly support cases: 2,900 before, 850 after V1, 200 after V2, 140 after V3">
           <div class="bar"><div class="bar__label"><b>Before</b></div><div class="bar__track"><div class="bar__fill" style="width:100%;background:var(--stone);"></div></div><div class="bar__val">2,900</div></div>
@@ -665,10 +665,10 @@ thead th{background:transparent!important;}
         <p class="flow__note" style="text-align:left;">Monthly support cases, before and after each release.</p>
 
         <p class="subhead" id="v1">V1 &middot; self-serve merge and email change</p>
-        <div class="prose"><p>Users could merge IDs and change their email themselves in Universal Profile, with data moving across systems in about 4 hours. <strong>Result: 2,900 to 850 cases a month, 71% fewer.</strong></p></div>
+        <div class="prose"><p>Now users could merge IDs and change their email themselves inside Universal Profile, and the data moved across systems on its own in about 4 hours. <strong>Result: 2,900 to 850 cases a month, 71% fewer.</strong></p></div>
 
         <p class="subhead" id="v2">V2 &middot; fixing why 850 cases still came in</p>
-        <div class="prose"><p>The remaining cases had four causes. Three were product problems I could fix.</p></div>
+        <div class="prose"><p>So 850 tickets a month were still coming in. Why? I dug into them and found four causes. Three of them were product problems I could actually fix.</p></div>
         <div class="tbl-wrap reveal">
           <table>
             <thead><tr><th>Cause</th><th>Share</th><th>What users hit</th><th>Fix in V2</th></tr></thead>
@@ -680,16 +680,16 @@ thead th{background:transparent!important;}
             </tbody>
           </table>
         </div>
-        <div class="prose"><p>After V2 both actions sat on the profile homepage, in plain words. <strong>Result: 850 to 200 cases a month, 76% fewer.</strong></p></div>
+        <div class="prose"><p>After V2, both actions sat right on the profile homepage, in words people actually used. <strong>Result: 850 to 200 cases a month, 76% fewer.</strong></p></div>
 
         <p class="subhead" id="v3">V3 &middot; achievement transfers for people leaving a company</p>
-        <div class="prose"><p>As more users left their employers, more asked to move achievements from a company ID to a personal one. About <strong>60% ask before leaving</strong>, while they still have access, and can self-serve; V3 opened that path for them. The other <strong>40% ask after leaving</strong>, with no MFA on the old ID, and still need a manual identity check. <strong>Result: 200 to 140 cases a month, 30% fewer.</strong></p></div>
+        <div class="prose"><p>As more people left their employers, more of them wanted to move their achievements from a company ID to a personal one. Here the timing mattered. About <strong>60% ask before leaving</strong>, while they still have access to the old ID, so they can self-serve. V3 opened that path for them. The other <strong>40% ask after leaving</strong>, with no MFA on the old ID, so they still need a manual identity check. <strong>Result: 200 to 140 cases a month, 30% fewer.</strong></p></div>
       </section>
 
       <section class="section wrap" id="cost">
         <h2 class="display display--3">From 54 people to 3.</h2>
         <div class="prose">
-          <p>Each case took about <strong>3 hours</strong>: taking the request, raising a ticket in each downstream system, and following up until it was done. The chain of math runs from cases to people to cost.</p>
+          <p>Where does the $3.1M come from? Every case ate about <strong>3 hours</strong>: taking the request, raising a ticket in each downstream system, and chasing it until it was done. From there the math just follows, from cases to hours to people to cost.</p>
         </div>
         <div class="ladder reveal">
           <div class="ladder__r ladder__r--head"><div>Metric</div><div>Before</div><div class="aft">After V3</div></div>

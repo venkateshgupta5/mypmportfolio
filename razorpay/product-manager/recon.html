@@ -474,7 +474,7 @@ thead th{background:transparent!important;}
         <div class="cshero__meta"><span class="chip chip--b2b">B2B</span> <b>Razorpay</b> &middot; Payments infrastructure &middot; Reconciliation</div>
         <h1 class="cshero__title">Reconciling 1.5 billion UPI transactions a year</h1>
         <p class="cshero__metric"><mark class="hl">99.97% automated</mark> at 99.99% accuracy, cutting the FinOps team from 12 to 4 and about <mark class="hl">&#8377;1.2 crore a year</mark>.</p>
-        <p class="cshero__lede">I led the move to <strong>automated reconciliation for UPI</strong>, about 60% of Razorpay's payments. We automated 99.97% of it within a year and cut manual FinOps cost by roughly two-thirds.</p>
+        <p class="cshero__lede">I owned the move to <strong>automated reconciliation for UPI</strong>, roughly 60% of Razorpay's payments. Reconciliation is just the check that every payment actually arrived. We got 99.97% of that check running on its own within a year, and cut manual FinOps cost by about two-thirds.</p>
         <div class="hero-cta">
           <a class="btn btn--primary" href="https://docs.google.com/document/d/19e6AyBOMYIuYb7axJU5xOC0k5TBRaFzPRw4C5TCYZBU/edit" target="_blank" rel="noopener">Read the doc &#8599;</a>
           <a class="btn btn--ghost" href="#approach">See the approach &#8595;</a>
@@ -491,12 +491,12 @@ thead th{background:transparent!important;}
   <section class="section wrap" id="problem">
     <h2 class="display display--3">The check on the money was slower than the money.</h2>
     <div class="prose">
-      <p>In 2023 Razorpay processed <strong>$100 billion across 2.5 billion transactions</strong>, yet reconciliation (the check that every payment really arrived) still ran on a single monolith. Runs could take 24+ hours, it couldn't ingest every record, and each patch was expensive. A late check means a late discovery, only <strong>after the money has gone out</strong>. UPI was the biggest slice: <mark class="hl">1.5 billion payments a year</mark>, about 60% of the total.</p>
+      <p>In 2023 Razorpay moved <strong>$100 billion across 2.5 billion transactions</strong>. And the system that checked all of it, reconciliation, still ran on a single monolith. Runs could take 24+ hours, it couldn't even ingest every record, and every patch was expensive. Think about what a slow check actually means: you find the problem late, only <strong>after the money has already gone out</strong>. UPI was the biggest slice of this, <mark class="hl">1.5 billion payments a year</mark>, around 60% of everything.</p>
     </div>
     <ul class="blist blist--check">
-      <li><span class="lead">Automated 99.97% of UPI reconciliation</span> within a year, so only 0.03% still needed a person in FinOps.</li>
-      <li><span class="lead">Led UPI onto ART</span>, a new platform built to ingest 100 million+ records a day, replacing the strained monolith.</li>
-      <li><span class="lead">Built a self-serve FinOps dashboard</span> with maker-checker approval; failed matches fed back into the rule engine, so it kept improving.</li>
+      <li><span class="lead">Automated 99.97% of UPI reconciliation</span> within a year, so only 0.03% ever needed a human in FinOps.</li>
+      <li><span class="lead">Moved UPI onto ART</span>, a new platform that could ingest 100 million+ records a day, and retired the monolith that was buckling.</li>
+      <li><span class="lead">Built a self-serve FinOps dashboard</span> with maker-checker approval. Every failed match fed back into the rule engine, so the system kept getting smarter.</li>
     </ul>
   </section>
 
@@ -504,7 +504,7 @@ thead th{background:transparent!important;}
   <section class="section wrap" id="how">
     <h2 class="display display--3">How one UPI payment is reconciled.</h2>
     <div class="prose">
-      <p>Money doesn't go straight to the merchant: it lands in Razorpay's <strong>escrow</strong> first. ART paired the bank's file and Razorpay's database by <strong>UTR</strong> (the reference number on a bank transfer), then compared the status on each side. This is two-way reconciliation.</p>
+      <p>Here is something most people don't realise: when you pay a merchant, the money doesn't go straight to them. It lands in Razorpay's <strong>escrow</strong> first. ART then takes the bank's file and Razorpay's own database, pairs them up by <strong>UTR</strong> (think of it as the reference number stamped on every bank transfer), and checks whether both sides agree. That is two-way reconciliation.</p>
     </div>
 
     <figure class="flow reveal" role="group" aria-label="Flow of one UPI reconciliation run">
@@ -550,14 +550,14 @@ thead th{background:transparent!important;}
         </tbody>
       </table>
     </div>
-    <div class="callout reveal"><b>"Failed" here means the records didn't reconcile</b>, not that the payment failed. The money-loss row is the dangerous one.</div>
+    <div class="callout reveal"><b>"Failed" here means the records didn't match</b>, not that the payment failed. That last row, where the bank has no record of money we think we received, is the scary one.</div>
   </section>
 
   <!-- APPROACH -->
   <section class="section wrap" id="approach">
     <h2 class="display display--3">The rules were the easy part.</h2>
     <div class="prose">
-      <p>Matching two records by rule is simple. The work was getting <strong>every bank onto the platform</strong>, then dealing with what the rules couldn't settle.</p>
+      <p>Writing a rule to match two records is the easy bit. The real work was two things: getting <strong>every bank onto the platform</strong>, and then dealing with everything the rules couldn't settle on their own.</p>
     </div>
     <ul class="blist">
       <li><span class="lead">Moved every gateway.</span> Onboarded all <strong>7 bank gateways</strong> to ART, which got <mark class="hl">99.97% of UPI transactions reconciling automatically</mark>.</li>
@@ -573,7 +573,7 @@ thead th{background:transparent!important;}
   <section class="section wrap" id="results">
     <h2 class="display display--3">A third of the people, <mark class="hl">two-thirds less cost.</mark></h2>
     <div class="prose">
-      <p>Cut the FinOps team for manual reconciliation from <strong>12 to 4</strong> people (<strong>67%</strong> fewer). At about &#8377;15 lakh per person a year, that is roughly <strong>&#8377;1.2 crore a year</strong> saved (8 &times; &#8377;15 lakh).</p>
+      <p>The manual reconciliation team went from <strong>12 people down to 4</strong> (<strong>67%</strong> fewer). At roughly &#8377;15 lakh per person a year, that is about <strong>&#8377;1.2 crore a year</strong> saved (8 &times; &#8377;15 lakh).</p>
     </div>
     <div class="bars reveal" role="img" aria-label="Annual cost of manual reconciliation: 1.8 crore rupees before, 0.6 crore after">
       <div class="bar"><div class="bar__label"><b>Before</b></div><div class="bar__track"><div class="bar__fill bar__fill--mute" style="width:100%"></div></div><div class="bar__val">&#8377;1.8 cr</div></div>
@@ -582,7 +582,7 @@ thead th{background:transparent!important;}
     <p class="bar__note">Annual cost of manual reconciliation, down two-thirds. The FinOps team went from 12 to 4 people, saving about &#8377;1.2 crore a year.</p>
     <ul class="blist">
       <li><span class="lead">Cut failed reconciliation cases by ~67% (3× fewer),</span> by feeding every resolved exception back into the rule engine.</li>
-      <li><span class="lead">Improved operational efficiency</span> with a dedicated dashboard that streamlined manual reconciliation, removing the need to jump between multiple tools.</li>
+      <li><span class="lead">Gave FinOps one place to work.</span> Instead of jumping between Excel sheets and half a dozen tools, everything now lived in a single dashboard.</li>
     </ul>
     <div class="tbl-wrap reveal">
       <table>
@@ -614,12 +614,12 @@ thead th{background:transparent!important;}
   <section class="section wrap" id="next">
     <h2 class="display display--3">AI agents for the last 0.03%.</h2>
     <div class="prose">
-      <p>The first 99.97% is a rules problem, and ART already handles it. The last 0.03%, about <strong>450,000 cases a year</strong>, needs investigation. I wouldn't replace ART. I'd add an AI layer on top that investigates each case and recommends a fix.</p>
+      <p>The first 99.97% is a rules problem, and ART already nails it. The last 0.03% is a different animal. That is about <strong>450,000 cases a year</strong> that need actual investigation, not a rule. So I wouldn't rip out ART. I'd put an AI layer on top of it that looks at each stuck case and suggests a fix.</p>
     </div>
-    <div class="callout reveal"><b>The principle:</b> LLMs investigate ambiguity; deterministic systems execute financial logic.</div>
+    <div class="callout reveal"><b>The principle:</b> let the LLM investigate the messy, ambiguous cases. Let plain deterministic code be the only thing that ever moves money.</div>
 
     <p class="subhead">The architecture</p>
-    <div class="prose"><p>One rule drives the whole design: the agent <strong>investigates</strong>, a human <strong>approves</strong>, and only deterministic code <strong>moves money</strong>. Every case a human resolves becomes a new ART rule, so the queue shrinks over time.</p></div>
+    <div class="prose"><p>One rule drives the whole design: the agent <strong>investigates</strong>, a human <strong>approves</strong>, and only deterministic code ever <strong>moves money</strong>. And every case a human resolves quietly becomes a new ART rule, so the queue keeps shrinking.</p></div>
 
     <figure class="flow reveal" role="group" aria-label="Agent architecture for the last 0.03%">
       <figcaption class="flow__cap">The agent layer, step by step</figcaption>
