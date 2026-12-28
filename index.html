@@ -591,46 +591,43 @@ html.dark .wlogo img{background:#fff;}
 
       <style>
       .xplist{margin-top:48px;padding-top:30px;border-top:1px solid var(--hairline);}
-      .xplist__label{font:600 var(--t-12)/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--steel);margin:0 0 10px;}
-      .xprow{display:flex;align-items:flex-start;gap:13px;padding:11px 0;}
-      .xprow + .xprow{border-top:1px solid var(--hairline-soft);}
-      .xprow__logo{width:30px;height:30px;flex:none;border-radius:7px;object-fit:contain;background:#fff;border:1px solid var(--hairline);padding:4px;margin-top:1px;}
-      .xprow__main{flex:1;min-width:0;}
-      .xprow__top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;}
-      .xprow__co{font-weight:600;color:var(--n-ink);font-size:var(--t-16);}
+      .xpgroup + .xpgroup{margin-top:24px;}
+      .xpgroup__label{font:600 var(--t-12)/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--steel);margin:0 0 8px;}
+      .xprow{display:flex;align-items:center;gap:13px;padding:8px 0;}
+      .xprow__logo{width:28px;height:28px;flex:none;border-radius:7px;object-fit:contain;background:#fff;border:1px solid var(--hairline);padding:4px;}
+      .xprow__co{font-weight:600;color:var(--n-ink);font-size:var(--t-16);flex:1;min-width:0;}
       .xprow__when{color:var(--steel);font-size:var(--t-14);white-space:nowrap;flex:none;font-variant-numeric:tabular-nums;}
       .xprow--now .xprow__when{display:inline-flex;align-items:center;gap:6px;color:var(--n-ink);font-weight:600;}
       .xprow--now .xprow__when::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--n-ink);}
-      .xprow__desc{color:var(--steel);font-size:var(--t-14);margin-top:2px;line-height:1.4;}
       </style>
       <div class="xplist">
-        <p class="xplist__label">Experience</p>
-        <div class="xprow xprow--now">
-          <img class="xprow__logo" src="/assets/logos/servicenow.png" alt="ServiceNow logo">
-          <div class="xprow__main">
-            <div class="xprow__top"><span class="xprow__co">ServiceNow</span><span class="xprow__when">Now</span></div>
-            <div class="xprow__desc">Senior PM &middot; identity &amp; user lifecycle at scale</div>
+        <div class="xpgroup">
+          <p class="xpgroup__label">Currently at</p>
+          <div class="xprow xprow--now">
+            <img class="xprow__logo" src="/assets/logos/servicenow.png" alt="ServiceNow logo">
+            <span class="xprow__co">ServiceNow</span>
+            <span class="xprow__when">Now</span>
           </div>
         </div>
-        <div class="xprow">
-          <img class="xprow__logo" src="/assets/logos/razorpay.png" alt="Razorpay logo">
-          <div class="xprow__main">
-            <div class="xprow__top"><span class="xprow__co">Razorpay</span><span class="xprow__when">2022&ndash;24</span></div>
-            <div class="xprow__desc">PM II &middot; UPI &amp; payouts reconciliation at scale</div>
+        <div class="xpgroup">
+          <p class="xpgroup__label">Worked with</p>
+          <div class="xprow">
+            <img class="xprow__logo" src="/assets/logos/razorpay.png" alt="Razorpay logo">
+            <span class="xprow__co">Razorpay</span>
+            <span class="xprow__when">2022&ndash;24</span>
+          </div>
+          <div class="xprow">
+            <img class="xprow__logo" src="/assets/logos/internshala.png" alt="Internshala logo">
+            <span class="xprow__co">Internshala</span>
+            <span class="xprow__when">2019&ndash;22</span>
           </div>
         </div>
-        <div class="xprow">
-          <img class="xprow__logo" src="/assets/logos/internshala.png" alt="Internshala logo">
-          <div class="xprow__main">
-            <div class="xprow__top"><span class="xprow__co">Internshala</span><span class="xprow__when">2019&ndash;22</span></div>
-            <div class="xprow__desc">PM &middot; marketplace monetisation &amp; the hiring funnel</div>
-          </div>
-        </div>
-        <div class="xprow">
-          <img class="xprow__logo" src="/assets/logos/frontbench.png" alt="Frontbench logo">
-          <div class="xprow__main">
-            <div class="xprow__top"><span class="xprow__co">Frontbench</span><span class="xprow__when">2018&ndash;19</span></div>
-            <div class="xprow__desc">Founder &middot; 1:1 mentorship marketplace</div>
+        <div class="xpgroup">
+          <p class="xpgroup__label">Founder at</p>
+          <div class="xprow">
+            <img class="xprow__logo" src="/assets/logos/frontbench.png" alt="Frontbench logo">
+            <span class="xprow__co">Frontbench</span>
+            <span class="xprow__when">2018&ndash;19</span>
           </div>
         </div>
       </div>
