@@ -184,7 +184,7 @@
     root.className = 'vc ' + (inline ? 'vc--inline' : 'vc--float');
     root.innerHTML =
       '<div class="vc-panel" role="dialog" aria-label="Chat with Venkatesh\'s assistant">'+
-        '<div class="vc-head"><div class="t">Screening Venkatesh?<small>Ask anything about his work</small></div>'+
+        '<div class="vc-head"><div class="t"></div>'+
         '<button class="vc-x" aria-label="Close">&#10005;</button></div>'+
         '<div class="vc-msgs"></div>'+
       '</div>'+
