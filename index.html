@@ -590,13 +590,49 @@ html.dark .wlogo img{background:#fff;}
       </div>
       <p class="status" style="margin-top:22px;"><span class="dot"></span> Based in &#127470;&#127475; India &middot; open to relocation &amp; remote &middot; senior PM roles</p>
 
-      <div class="worked">
-        <p class="worked__label">Worked with</p>
-        <div class="worked__logos">
-          <span class="wlogo"><img src="/assets/logos/servicenow.png" alt="ServiceNow logo"><b>ServiceNow</b></span>
-          <span class="wlogo"><img src="/assets/logos/razorpay.png" alt="Razorpay logo"><b>Razorpay</b></span>
-          <span class="wlogo"><img src="/assets/logos/internshala.png" alt="Internshala logo"><b>Internshala</b></span>
-          <span class="wlogo"><img src="/assets/logos/frontbench.png" alt="Frontbench logo"><b>Frontbench</b></span>
+      <style>
+      .xplist{margin-top:28px;padding-top:24px;border-top:1px solid var(--hairline);}
+      .xplist__label{font:600 var(--t-12)/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--steel);margin:0 0 6px;}
+      .xprow{display:flex;align-items:flex-start;gap:13px;padding:11px 0;}
+      .xprow + .xprow{border-top:1px solid var(--hairline-soft);}
+      .xprow__logo{width:30px;height:30px;flex:none;border-radius:7px;object-fit:contain;background:#fff;border:1px solid var(--hairline);padding:4px;margin-top:1px;}
+      .xprow__main{flex:1;min-width:0;}
+      .xprow__top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;}
+      .xprow__co{font-weight:600;color:var(--n-ink);font-size:var(--t-16);}
+      .xprow__when{color:var(--steel);font-size:var(--t-14);white-space:nowrap;flex:none;font-variant-numeric:tabular-nums;}
+      .xprow--now .xprow__when{display:inline-flex;align-items:center;gap:6px;color:var(--n-ink);font-weight:600;}
+      .xprow--now .xprow__when::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--n-ink);}
+      .xprow__desc{color:var(--steel);font-size:var(--t-14);margin-top:2px;line-height:1.4;}
+      </style>
+      <div class="xplist">
+        <p class="xplist__label">Experience</p>
+        <div class="xprow xprow--now">
+          <img class="xprow__logo" src="/assets/logos/servicenow.png" alt="ServiceNow logo">
+          <div class="xprow__main">
+            <div class="xprow__top"><span class="xprow__co">ServiceNow</span><span class="xprow__when">Now</span></div>
+            <div class="xprow__desc">Senior PM &middot; identity &amp; user lifecycle at scale</div>
+          </div>
+        </div>
+        <div class="xprow">
+          <img class="xprow__logo" src="/assets/logos/razorpay.png" alt="Razorpay logo">
+          <div class="xprow__main">
+            <div class="xprow__top"><span class="xprow__co">Razorpay</span><span class="xprow__when">2022&ndash;24</span></div>
+            <div class="xprow__desc">PM II &middot; UPI &amp; payouts reconciliation at scale</div>
+          </div>
+        </div>
+        <div class="xprow">
+          <img class="xprow__logo" src="/assets/logos/internshala.png" alt="Internshala logo">
+          <div class="xprow__main">
+            <div class="xprow__top"><span class="xprow__co">Internshala</span><span class="xprow__when">2019&ndash;22</span></div>
+            <div class="xprow__desc">PM &middot; marketplace monetisation &amp; the hiring funnel</div>
+          </div>
+        </div>
+        <div class="xprow">
+          <img class="xprow__logo" src="/assets/logos/frontbench.png" alt="Frontbench logo">
+          <div class="xprow__main">
+            <div class="xprow__top"><span class="xprow__co">Frontbench</span><span class="xprow__when">2018&ndash;19</span></div>
+            <div class="xprow__desc">Founder &middot; 1:1 mentorship marketplace</div>
+          </div>
         </div>
       </div>
     </div>
