@@ -565,10 +565,18 @@ thead th{background:var(--n-surface)!important;}
       <li><span class="lead">Moved every gateway.</span> Onboarded all <strong>7 bank gateways</strong> to ART, which got <mark class="hl">99.97% of UPI transactions reconciling automatically</mark>.</li>
       <li><span class="lead">Sized what was left.</span> The remaining 0.03% is still <strong>~450,000 cases a year (1,230 a day)</strong>; each person handles ~300 a day.</li>
       <li><span class="lead">Replaced the spreadsheets.</span> Built a <strong>dashboard</strong> to resolve a case and trigger a refund with maker-checker approval, feeding failures back into the rule engine.</li>
-      <li><span class="lead">Edge case: banks changed the UTR.</span> The same payment stopped matching, so I fell back to a <strong>second identifier</strong> such as the transaction ID.</li>
-      <li><span class="lead">Edge case: one UTR with several credits.</span> The <strong>first credit was settled</strong>, the second refunded.</li>
-      <li><span class="lead">Edge case: amount mismatch.</span> The UTR matched on both sides but the amounts differed, from a <strong>unit or format error</strong> (₹500 stored as 50,000 paise, read as ₹50,000), a <strong>wrong column</strong> after a file change (a net amount or balance instead), or a <strong>combined credit</strong> where one bank entry covered several payments.</li>
     </ul>
+    <div class="prose"><p>A handful of edge cases came up again and again:</p></div>
+    <div class="tbl-wrap reveal">
+      <table>
+        <thead><tr><th>Edge case</th><th>What happened, and how it's handled</th></tr></thead>
+        <tbody>
+          <tr><td><b>Bank changed the UTR</b></td><td>The same payment stopped matching, so I fell back to a <strong>second identifier</strong> such as the transaction ID.</td></tr>
+          <tr><td><b>One UTR, several credits</b></td><td>The <strong>first credit was settled</strong>, the second refunded.</td></tr>
+          <tr><td><b>Amount mismatch</b></td><td>The UTR matched on both sides but the amounts differed: a <strong>unit or format error</strong> (₹500 stored as 50,000 paise, read as ₹50,000), a <strong>wrong column</strong> after a file change (a net amount or balance instead), or a <strong>combined credit</strong> where one bank entry covered several payments.</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
   <!-- RESULTS -->
