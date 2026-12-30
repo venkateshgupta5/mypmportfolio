@@ -345,8 +345,7 @@ tr.danger td:first-child{box-shadow:inset 3px 0 0 var(--rose);}
 <style>
 /* homepage shows the header tabs on desktop (no left TOC here) */
 @media(min-width:981px){ .tabs{ display:flex; } }
-.home-hero h1{font-family:var(--ff-display);color:var(--charcoal);font-weight:600;line-height:1.22;letter-spacing:-.02em;font-size:clamp(1.4rem,1rem + 1.7vw,2.15rem);margin:0 0 30px;max-width:21em;}
-.home-hero h1 b{font-weight:800;}
+.home-hero h1{font-family:var(--ff-display);color:var(--charcoal);font-weight:600;line-height:1.14;letter-spacing:-.02em;font-size:clamp(1.7rem,1.1rem + 1.8vw,2.6rem);margin:0 0 20px;}
 .impact{display:flex;gap:12px;margin:16px 0 0;align-items:flex-start;}
 .impact .chip{flex:none;margin-top:4px;}
 .impact p{margin:0;color:var(--slate);font-size:var(--t-16);line-height:1.55;}
@@ -540,6 +539,10 @@ html.dark .xp__list a{color:#6ea9ff;}
       .home-hero h1 .hl{white-space:nowrap;}
       .hero-stat__l{font-size:var(--t-16);color:var(--slate);margin-top:16px;max-width:46ch;line-height:1.55;}
       .hero-stat__l strong{color:var(--n-ink);font-weight:600;}
+      .home-hero .lede{margin-bottom:0;}
+      .hero-sub{font-size:var(--t-16);line-height:1.55;color:var(--steel);max-width:58ch;margin:12px 0 0;}
+      .hero-sub b{color:var(--charcoal);font-weight:600;}
+      @media(max-width:560px){.hero-sub{font-size:var(--t-14);margin-top:10px;}}
       .hero-proof{display:flex;flex-wrap:wrap;margin:30px 0 2px;border-top:1px solid var(--hairline);}
       .hero-proof__i{flex:1 1 0;min-width:150px;padding:20px 26px 0 0;}
       .hero-proof__i + .hero-proof__i{padding-left:26px;border-left:1px solid var(--hairline);}
@@ -560,7 +563,9 @@ html.dark .xp__list a{color:#6ea9ff;}
         .hero-proof__n{font-size:var(--t-20);}
       }
       </style>
-      <h1>I am Product Manager with <b>8 years of experience</b> building B2B and B2C products across marketplaces, ed-tech, fintech, HR-tech, and enterprise platforms.</h1>
+      <h1>AI made building cheap. I bring what's still scarce.</h1>
+      <p class="lede"><strong>Taste</strong>, <strong>agency</strong> and <strong>customer intuition</strong>.</p>
+      <p class="hero-sub">I am Product Manager with <b>8 years of experience</b> building B2B and B2C products across marketplaces, ed-tech, fintech, HR-tech, and enterprise platforms.</p>
 
       <div class="hero-cta" style="margin-top:28px;">
         <a class="btn btn--primary" href="#work">See the work &#8595;</a>
