@@ -155,13 +155,11 @@ html.dark .site-head{background:rgba(0,0,0,.85);}
 .display--3{font-size:var(--fs-d3);font-weight:700;letter-spacing:-.02em;}
 
 /* ---- hero ---- */
-.hero{position:relative;background:var(--hero-sky);padding:8px;display:block;overflow:hidden;}
-.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;
-  background:linear-gradient(180deg,transparent 45%,rgb(var(--hero-fade) / .3) 72%,rgb(var(--hero-fade) / .88) 90%,var(--bg) 99%);pointer-events:none;}
+.hero{position:relative;background:transparent;padding:8px var(--gutter) 0;display:block;overflow:hidden;--maxw:clamp(1000px,88vw,1616px);}
 .hero__card{position:relative;z-index:1;max-width:900px;width:100%;
   background:var(--canvas);border:1px solid var(--hairline);border-radius:var(--radius);box-shadow:var(--sh-3);
   padding:clamp(28px,5vw,56px);}
-.hero__split{position:relative;z-index:1;width:100%;max-width:none;
+.hero__split{position:relative;z-index:1;width:100%;max-width:calc(var(--maxw) - var(--gutter) * 2);margin-inline:auto;
   background:var(--canvas);border:1px solid var(--hairline);border-radius:var(--r-media);
   box-shadow:0 1px 2px rgba(0,0,0,.06),0 4px 10px rgba(0,0,0,.05),0 10px 24px rgba(0,0,0,.05);overflow:hidden;}
 .hero__split .hero__card{max-width:none;border:0;border-radius:0;box-shadow:none;padding:clamp(36px,7vw,88px) clamp(28px,6vw,72px);}
@@ -623,7 +621,7 @@ html.dark .xp__list a{color:#6ea9ff;}
 
   <section class="section wrap" id="work">
     <p class="kicker">Selected work &middot; Shipped products</p>
-    <h2 class="display display--3">Shipped work across B2B platform products and B2C marketplaces.</h2>
+    <h2 class="display display--3">Some of my work you would love seeing</h2>
 
     <div class="filters" id="workFilters">
       <button class="filterbtn is-active" data-filter="all">All work</button>
