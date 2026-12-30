@@ -514,6 +514,7 @@ html.dark .xp__list a{color:#6ea9ff;}
     <nav class="tabs">
       <a class="tab" href="#work">Work</a>
       <a class="tab" href="#teaching">Teaching</a>
+      <a class="tab" href="#newsletter">Newsletter</a>
       <a class="tab" href="#experience">Experience</a>
       <a class="tab" href="#testimonials">Recommendations</a>
       <a class="tab" href="#contact">Contact</a>
@@ -775,6 +776,44 @@ html.dark .xp__list a{color:#6ea9ff;}
       <a class="postcard" href="https://www.linkedin.com/posts/kritikagumber_productmanagement-learningbybuilding-nextleap-ugcPost-7513905876227915778-ruyf/" target="_blank" rel="noopener"><img class="postcard__img" src="/assets/teaching/kritika-post.webp" alt="Kritika's LinkedIn post about building and deploying Zomato Lite" loading="lazy"><span class="postcard__cap"><span class="postcard__q">&ldquo;Built and deployed Zomato Lite. Learning by building with <mark>Venkatesh Gupta</mark> and NextLeap.&rdquo;</span><span class="postcard__foot"><b>Kritika</b><span class="postcard__cta">View post &#8599;</span></span></span></a>
     </div>
     <a class="btn btn--ghost" href="/teaching" style="display:flex;width:fit-content;margin-top:8px;">View all teaching testimonials &#8594;</a>
+  </section>
+
+  <section class="section wrap" id="newsletter">
+    <style>
+    .nl-lead{font-size:var(--t-16);color:var(--slate);margin:14px 0 26px;line-height:1.6;max-width:68ch;}
+    .nl-lead b{color:var(--n-ink);font-weight:600;}
+    .nl-cta{display:inline-flex;align-items:center;gap:6px;margin:0 0 38px;}
+    .nl-featured{display:grid;grid-template-columns:minmax(0,290px) 1fr;gap:30px;align-items:center;border:1px solid var(--hairline-strong);border-radius:var(--r-media);padding:26px;margin:0 0 30px;background:var(--canvas);box-shadow:var(--sh-2);}
+    .nl-featured img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--hairline);}
+    .nl-featured__eyebrow{font:700 var(--t-12)/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--steel);margin:0 0 12px;display:inline-flex;align-items:center;gap:7px;}
+    .nl-featured__eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:#16a34a;}
+    .nl-featured__h{font-family:var(--ff-display);font-weight:700;font-size:clamp(1.3rem,1.1rem + .9vw,1.7rem);letter-spacing:-.02em;color:var(--charcoal);margin:0 0 12px;line-height:1.2;}
+    .nl-featured__p{font-size:var(--t-16);color:var(--slate);line-height:1.6;margin:0;}
+    .nl-featured__p mark{background:rgba(22,163,74,.14);color:var(--n-ink);font-weight:600;padding:1px 5px;border-radius:5px;}
+    html.dark .nl-featured__p mark{background:rgba(74,222,128,.2);color:#fff;}
+    .nlwall{columns:2;column-gap:18px;margin:0 0 8px;}
+    @media(max-width:700px){.nlwall{columns:1;}.nl-featured{grid-template-columns:1fr;}}
+    .nlcard{display:inline-block;width:100%;margin:0 0 18px;break-inside:avoid;border:1px solid var(--hairline);border-radius:var(--r-media);overflow:hidden;background:var(--canvas);transition:border-color var(--dur-fast),box-shadow var(--dur-fast),transform var(--dur-fast);}
+    .nlcard:hover{border-color:var(--hairline-strong);box-shadow:var(--sh-2);transform:translateY(-2px);}
+    .nlcard img{width:100%;height:auto;display:block;}
+    </style>
+    <h2 class="display display--3">Readers love my product newsletter</h2>
+    <p class="nl-lead">I&rsquo;ve been writing a product management newsletter since 2021, now read by <b>13,096 subscribers</b>. Here&rsquo;s what readers have to say about it.</p>
+
+    <div class="nl-featured reveal">
+      <img src="/assets/newsletter/razorpay-shashank.webp" alt="Razorpay payment receipt showing Shashank paid for Venkatesh's newsletter with the note Hope you will keep writing" loading="lazy">
+      <div class="nl-featured__t">
+        <p class="nl-featured__eyebrow">Reader spotlight</p>
+        <h3 class="nl-featured__h">Razorpay&rsquo;s founder Shashank loved it enough to pay</h3>
+        <p class="nl-featured__p">Shashank, co-founder of Razorpay, subscribed and paid for my newsletter, and left a note I still keep: <mark>&ldquo;Hope you will keep writing!&rdquo;</mark></p>
+      </div>
+    </div>
+
+    <div class="nlwall reveal">
+      <figure class="nlcard"><img src="/assets/newsletter/sweta-rahul.webp" alt="Reader messages from Sweta Singh and Rahul Borude (CRED) praising the newsletter" loading="lazy"></figure>
+      <figure class="nlcard"><img src="/assets/newsletter/pooja-spuddykat.webp" alt="Reader messages from Pooja Agarwal and a tweet from SpuddyKat praising the newsletter" loading="lazy"></figure>
+    </div>
+    <a class="btn btn--ghost" href="/newsletter" style="display:flex;width:fit-content;margin-top:8px;">See all the love for my newsletter &#8594;</a>
   </section>
 
   <section class="section wrap" id="experience">
