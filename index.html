@@ -791,9 +791,10 @@ html.dark .xp__list a{color:#6ea9ff;}
     .nl-featured__p{font-size:var(--t-16);color:var(--slate);line-height:1.6;margin:0;}
     .nl-featured__p mark{background:rgba(22,163,74,.14);color:var(--n-ink);font-weight:600;padding:1px 5px;border-radius:5px;}
     html.dark .nl-featured__p mark{background:rgba(74,222,128,.2);color:#fff;}
-    .nlwall{columns:2;column-gap:18px;margin:0 0 8px;}
-    @media(max-width:700px){.nlwall{columns:1;}.nl-featured{grid-template-columns:1fr;}}
-    .nlcard{display:inline-block;width:100%;margin:0 0 18px;break-inside:avoid;border:1px solid var(--hairline);border-radius:var(--r-media);overflow:hidden;background:var(--canvas);transition:border-color var(--dur-fast),box-shadow var(--dur-fast),transform var(--dur-fast);}
+    .nlgrid{display:flex;gap:18px;margin:0 0 8px;}
+    .nlcol{flex:1;min-width:0;display:flex;flex-direction:column;gap:18px;}
+    @media(max-width:700px){.nlgrid{flex-direction:column;}.nl-featured{grid-template-columns:1fr;}}
+    .nlcard{margin:0;border:1px solid var(--hairline);border-radius:14px;overflow:hidden;background:#ededed;transition:border-color var(--dur-fast),box-shadow var(--dur-fast),transform var(--dur-fast);}
     .nlcard:hover{border-color:var(--hairline-strong);box-shadow:var(--sh-2);transform:translateY(-2px);}
     .nlcard img{width:100%;height:auto;display:block;}
     </style>
@@ -809,10 +810,15 @@ html.dark .xp__list a{color:#6ea9ff;}
       </div>
     </div>
 
-    <div class="nlwall reveal">
-      <figure class="nlcard"><img src="/assets/newsletter/sweta-rahul.webp" alt="Reader messages from Sweta Singh and Rahul Borude (CRED) praising the newsletter" loading="lazy"></figure>
-      <figure class="nlcard"><img src="/assets/newsletter/pooja-spuddykat.webp" alt="Reader messages from Pooja Agarwal and a tweet from SpuddyKat praising the newsletter" loading="lazy"></figure>
-      <figure class="nlcard"><img src="/assets/newsletter/sourobh-pradyumna.webp" alt="Reader messages from Sourobh Das and Pradyumna Dinni praising the API newsletter" loading="lazy"></figure>
+    <div class="nlgrid reveal">
+      <div class="nlcol">
+        <figure class="nlcard"><img src="/assets/newsletter/kaashvi-vivek.webp" alt="Tweets from Kaashvi Saxena and Vivek Raju recommending the newsletter" loading="lazy"></figure>
+        <figure class="nlcard"><img src="/assets/newsletter/sweta-rahul.webp" alt="Reader messages from Sweta Singh and Rahul Borude (CRED) praising the newsletter" loading="lazy"></figure>
+      </div>
+      <div class="nlcol">
+        <figure class="nlcard"><img src="/assets/newsletter/sourobh-pradyumna.webp" alt="Reader messages from Sourobh Das and Pradyumna Dinni praising the API newsletter" loading="lazy"></figure>
+        <figure class="nlcard"><img src="/assets/newsletter/pooja-spuddykat.webp" alt="Reader messages from Pooja Agarwal and a tweet from SpuddyKat praising the newsletter" loading="lazy"></figure>
+      </div>
     </div>
     <a class="btn btn--ghost" href="/newsletter" style="display:flex;width:fit-content;margin-top:8px;">See all the love for my newsletter &#8594;</a>
   </section>
