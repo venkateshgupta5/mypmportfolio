@@ -430,7 +430,7 @@ html.dark .xp__list a{color:#6ea9ff;}
 
 /* selected-work filters + feature cards */
 /* wider container to match nileshanand.in (~88vw, ~1216px card at 1440, capped 1536) */
-#work,#experience,#testimonials,.site-head,.foot-big{--maxw:clamp(1000px,88vw,1616px);}
+#work,#teaching,#experience,#testimonials,.site-head,.foot-big{--maxw:clamp(1000px,88vw,1616px);}
 
 /* ---- testimonials / recommendations ---- */
 .tcards{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:28px;}
@@ -513,6 +513,7 @@ html.dark .xp__list a{color:#6ea9ff;}
     <a class="brand" href="#top">Venkatesh Gupta</a>
     <nav class="tabs">
       <a class="tab" href="#work">Work</a>
+      <a class="tab" href="#teaching">Teaching</a>
       <a class="tab" href="#experience">Experience</a>
       <a class="tab" href="#testimonials">Recommendations</a>
       <a class="tab" href="#contact">Contact</a>
@@ -737,6 +738,61 @@ html.dark .xp__list a{color:#6ea9ff;}
           </div>
         </a>
       </article>
+    </div>
+  </section>
+
+  <section class="section wrap" id="teaching">
+    <style>
+    .teach-lead{font-size:var(--t-16);color:var(--slate);margin:14px 0 30px;line-height:1.6;}
+    .teach-lead a{font-weight:600;color:var(--n-ink);border-bottom:1px solid var(--hairline-strong);}
+    .teach-lead a:hover{border-color:var(--n-ink);text-decoration:none;}
+    .teach-lead b{color:var(--n-ink);font-weight:600;}
+    .teach-stats{display:flex;flex-wrap:wrap;gap:16px 56px;padding:22px 0;border-block:1px solid var(--hairline);margin:0 0 40px;}
+    .teach-stat__n{display:block;font-family:var(--ff-display);font-weight:700;font-size:clamp(1.7rem,1.2rem + 1.3vw,2.2rem);letter-spacing:-.025em;color:var(--charcoal);line-height:1;}
+    .teach-stat__l{display:block;margin-top:8px;font-size:var(--t-14);color:var(--steel);}
+    .teach-posts__h{font-family:var(--ff-display);font-weight:700;font-size:var(--t-20);letter-spacing:-.01em;color:var(--charcoal);margin:0 0 6px;}
+    .teach-posts__s{font-size:var(--t-14);color:var(--steel);margin:0 0 22px;}
+    .postwall{columns:3;column-gap:18px;margin:0 0 34px;}
+    @media(max-width:900px){.postwall{columns:2;}}
+    @media(max-width:560px){.postwall{columns:1;}}
+    .postcard{display:inline-block;width:100%;margin:0 0 18px;break-inside:avoid;border:1px solid var(--hairline);border-radius:var(--r-media);overflow:hidden;background:var(--canvas);text-decoration:none;color:inherit;transition:border-color var(--dur-fast),box-shadow var(--dur-fast),transform var(--dur-fast);}
+    .postcard:hover{border-color:var(--hairline-strong);box-shadow:var(--sh-2);transform:translateY(-2px);}
+    .postcard__img{width:100%;height:auto;display:block;background:var(--n-surface);border-bottom:1px solid var(--hairline);}
+    .postcard__cap{display:block;padding:15px 16px 16px;}
+    .postcard__q{display:block;font-size:var(--t-15,.94rem);line-height:1.5;color:var(--slate);margin:0 0 13px;}
+    .postcard__q mark{background:rgba(0,0,0,.08);color:var(--n-ink);font-weight:600;padding:1px 4px;border-radius:4px;}
+    html.dark .postcard__q mark{background:rgba(255,255,255,.16);color:#fff;}
+    .postcard__foot{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--hairline-soft);padding-top:12px;}
+    .postcard__foot b{font-weight:600;font-size:var(--t-14);color:var(--n-ink);}
+    .postcard__cta{font-size:var(--t-12);font-weight:600;color:var(--steel);white-space:nowrap;flex:none;}
+    .postcard:hover .postcard__cta{color:var(--n-ink);}
+    .teach-all{font:600 var(--t-12)/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--steel);margin:0 0 14px;}
+    .learner-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;}
+    .learner{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--hairline);border-radius:var(--r-media);padding:12px 14px;transition:border-color var(--dur-fast);}
+    .learner:hover{border-color:var(--hairline-strong);}
+    .learner__name{display:flex;align-items:baseline;gap:10px;font-weight:600;font-size:var(--t-15,.94rem);color:var(--n-ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+    .learner__n{font-size:var(--t-12);color:var(--stone);font-variant-numeric:tabular-nums;flex:none;}
+    .learner__post{display:inline-flex;align-items:center;gap:4px;font-size:var(--t-14);font-weight:600;color:var(--n-ink);white-space:nowrap;flex:none;}
+    .learner__post:hover{text-decoration:underline;}
+    .learner__post--soon{color:var(--stone);font-weight:500;}
+    .learner__post--soon:hover{text-decoration:none;}
+    @media(max-width:480px){.learner-grid{grid-template-columns:1fr;}}
+    </style>
+    <h2 class="display display--3">I also teach product management</h2>
+    <p class="teach-lead">I teach product management at <a href="https://nextleap.app/course/product-management-course" target="_blank" rel="noopener">Nextleap</a> and <a href="https://hellopm.co/" target="_blank" rel="noopener">HelloPM</a> &mdash; <b>6,000+ learners</b> taught, at a <b>4.8+</b> rating.</p>
+
+    <h3 class="teach-posts__h">Learners get a high dopamine kick from my sessions</h3>
+    <p class="teach-posts__s">and a real feel for building and shipping something live.</p>
+    <div class="postwall reveal">
+      <a class="postcard" href="https://www.linkedin.com/posts/harshab-mdy_nextleap-productmanagement-systemdesign-share-7520089808711360512-CK62/" target="_blank" rel="noopener"><img class="postcard__img" src="/assets/teaching/harsha-post.png" alt="Harsha's LinkedIn post about building and deploying Zomato Lite" loading="lazy"><span class="postcard__cap"><span class="postcard__q">&ldquo;Building one taught me more than reading about it would have. Thanks to <mark>Venkatesh Gupta</mark> for the guidance.&rdquo;</span><span class="postcard__foot"><b>Harsha</b><span class="postcard__cta">View post &#8599;</span></span></span></a>
+      <a class="postcard" href="https://www.linkedin.com/posts/gunjan-poonia-4841b820a_productmanagement-productbuilding-buildinpublic-share-7520047234684518400-VxR2/" target="_blank" rel="noopener"><img class="postcard__img" src="/assets/teaching/gunjan-post.png" alt="Gunjan's LinkedIn post about building Zomato Lite" loading="lazy"><span class="postcard__cap"><span class="postcard__q">&ldquo;Built this with the guidance and help of <mark>Venkatesh Gupta</mark>.&rdquo;</span><span class="postcard__foot"><b>Gunjan</b><span class="postcard__cta">View post &#8599;</span></span></span></a>
+      <a class="postcard" href="https://www.linkedin.com/posts/ambikamam_ai-productmanagement-learningbybuilding-share-7520193688254296064-Ov-N/" target="_blank" rel="noopener"><img class="postcard__img" src="/assets/teaching/ambika-post.png" alt="Ambika's LinkedIn post about building an app from scratch" loading="lazy"><span class="postcard__cap"><span class="postcard__q">&ldquo;Thanks <mark>Venkatesh Gupta</mark> for the guidance!&rdquo;</span><span class="postcard__foot"><b>Ambika</b><span class="postcard__cta">View post &#8599;</span></span></span></a>
+      <a class="postcard" href="https://www.linkedin.com/posts/singh-harshi_productmanagement-apm-productmanager-ugcPost-7507669350649065472-8cxp/" target="_blank" rel="noopener"><img class="postcard__img" src="/assets/teaching/harshita-post.png" alt="Harshita's LinkedIn post about building WeatherSense" loading="lazy"><span class="postcard__cap"><span class="postcard__q">&ldquo;A special thanks to <mark>Venkatesh Gupta</mark>, my mentor at NextLeap, for his guidance.&rdquo;</span><span class="postcard__foot"><b>Harshita</b><span class="postcard__cta">View post &#8599;</span></span></span></a>
+      <a class="postcard" href="https://www.linkedin.com/posts/ananya-sarkar_productmanagement-ai-vibecoding-ugcPost-7507387709783494656-tlir/" target="_blank" rel="noopener"><img class="postcard__img" src="/assets/teaching/ananya-post.png" alt="Ananya's LinkedIn post about building a Review Page" loading="lazy"><span class="postcard__cap"><span class="postcard__q">&ldquo;Big thanks to NextLeap and <mark>Venkatesh Gupta</mark> for today&rsquo;s hands-on session!&rdquo;</span><span class="postcard__foot"><b>Ananya</b><span class="postcard__cta">View post &#8599;</span></span></span></a>
+      <a class="postcard" href="https://www.linkedin.com/posts/alphin-vargheese-ba458318a_productmanagement-nextleap-share-7543737554441981952-oXF0/" target="_blank" rel="noopener"><img class="postcard__img" src="/assets/teaching/alphin-post.png" alt="Alphin's LinkedIn post about building Zomato Lite" loading="lazy"><span class="postcard__cap"><span class="postcard__q">&ldquo;A product manager&rsquo;s job no longer has to end at the PRD. Thanks to <mark>Venkatesh Gupta</mark> for the guidance.&rdquo;</span><span class="postcard__foot"><b>Alphin</b><span class="postcard__cta">View post &#8599;</span></span></span></a>
+      <a class="postcard" href="https://www.linkedin.com/posts/uttkarsh-bhardwaj-11ub_productmanagement-buildinpublic-aiproductmanagement-share-7530567720250118144-S7lR/" target="_blank" rel="noopener"><img class="postcard__img" src="/assets/teaching/uttkarsh-post.png" alt="Uttkarsh's LinkedIn post about shipping a real-time Restaurant Review Page" loading="lazy"><span class="postcard__cap"><span class="postcard__q">&ldquo;Most PRDs stay in a doc. I took mine all the way to production. Great session with <mark>Venkatesh Gupta</mark> on system design and building AI prototypes.&rdquo;</span><span class="postcard__foot"><b>Uttkarsh</b><span class="postcard__cta">View post &#8599;</span></span></span></a>
+      <a class="postcard" href="https://www.linkedin.com/posts/dr-kankana-dhar-pt-9955161bb_productmanagement-ai-openai-ugcPost-7507507122813751296-q_cK/" target="_blank" rel="noopener"><img class="postcard__img" src="/assets/teaching/kankana-post.png" alt="Dr. Kankana Dhar's LinkedIn post about building Zomato Lite" loading="lazy"><span class="postcard__cap"><span class="postcard__q">&ldquo;From a product idea to a live application &mdash; I built Zomato Lite. Big thanks to NextLeap and <mark>Venkatesh Gupta</mark> for such a practical, hands-on experience!&rdquo;</span><span class="postcard__foot"><b>Kankana</b><span class="postcard__cta">View post &#8599;</span></span></span></a>
+      <a class="postcard" href="https://www.linkedin.com/posts/kritikagumber_productmanagement-learningbybuilding-nextleap-ugcPost-7513905876227915778-ruyf/" target="_blank" rel="noopener"><img class="postcard__img" src="/assets/teaching/kritika-post.png" alt="Kritika's LinkedIn post about building and deploying Zomato Lite" loading="lazy"><span class="postcard__cap"><span class="postcard__q">&ldquo;Built and deployed Zomato Lite. Learning by building with <mark>Venkatesh Gupta</mark> and NextLeap.&rdquo;</span><span class="postcard__foot"><b>Kritika</b><span class="postcard__cta">View post &#8599;</span></span></span></a>
     </div>
   </section>
 
