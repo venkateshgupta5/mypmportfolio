@@ -614,9 +614,9 @@ html.dark .xp__list a{color:#6ea9ff;}
 (function(){
   var btn=document.getElementById('themeToggle'),root=document.documentElement;
   function set(dark){root.classList.toggle('dark',dark);btn.textContent=dark?'☀':'☾';btn.setAttribute('aria-pressed',dark?'true':'false');}
-  var saved=null;try{saved=localStorage.getItem('theme');}catch(e){}
+  function getCk(n){var m=document.cookie.match('(?:^|; )'+n+'=([^;]*)');return m?decodeURIComponent(m[1]):null;}function setCk(n,v){document.cookie=n+'='+v+';path=/;max-age=31536000;SameSite=Lax';}var saved=getCk('theme');
   set(saved==='dark');  // default to light; only honour an explicit saved dark choice
-  btn.addEventListener('click',function(){var d=!root.classList.contains('dark');set(d);try{localStorage.setItem('theme',d?'dark':'light');}catch(e){}});
+  btn.addEventListener('click',function(){var d=!root.classList.contains('dark');set(d);setCk('theme',d?'dark':'light');});
 })();
 // reveal on scroll
 (function(){
